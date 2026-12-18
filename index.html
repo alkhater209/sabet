@@ -42,7 +42,6 @@
             overflow: hidden;
         }
 
-        /* إطار التطبيق المتجاوب */
         .app-container {
             width: 100%;
             max-width: 480px;
@@ -57,7 +56,6 @@
             border-right: 1px solid var(--border);
         }
 
-        /* الشريط العلوي */
         .top-header {
             display: flex;
             justify-content: space-between;
@@ -97,7 +95,6 @@
             letter-spacing: -0.5px;
         }
 
-        /* زر صورة الحساب أقصى اليسار */
         .profile-trigger {
             display: flex;
             align-items: center;
@@ -108,6 +105,7 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.2s ease;
+            max-width: 220px;
         }
 
         .profile-trigger:hover {
@@ -119,6 +117,9 @@
             font-size: 12px;
             color: var(--text-muted);
             font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .avatar-circle {
@@ -132,15 +133,9 @@
             justify-content: center;
             overflow: hidden;
             color: var(--primary);
+            flex-shrink: 0;
         }
 
-        .avatar-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* شريط البحث أسفل اسم التطبيق */
         .search-section {
             padding: 8px 20px 14px;
             background: var(--bg-main);
@@ -176,7 +171,6 @@
             pointer-events: none;
         }
 
-        /* نتائج البحث المنبثقة */
         .search-results-area {
             margin-top: 10px;
             background: var(--bg-card);
@@ -191,13 +185,33 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
 
-        /* محتوى الصفحة الرئيسية */
+        .sync-banner {
+            margin: 10px 20px 0;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            background: rgba(14, 165, 233, 0.12);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            color: #bae6fd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sync-banner.cloud {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #a7f3d0;
+        }
+
         .main-content {
             flex: 1;
             overflow-y: auto;
-            padding: 16px 20px 90px;
+            padding: 14px 20px 90px;
         }
 
         .section-header {
@@ -213,7 +227,6 @@
             color: var(--text-muted);
         }
 
-        /* زر + إضافة شخص */
         .add-person-btn {
             display: inline-flex;
             align-items: center;
@@ -234,7 +247,6 @@
             transform: scale(0.96);
         }
 
-        /* قائمة المحادثات */
         .chat-list {
             display: flex;
             flex-direction: column;
@@ -318,7 +330,6 @@
             line-height: 1.6;
         }
 
-        /* شاشة المحادثة (صفحة الرسائل) */
         .chat-screen {
             position: absolute;
             inset: 0;
@@ -342,7 +353,6 @@
             border-bottom: 1px solid var(--border);
         }
 
-        /* سهم الرجوع لليمين */
         .back-btn {
             background: rgba(255, 255, 255, 0.06);
             border: none;
@@ -399,12 +409,11 @@
 
         .msg-meta {
             font-size: 10px;
-            opacity: 0.75;
+            opacity: 0.78;
             margin-top: 4px;
             text-align: left;
         }
 
-        /* مشغل الصوت داخل الرسالة */
         audio {
             height: 34px;
             width: 210px;
@@ -412,7 +421,6 @@
             margin-top: 4px;
         }
 
-        /* شريط الكتابة والتسجيل الصوتي في الأسفل */
         .chat-input-bar {
             padding: 12px 14px;
             background: var(--bg-card);
@@ -462,7 +470,6 @@
             color: white;
         }
 
-        /* النوافذ المنبثقة (Modals) */
         .modal-overlay {
             position: absolute;
             inset: 0;
@@ -512,7 +519,6 @@
             cursor: pointer;
         }
 
-        /* خيارات تسجيل الدخول المتعددة */
         .providers-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -574,7 +580,6 @@
             border-color: var(--primary);
         }
 
-        /* صورة الأرقام العشوائية (Captcha) */
         .captcha-box {
             display: flex;
             align-items: center;
@@ -678,7 +683,6 @@
 <body>
 
 <div class="app-container">
-    <!-- الشريط العلوي: اسم التطبيق في اليمين وصورة الحساب أقصى اليسار -->
     <header class="top-header">
         <div class="app-title-group">
             <div class="app-logo-badge">س</div>
@@ -696,7 +700,6 @@
         </button>
     </header>
 
-    <!-- شريط البحث أسفل اسم التطبيق -->
     <section class="search-section">
         <div class="search-box">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -706,7 +709,6 @@
             <input type="text" id="searchInput" placeholder="اكتب الرقم الكامل للبحث عن مستخدم مسجل أو ابحث في جهاتك..." oninput="handleSearch(this.value)">
         </div>
 
-        <!-- نتيجة البحث عن رقم مسجل غير مضاف -->
         <div class="search-results-area" id="searchResultBox">
             <div class="search-result-item">
                 <div>
@@ -718,7 +720,11 @@
         </div>
     </section>
 
-    <!-- الصفحة الرئيسية -->
+    <div class="sync-banner" id="syncBanner">
+        <span id="syncStatusText">وضع التجربة المحلي (نفس المتصفح فقط)</span>
+        <button onclick="openCloudConfigModal()" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:11px;font-weight:700;">ربط Firebase</button>
+    </div>
+
     <main class="main-content">
         <div class="section-header">
             <span class="section-title">المحادثات وجهات الاتصال</span>
@@ -727,15 +733,11 @@
             </button>
         </div>
 
-        <div class="chat-list" id="contactsList">
-            <!-- يتم ملء جهات الاتصال هنا تلقائياً -->
-        </div>
+        <div class="chat-list" id="contactsList"></div>
     </main>
 
-    <!-- صفحة المحادثة (الرسائل بين المستخدم والشخص) -->
     <section class="chat-screen" id="chatScreen">
         <div class="chat-header">
-            <!-- سهم في الأعلى لليمين للرجوع للصفحة التي في الوراء -->
             <button class="back-btn" onclick="closeChatScreen()" title="رجوع">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -745,13 +747,11 @@
             <div class="chat-avatar" id="activeChatAvatar">ص</div>
             <div class="chat-info">
                 <div class="chat-name" id="activeChatName">اسم الشخص</div>
-                <div class="chat-time" id="activeChatStatus" style="color: var(--accent);">متصل الآن • مشفر تماماً</div>
+                <div class="chat-time" id="activeChatStatus" style="color: var(--accent);">متصل الآن • مزامنة مباشرة</div>
             </div>
         </div>
 
-        <div class="messages-container" id="messagesContainer">
-            <!-- الرسائل تظهر هنا -->
-        </div>
+        <div class="messages-container" id="messagesContainer"></div>
 
         <div class="chat-input-bar">
             <button class="circle-action-btn mic-btn" id="micBtn" onclick="toggleAudioRecording()" title="تسجيل مقطع صوتي">
@@ -780,7 +780,6 @@
                 <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
             </div>
 
-            <!-- الخطوة 1: اختيار طريقة الدخول والرقم -->
             <div id="loginStep1">
                 <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 8px;">اختر طريقة الربط أو الحساب:</label>
                 <div class="providers-grid" id="providersGrid">
@@ -818,7 +817,6 @@
                 <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي</button>
             </div>
 
-            <!-- الخطوة 2: صورة الأرقام العشوائية وزر تم -->
             <div id="loginStep2" style="display: none;">
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
                     للتحقق من الأمان، اكتب الأرقام الظاهرة في الصورة أدناه:
@@ -843,7 +841,28 @@
         </div>
     </div>
 
-    <!-- نافذة تأكيد إضافة الشخص (نعم أم لا) -->
+    <!-- نافذة ربط Firebase Realtime Database -->
+    <div class="modal-overlay" id="cloudConfigModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">ربط المزامنة السحابية</h2>
+                <button class="close-modal" onclick="closeModal('cloudConfigModal')">&times;</button>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.6;">
+                أدخل رابط <strong>Database URL</strong> لمشروع Firebase Realtime Database ليصل ما يرسله مجتبى إلى علي في أي جهاز آخر.
+            </p>
+            <div class="form-group">
+                <label>Database URL</label>
+                <input type="text" id="firebaseDbUrlInput" class="form-control" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com">
+            </div>
+            <div class="btn-row">
+                <button class="btn-yes" onclick="saveCloudConfig()">حفظ وتفعيل</button>
+                <button class="btn-no" onclick="clearCloudConfig()">إلغاء الربط</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد إضافة الشخص -->
     <div class="modal-overlay" id="confirmAddModal">
         <div class="modal-card" style="text-align: center;">
             <div class="chat-avatar" style="margin: 0 auto 12px; width: 60px; height: 60px; font-size: 24px;">؟</div>
@@ -858,7 +877,7 @@
         </div>
     </div>
 
-    <!-- نافذة تسمية الشخص بعد الضغط على نعم -->
+    <!-- نافذة تسمية الشخص -->
     <div class="modal-overlay" id="namePersonModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -867,7 +886,7 @@
             </div>
             <div class="form-group">
                 <label>اكتب الاسم الذي تريد حفظ الشخص به:</label>
-                <input type="text" id="newContactName" class="form-control" placeholder="مثال: أحمد صديقي">
+                <input type="text" id="newContactName" class="form-control" placeholder="مثال: علي">
             </div>
             <button class="btn-full btn-success" onclick="saveNewContact()">حفظ وإضافة للمحادثات</button>
         </div>
@@ -877,44 +896,197 @@
 </div>
 
 <script>
-    // حالة التطبيق المحفوظة
+    // ضع رابط Firebase Realtime Database هنا لتفعيل المزامنة بين الأجهزة تلقائياً للجميع
+    const DEFAULT_FIREBASE_DB_URL = '';
+
+    const STORAGE_KEY = 'sabt_app_data_v2';
+    const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
+    const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
+
     let appState = {
         currentUser: null,
         selectedProvider: 'رقم الهاتف',
         captchaCode: '',
         pendingNumber: '',
         activeContactId: null,
-        contacts: [
-            {
-                id: 'demo-1',
-                name: 'الدعم الذكي - سابت',
-                phone: '966500000000',
-                messages: [
-                    { type: 'text', sender: 'received', content: 'أهلاً بك في تطبيق سابت! يمكنك البحث عن أي رقم هاتف كامل بالأعلى لإضافة أصدقائك ومراسلتهم نصياً أو صوتياً.', time: 'الآن' }
-                ]
-            }
-        ]
+        contacts: [],
+        roomMessages: {}
     };
 
-    // تحميل البيانات من الذاكرة المحلية إن وجدت
-    function loadState() {
-        const saved = localStorage.getItem('sabt_app_data_v1');
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            appState.currentUser = parsed.currentUser || null;
-            if (parsed.contacts && parsed.contacts.length > 0) {
-                appState.contacts = parsed.contacts;
-            }
-        }
-        updateHeaderAccountUI();
-        renderContacts();
+    let pollTimer = null;
+
+    function normalizeId(raw) {
+        return (raw || '').trim().toLowerCase().replace(/[^a-z0-9+_-]/g, '');
     }
 
-    function saveState() {
-        localStorage.setItem('sabt_app_data_v1', JSON.stringify({
+    function getMyId() {
+        if (!appState.currentUser || !appState.currentUser.identifier) return 'guest';
+        return normalizeId(appState.currentUser.identifier) || 'guest';
+    }
+
+    function getRoomId(idA, idB) {
+        const a = normalizeId(idA) || 'guest';
+        const b = normalizeId(idB) || 'unknown';
+        return [a, b].sort().join('__');
+    }
+
+    function getCloudUrl() {
+        return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
+    }
+
+    function updateSyncBanner() {
+        const banner = document.getElementById('syncBanner');
+        const text = document.getElementById('syncStatusText');
+        const url = getCloudUrl();
+        if (url) {
+            banner.classList.add('cloud');
+            text.textContent = 'مزامنة سحابية مفعلة (Firebase Realtime DB)';
+        } else {
+            banner.classList.remove('cloud');
+            text.textContent = 'وضع محلي/تبويبات (اربط Firebase للمزامنة بين الأجهزة)';
+        }
+    }
+
+    function openCloudConfigModal() {
+        document.getElementById('firebaseDbUrlInput').value = getCloudUrl();
+        document.getElementById('cloudConfigModal').classList.add('active');
+    }
+
+    function saveCloudConfig() {
+        const url = document.getElementById('firebaseDbUrlInput').value.trim().replace(/\/+$/, '');
+        if (url && !url.startsWith('https://')) {
+            showToast('يجب أن يبدأ الرابط بـ https://');
+            return;
+        }
+        localStorage.setItem(CLOUD_URL_KEY, url);
+        closeModal('cloudConfigModal');
+        updateSyncBanner();
+        startRealtimeSync();
+        showToast(url ? 'تم تفعيل المزامنة السحابية ✓' : 'تم إيقاف المزامنة السحابية');
+    }
+
+    function clearCloudConfig() {
+        localStorage.removeItem(CLOUD_URL_KEY);
+        closeModal('cloudConfigModal');
+        updateSyncBanner();
+        startRealtimeSync();
+        showToast('تمت العودة للوضع المحلي');
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                appState.currentUser = parsed.currentUser || null;
+                appState.contacts = Array.isArray(parsed.contacts) ? parsed.contacts : [];
+                appState.roomMessages = parsed.roomMessages && typeof parsed.roomMessages === 'object' ? parsed.roomMessages : {};
+            } catch (_) {}
+        }
+        updateHeaderAccountUI();
+        updateSyncBanner();
+        renderContacts();
+        startRealtimeSync();
+    }
+
+    function saveState(broadcast = true) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
             currentUser: appState.currentUser,
-            contacts: appState.contacts
+            contacts: appState.contacts,
+            roomMessages: appState.roomMessages
         }));
+        if (broadcast && channel) {
+            channel.postMessage({ type: 'STATE_UPDATED', roomMessages: appState.roomMessages });
+        }
+    }
+
+    if (channel) {
+        channel.onmessage = (event) => {
+            if (event.data && event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
+                appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    currentUser: appState.currentUser,
+                    contacts: appState.contacts,
+                    roomMessages: appState.roomMessages
+                }));
+                renderContacts(document.getElementById('searchInput').value.trim());
+                if (appState.activeContactId) renderMessages();
+            }
+        };
+    }
+
+    function mergeMessageMaps(localMap, remoteMap) {
+        const merged = { ...localMap };
+        for (const roomId of Object.keys(remoteMap || {})) {
+            const existing = Array.isArray(merged[roomId]) ? merged[roomId] : [];
+            const incoming = Array.isArray(remoteMap[roomId])
+                ? remoteMap[roomId]
+                : Object.values(remoteMap[roomId] || {});
+            const byId = new Map();
+            for (const m of existing) {
+                if (m && m.id) byId.set(m.id, m);
+            }
+            for (const m of incoming) {
+                if (m && m.id) byId.set(m.id, m);
+            }
+            merged[roomId] = Array.from(byId.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        }
+        return merged;
+    }
+
+    async function fetchCloudRoom(roomId) {
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json`);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data) return;
+            const list = Object.values(data).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            appState.roomMessages[roomId] = list;
+            saveState(false);
+            renderContacts(document.getElementById('searchInput').value.trim());
+            if (appState.activeContactId) {
+                const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+                if (contact && getRoomId(getMyId(), contact.phone) === roomId) {
+                    renderMessages();
+                }
+            }
+        } catch (_) {}
+    }
+
+    async function pushCloudMessage(roomId, msg) {
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        try {
+            await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(msg)
+            });
+        } catch (_) {}
+    }
+
+    function startRealtimeSync() {
+        if (pollTimer) clearInterval(pollTimer);
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+
+        const syncAll = () => {
+            const myId = getMyId();
+            const roomIds = new Set();
+            for (const c of appState.contacts) {
+                roomIds.add(getRoomId(myId, c.phone));
+            }
+            if (appState.activeContactId) {
+                const active = appState.contacts.find(c => c.id === appState.activeContactId);
+                if (active) roomIds.add(getRoomId(myId, active.phone));
+            }
+            roomIds.forEach(rId => fetchCloudRoom(rId));
+        };
+
+        syncAll();
+        pollTimer = setInterval(syncAll, 2500);
     }
 
     function showToast(msg) {
@@ -924,7 +1096,6 @@
         setTimeout(() => { toast.style.display = 'none'; }, 3000);
     }
 
-    // تحديث الواجهة العلوية بعد تسجيل الدخول
     function updateHeaderAccountUI() {
         const label = document.getElementById('headerAccountLabel');
         const avatar = document.getElementById('headerAvatar');
@@ -935,7 +1106,6 @@
         }
     }
 
-    // --- نظام تسجيل الدخول + Captcha ---
     function openLoginModal() {
         document.getElementById('loginStep1').style.display = 'block';
         document.getElementById('loginStep2').style.display = 'none';
@@ -979,7 +1149,6 @@
         document.getElementById('loginStep1').style.display = 'block';
     }
 
-    // توليد صورة الأرقام العشوائية
     function generateCaptcha() {
         const canvas = document.getElementById('captchaCanvas');
         const ctx = canvas.getContext('2d');
@@ -989,7 +1158,6 @@
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // خطوط تشويش بصرية
         for (let i = 0; i < 6; i++) {
             ctx.strokeStyle = i % 2 === 0 ? 'rgba(14, 165, 233, 0.4)' : 'rgba(16, 185, 129, 0.4)';
             ctx.lineWidth = 1.5;
@@ -999,7 +1167,6 @@
             ctx.stroke();
         }
 
-        // رسم الأرقام العشوائية
         ctx.font = 'bold 28px monospace';
         ctx.fillStyle = '#38bdf8';
         ctx.textBaseline = 'middle';
@@ -1027,10 +1194,12 @@
         saveState();
         updateHeaderAccountUI();
         closeModal('loginModal');
+        renderContacts();
+        if (appState.activeContactId) renderMessages();
+        startRealtimeSync();
         showToast('تم تسجيل الدخول بنجاح في سابت ✓');
     }
 
-    // --- البحث وإضافة الأشخاص ---
     function focusSearchToAdd() {
         const input = document.getElementById('searchInput');
         input.focus();
@@ -1042,10 +1211,8 @@
         const resultBox = document.getElementById('searchResultBox');
         const digitsOnly = clean.replace(/[^0-9+]/g, '');
 
-        // تصفية جهات الاتصال الحالية
         renderContacts(clean);
 
-        // التحقق مما إذا كان المستخدم كتب رقماً كاملاً (8 أرقام فأكثر) غير مضاف مسبقاً
         if (digitsOnly.length >= 8) {
             const exists = appState.contacts.some(c => c.phone.includes(digitsOnly));
             if (!exists) {
@@ -1079,14 +1246,14 @@
 
         const newContact = {
             id: 'user-' + Date.now(),
-            name: name,
-            phone: appState.pendingNumber,
-            messages: []
+            name,
+            phone: appState.pendingNumber
         };
 
         appState.contacts.unshift(newContact);
         saveState();
         renderContacts();
+        startRealtimeSync();
 
         document.getElementById('searchInput').value = '';
         document.getElementById('searchResultBox').style.display = 'none';
@@ -1094,7 +1261,6 @@
         showToast(`تمت إضافة "${name}" بنجاح`);
     }
 
-    // عرض قائمة جهات الاتصال في الصفحة الرئيسية
     function renderContacts(filter = '') {
         const list = document.getElementById('contactsList');
         const filtered = appState.contacts.filter(c =>
@@ -1112,8 +1278,11 @@
             return;
         }
 
+        const myId = getMyId();
         list.innerHTML = filtered.map(contact => {
-            const lastMsg = contact.messages[contact.messages.length - 1];
+            const roomId = getRoomId(myId, contact.phone);
+            const msgs = appState.roomMessages[roomId] || [];
+            const lastMsg = msgs[msgs.length - 1];
             const preview = lastMsg
                 ? (lastMsg.type === 'audio' ? '🎤 مقطع صوتي' : lastMsg.content)
                 : `رقم مسجل: ${contact.phone}`;
@@ -1134,7 +1303,6 @@
         }).join('');
     }
 
-    // --- صفحة المحادثات والرسائل النصية والصوتية ---
     function openChatScreen(contactId) {
         const contact = appState.contacts.find(c => c.id === contactId);
         if (!contact) return;
@@ -1144,12 +1312,13 @@
         document.getElementById('activeChatAvatar').textContent = contact.name.charAt(0);
         document.getElementById('chatScreen').classList.add('active');
         renderMessages();
+        fetchCloudRoom(getRoomId(getMyId(), contact.phone));
     }
 
     function closeChatScreen() {
         document.getElementById('chatScreen').classList.remove('active');
         appState.activeContactId = null;
-        renderContacts();
+        renderContacts(document.getElementById('searchInput').value.trim());
     }
 
     function getCurrentTime() {
@@ -1162,20 +1331,25 @@
         const container = document.getElementById('messagesContainer');
         if (!contact) return;
 
-        container.innerHTML = contact.messages.map(msg => {
+        const myId = getMyId();
+        const roomId = getRoomId(myId, contact.phone);
+        const messages = appState.roomMessages[roomId] || [];
+
+        container.innerHTML = messages.map(msg => {
+            const directionClass = (msg.senderId === myId) ? 'sent' : 'received';
             if (msg.type === 'audio') {
                 return `
-                    <div class="message-bubble ${msg.sender}">
+                    <div class="message-bubble ${directionClass}">
                         <div style="font-size:12px; margin-bottom:2px;">🎤 رسالة صوتية</div>
                         <audio controls src="${msg.content}"></audio>
-                        <div class="msg-meta">${msg.time}</div>
+                        <div class="msg-meta">${msg.time || ''}</div>
                     </div>
                 `;
             }
             return `
-                <div class="message-bubble ${msg.sender}">
-                    <div>${msg.content}</div>
-                    <div class="msg-meta">${msg.time}</div>
+                <div class="message-bubble ${directionClass}">
+                    <div>${escapeHtml(msg.content)}</div>
+                    <div class="msg-meta">${msg.time || ''}</div>
                 </div>
             `;
         }).join('');
@@ -1183,39 +1357,46 @@
         container.scrollTop = container.scrollHeight;
     }
 
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function appendMessageToActiveRoom(type, content) {
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+
+        const myId = getMyId();
+        const roomId = getRoomId(myId, contact.phone);
+        const msg = {
+            id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            senderId: myId,
+            senderName: appState.currentUser ? appState.currentUser.identifier : 'مستخدم',
+            type,
+            content,
+            time: getCurrentTime(),
+            ts: Date.now()
+        };
+
+        if (!Array.isArray(appState.roomMessages[roomId])) {
+            appState.roomMessages[roomId] = [];
+        }
+        appState.roomMessages[roomId].push(msg);
+        saveState(true);
+        renderMessages();
+        pushCloudMessage(roomId, msg);
+    }
+
     function sendTextMessage() {
         const input = document.getElementById('messageInput');
         const text = input.value.trim();
         if (!text || !appState.activeContactId) return;
 
-        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
-        contact.messages.push({
-            type: 'text',
-            sender: 'sent',
-            content: text,
-            time: getCurrentTime()
-        });
-
+        appendMessageToActiveRoom('text', text);
         input.value = '';
-        saveState();
-        renderMessages();
-
-        // محاكاة رد تفاعلي سريع للتجربة
-        setTimeout(() => {
-            if (appState.activeContactId === contact.id) {
-                contact.messages.push({
-                    type: 'text',
-                    sender: 'received',
-                    content: `تم استلام رسالتك عبر سابت: "${text}"`,
-                    time: getCurrentTime()
-                });
-                saveState();
-                renderMessages();
-            }
-        }, 900);
     }
 
-    // تسجيل وإرسال مقطع صوتي حقيقي
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
@@ -1237,17 +1418,7 @@
                     const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
                     const reader = new FileReader();
                     reader.onloadend = () => {
-                        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
-                        if (contact) {
-                            contact.messages.push({
-                                type: 'audio',
-                                sender: 'sent',
-                                content: reader.result,
-                                time: getCurrentTime()
-                            });
-                            saveState();
-                            renderMessages();
-                        }
+                        appendMessageToActiveRoom('audio', reader.result);
                     };
                     reader.readAsDataURL(audioBlob);
                     stream.getTracks().forEach(track => track.stop());
@@ -1257,7 +1428,7 @@
                 isRecording = true;
                 micBtn.classList.add('recording');
                 showToast('جاري التسجيل الصوتي... اضغط مرة أخرى للإرسال');
-            } catch (err) {
+            } catch (_) {
                 showToast('يرجى السماح بصلاحية الميكروفون للتسجيل الصوتي');
             }
         } else {
@@ -1268,7 +1439,6 @@
         }
     }
 
-    // تشغيل التطبيق عند الفتح
     loadState();
 </script>
 </body>
