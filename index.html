@@ -13,8 +13,6 @@
             --bg-shell: #030911;
             --bg-app: #07131d;
             --bg-card: #0e1e2b;
-            --bg-card-active: #082d39;
-            --bg-pill: #0b1924;
             --bg-input: #0b1a26;
             --cyan: #00d2d3;
             --teal: #10b981;
@@ -60,7 +58,6 @@
             border-right: 1px solid var(--border);
         }
 
-        /* Header */
         .top-header {
             display: flex;
             justify-content: space-between;
@@ -80,12 +77,12 @@
             padding: 5px 7px 5px 14px;
             border-radius: 999px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .profile-trigger:hover {
             border-color: var(--cyan);
-            box-shadow: 0 0 16px rgba(0, 210, 211, 0.2);
+            box-shadow: 0 0 14px rgba(0, 210, 211, 0.2);
         }
 
         .avatar-circle {
@@ -107,7 +104,6 @@
             font-size: 13px;
             font-weight: 700;
             color: #cbd5e1;
-            letter-spacing: 0.3px;
         }
 
         .app-title-group {
@@ -120,7 +116,6 @@
             font-size: 25px;
             font-weight: 800;
             color: #f8fafc;
-            letter-spacing: -0.5px;
         }
 
         .app-logo-badge {
@@ -134,10 +129,8 @@
             font-weight: 800;
             font-size: 19px;
             color: #04131c;
-            box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
         }
 
-        /* Search */
         .search-section {
             padding: 6px 18px 10px;
         }
@@ -185,10 +178,6 @@
             padding: 4px;
         }
 
-        .search-voice-btn:hover {
-            color: var(--cyan);
-        }
-
         .search-results-area {
             margin-top: 8px;
             background: var(--bg-card);
@@ -196,11 +185,6 @@
             border: 1px solid var(--cyan);
             padding: 11px 13px;
             display: none;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .search-results-area.not-found {
-            border-color: rgba(239, 68, 68, 0.65);
         }
 
         .search-result-item {
@@ -210,7 +194,6 @@
             gap: 10px;
         }
 
-        /* Section Header & Filter Chips */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -275,27 +258,24 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.2s ease;
         }
 
         .chip-btn.active {
             background: rgba(6, 182, 212, 0.16);
             border-color: #22d3ee;
             color: #67e8f9;
-            box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
         }
 
-        /* Main Content */
         .main-content {
             flex: 1;
             overflow-y: auto;
-            padding: 0 16px 96px;
+            padding: 6px 18px 98px;
         }
 
         .chat-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .chat-item {
@@ -307,71 +287,29 @@
             border-radius: 20px;
             border: 1px solid var(--border);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
-        .chat-item.featured-pin {
-            background: linear-gradient(135deg, rgba(11, 56, 70, 0.95), rgba(8, 35, 48, 0.95));
+        .chat-item:hover,
+        .chat-item:focus-visible {
             border-color: var(--border-active);
-            box-shadow: 0 0 22px rgba(0, 229, 255, 0.16), inset 0 0 18px rgba(0, 229, 255, 0.08);
-        }
-
-        .chat-item:hover {
-            border-color: rgba(34, 211, 238, 0.55);
-            transform: translateY(-1px);
-        }
-
-        .avatar-wrap {
-            position: relative;
-            flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(11, 56, 70, 0.95), rgba(8, 35, 48, 0.95));
+            box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 18px rgba(0, 229, 255, 0.16);
+            outline: none;
         }
 
         .chat-avatar {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             background: linear-gradient(135deg, #0ea5e9, #10b981);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 19px;
+            font-size: 18px;
             color: #fff;
-            overflow: hidden;
-            border: 1.5px solid rgba(255, 255, 255, 0.18);
-        }
-
-        .chat-avatar.initial-teal {
-            background: linear-gradient(145deg, #0891b2, #10b981);
-            border-color: #34d399;
-        }
-
-        .online-dot {
-            position: absolute;
-            bottom: 1px;
-            left: 1px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #10b981;
-            border: 2px solid #082733;
-        }
-
-        .group-mini-avatar {
-            position: absolute;
-            bottom: -2px;
-            left: -2px;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #ec4899;
-            color: #fff;
-            font-size: 10px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #0d1f2e;
+            flex-shrink: 0;
         }
 
         .chat-info {
@@ -389,45 +327,19 @@
             margin-bottom: 3px;
         }
 
-        .chat-preview-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .chat-preview {
             font-size: 12.5px;
             color: #94a3b8;
-        }
-
-        .chat-preview {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .wave-bars {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            height: 13px;
-        }
-
-        .wave-bars span {
-            width: 2.5px;
-            border-radius: 99px;
-            background: #5eead4;
-        }
-
-        .wave-bars span:nth-child(1) { height: 5px; }
-        .wave-bars span:nth-child(2) { height: 11px; }
-        .wave-bars span:nth-child(3) { height: 7px; }
-        .wave-bars span:nth-child(4) { height: 13px; }
-        .wave-bars span:nth-child(5) { height: 6px; }
-        .wave-bars span:nth-child(6) { height: 10px; }
-
         .chat-meta-col {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 6px;
+            gap: 4px;
             flex-shrink: 0;
         }
 
@@ -435,37 +347,6 @@
             font-size: 11.5px;
             color: #7d96a8;
             font-weight: 600;
-        }
-
-        .chat-badges-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .pin-icon {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
-        .unread-pill {
-            min-width: 20px;
-            height: 20px;
-            padding: 0 6px;
-            border-radius: 999px;
-            background: #06b6d4;
-            color: #04151e;
-            font-size: 11px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .check-double {
-            color: #22c55e;
-            font-size: 13px;
-            font-weight: 800;
         }
 
         .add-person-btn {
@@ -485,14 +366,14 @@
 
         .empty-state {
             text-align: center;
-            padding: 40px 20px;
+            padding: 44px 20px;
             color: var(--text-muted);
             background: rgba(14, 30, 44, 0.55);
             border: 1px dashed var(--border);
             border-radius: 18px;
+            line-height: 1.7;
         }
 
-        /* Bottom Navigation */
         .bottom-nav {
             position: absolute;
             bottom: 0;
@@ -523,7 +404,6 @@
             cursor: pointer;
             padding: 6px 2px;
             border-radius: 14px;
-            transition: all 0.2s ease;
         }
 
         .nav-btn.active {
@@ -531,7 +411,6 @@
             background: rgba(34, 211, 238, 0.12);
         }
 
-        /* Chat Screen */
         .chat-screen {
             position: absolute;
             inset: 0;
@@ -539,7 +418,6 @@
             z-index: 30;
             display: none;
             flex-direction: column;
-            animation: slideInRight 0.22s ease;
         }
 
         .chat-screen.active {
@@ -657,7 +535,6 @@
         .mic-btn.recording {
             background: var(--danger);
             color: #fff;
-            animation: pulse 1.2s infinite;
         }
 
         .send-btn {
@@ -665,7 +542,6 @@
             color: #fff;
         }
 
-        /* Modals */
         .modal-overlay {
             position: absolute;
             inset: 0;
@@ -844,22 +720,6 @@
             display: none;
             white-space: nowrap;
         }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideInRight {
-            from { transform: translateX(100%); }
-            to { transform: translateX(0); }
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-        }
     </style>
 </head>
 <body>
@@ -867,8 +727,8 @@
 <div class="app-container">
     <header class="top-header">
         <button class="profile-trigger" onclick="openLoginModal()" title="الحساب وتسجيل الدخول">
-            <div class="avatar-circle" id="headerAvatar">J</div>
-            <span class="profile-status-text" id="headerAccountLabel" dir="ltr">0549260127</span>
+            <div class="avatar-circle" id="headerAvatar">س</div>
+            <span class="profile-status-text" id="headerAccountLabel">تسجيل الدخول</span>
         </button>
 
         <div class="app-title-group">
@@ -883,8 +743,8 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="searchInput" placeholder="ابحث عن محادثة، جهة اتصال أو رسالة..." oninput="handleSearch(this.value)">
-            <button type="button" class="search-voice-btn" onclick="showToast('اكتب الرقم الكامل لإضافة جهة اتصال مسجلة')" title="بحث">
+            <input type="text" id="searchInput" placeholder="اكتب رقم الشخص لإضافته أو ابحث في جهاتك..." oninput="handleSearch(this.value)">
+            <button type="button" class="search-voice-btn" onclick="focusSearchToAdd()" title="إضافة رقم">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
                     <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -900,9 +760,9 @@
     <div class="section-header">
         <div class="section-title-wrap">
             <span class="section-title" id="sectionTitleText">المحادثات وجهات الاتصال</span>
-            <span class="count-badge" id="sectionCountBadge">3</span>
+            <span class="count-badge" id="sectionCountBadge">0</span>
         </div>
-        <button type="button" class="see-all-link" onclick="focusSearchToAdd()">رؤية الكل</button>
+        <button type="button" class="see-all-link" onclick="focusSearchToAdd()">+ إضافة</button>
     </div>
 
     <div class="filter-chips" id="filterChips">
@@ -940,7 +800,6 @@
         </button>
     </nav>
 
-    <!-- Chat Screen -->
     <section class="chat-screen" id="chatScreen">
         <div class="chat-header">
             <button class="back-btn" onclick="closeChatScreen()" title="رجوع">
@@ -952,7 +811,7 @@
             <div class="chat-avatar" id="activeChatAvatar">ص</div>
             <div class="chat-info">
                 <div class="chat-name" id="activeChatName">اسم الشخص</div>
-                <div class="chat-time" style="color: var(--teal);">متصل الآن • مزامنة مباشرة</div>
+                <div class="chat-time" style="color: var(--teal);">متصل الآن</div>
             </div>
         </div>
 
@@ -977,7 +836,6 @@
         </div>
     </section>
 
-    <!-- Login Modal -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -1007,11 +865,6 @@
                     <input type="text" id="loginIdentifier" class="form-control" placeholder="05XXXXXXXX" dir="ltr">
                 </div>
 
-                <div class="form-group">
-                    <label>رابط قاعدة البيانات السحابية (اختياري - للمزامنة بين الأجهزة):</label>
-                    <input type="text" id="loginFirebaseUrl" class="form-control" placeholder="https://your-project-default-rtdb.firebaseio.com" dir="ltr">
-                </div>
-
                 <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي</button>
             </div>
 
@@ -1034,7 +887,6 @@
         </div>
     </div>
 
-    <!-- Confirm Add Modal -->
     <div class="modal-overlay" id="confirmAddModal">
         <div class="modal-card" style="text-align: center;">
             <div class="chat-avatar" style="margin: 0 auto 12px; width: 60px; height: 60px; font-size: 24px;">؟</div>
@@ -1047,7 +899,6 @@
         </div>
     </div>
 
-    <!-- Name Person Modal -->
     <div class="modal-overlay" id="namePersonModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -1066,72 +917,8 @@
 </div>
 
 <script>
-    const DEFAULT_FIREBASE_DB_URL = '';
-
-    const STORAGE_KEY = 'sabt_app_data_v4';
-    const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
-    const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
+    const STORAGE_KEY = 'sabt_app_data_v5';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
-
-    const DEMO_SHOWCASE_CONTACTS = [
-        {
-            id: 'demo-badr',
-            name: 'بدر العتيبي',
-            phone: '0500000101',
-            time: '01:48 p',
-            preview: 'مقطع صوتي (0:45)',
-            isAudioWave: true,
-            pinned: true,
-            unread: 1,
-            online: true,
-            category: 'pinned',
-            avatarStyle: 'initial-teal'
-        },
-        {
-            id: 'demo-ahmed',
-            name: 'أحمد خالد',
-            phone: '0500000102',
-            time: '01:30 p',
-            preview: '📷 أرسل صورة: تفاصيل الاجتماع اليوم',
-            readCheck: true,
-            category: 'work'
-        },
-        {
-            id: 'demo-team',
-            name: 'فريق التصميم والتطوير 🚀',
-            phone: '0500000103',
-            time: '12:15 p',
-            preview: 'سارة: تم تحديث الواجهات الجديدة',
-            unread: 3,
-            isGroup: true,
-            category: 'groups'
-        },
-        {
-            id: 'demo-fatima',
-            name: 'فاطمة عبد الله',
-            phone: '0500000104',
-            time: 'أمس',
-            preview: 'اتفقنا، بلتقي الساعة الخامسة إن شاء الله',
-            category: 'all'
-        },
-        {
-            id: 'demo-sara',
-            name: 'سارة الأحمد',
-            phone: '0500000105',
-            time: 'أمس',
-            preview: 'تم إرسال الملفات المطلوبة 📄',
-            readCheck: true,
-            category: 'work'
-        },
-        {
-            id: 'demo-faisal',
-            name: 'فيصل الحربي',
-            phone: '0500000106',
-            time: 'أمس',
-            preview: 'أهلاً بك، متى موعد اللقاء؟',
-            category: 'all'
-        }
-    ];
 
     let appState = {
         currentUser: null,
@@ -1144,18 +931,6 @@
         contacts: [],
         roomMessages: {}
     };
-
-    let registeredUsersMap = {};
-    let pollTimer = null;
-    let lastCloudErrorAt = 0;
-
-    function notifyCloudIssue(msg) {
-        const now = Date.now();
-        if (now - lastCloudErrorAt > 8000) {
-            lastCloudErrorAt = now;
-            showToast(msg);
-        }
-    }
 
     function normalizePhoneOrId(raw) {
         const trimmed = (raw || '').trim().toLowerCase();
@@ -1178,103 +953,18 @@
         return [normalizePhoneOrId(idA) || 'guest', normalizePhoneOrId(idB) || 'unknown'].sort().join('__');
     }
 
-    function getCloudUrl() {
-        return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
-    }
-
-    function setCloudUrl(url) {
-        const clean = (url || '').trim().replace(/\/+$/, '');
-        if (clean) localStorage.setItem(CLOUD_URL_KEY, clean);
-        else localStorage.removeItem(CLOUD_URL_KEY);
-    }
-
-    async function registerCurrentUserInDirectory() {
-        if (!appState.currentUser || !appState.currentUser.identifier) return;
-        const raw = appState.currentUser.identifier.trim();
-        const norm = normalizePhoneOrId(raw);
-        if (!norm) return;
-
-        const record = {
-            id: norm,
-            identifier: raw,
-            provider: appState.currentUser.provider || 'رقم الهاتف',
-            updatedAt: Date.now()
-        };
-        registeredUsersMap[norm] = record;
-        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
-        if (channel) channel.postMessage({ type: 'USERS_UPDATED', users: registeredUsersMap });
-
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(record)
-            });
-            if (!res.ok) notifyCloudIssue('تعذر تسجيل الحساب في Firebase (تحقق من Rules)');
-        } catch (_) {
-            notifyCloudIssue('تعذر الاتصال بـ Firebase أثناء تسجيل الحساب');
-        }
-    }
-
-    async function fetchRegisteredUsers() {
-        try {
-            const localMap = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '{}');
-            registeredUsersMap = { ...localMap, ...registeredUsersMap };
-        } catch (_) {}
-
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return registeredUsersMap;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_users.json?t=${Date.now()}`);
-            if (!res.ok) return registeredUsersMap;
-            const data = await res.json();
-            if (data && typeof data === 'object') {
-                const normalizedCloud = {};
-                for (const [k, v] of Object.entries(data)) {
-                    if (!v) continue;
-                    const normKey = normalizePhoneOrId((v && v.identifier) || k) || k;
-                    normalizedCloud[normKey] = { ...v, id: normKey };
-                }
-                registeredUsersMap = { ...registeredUsersMap, ...normalizedCloud };
-                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
-            }
-        } catch (_) {}
-        return registeredUsersMap;
-    }
-
-    function isUserRegistered(query) {
-        const norm = normalizePhoneOrId(query);
-        if (!norm) return null;
-        if (registeredUsersMap[norm]) return registeredUsersMap[norm];
-        for (const [key, u] of Object.entries(registeredUsersMap)) {
-            if (normalizePhoneOrId((u && u.identifier) || key) === norm) return u;
-        }
-        return null;
-    }
-
     function loadState() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
             try {
                 const parsed = JSON.parse(saved);
                 appState.currentUser = parsed.currentUser || null;
-                appState.contacts = Array.isArray(parsed.contacts) ? parsed.contacts : [...DEMO_SHOWCASE_CONTACTS];
+                appState.contacts = Array.isArray(parsed.contacts) ? parsed.contacts : [];
                 appState.roomMessages = parsed.roomMessages && typeof parsed.roomMessages === 'object' ? parsed.roomMessages : {};
-            } catch (_) {
-                appState.contacts = [...DEMO_SHOWCASE_CONTACTS];
-            }
-        } else {
-            appState.contacts = [...DEMO_SHOWCASE_CONTACTS];
+            } catch (_) {}
         }
-
         updateHeaderAccountUI();
-        fetchRegisteredUsers().then(() => {
-            if (appState.currentUser) registerCurrentUserInDirectory();
-        });
         renderContacts();
-        startRealtimeSync();
     }
 
     function saveState(broadcast = true) {
@@ -1290,20 +980,15 @@
 
     if (channel) {
         channel.onmessage = (event) => {
-            if (!event.data) return;
-            if (event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
-                appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    currentUser: appState.currentUser,
-                    contacts: appState.contacts,
-                    roomMessages: appState.roomMessages
-                }));
-                renderContacts(document.getElementById('searchInput').value.trim());
-                if (appState.activeContactId) renderMessages();
-            } else if (event.data.type === 'USERS_UPDATED' && event.data.users) {
-                registeredUsersMap = { ...registeredUsersMap, ...event.data.users };
-                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
-            }
+            if (!event.data || event.data.type !== 'STATE_UPDATED' || !event.data.roomMessages) return;
+            appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                currentUser: appState.currentUser,
+                contacts: appState.contacts,
+                roomMessages: appState.roomMessages
+            }));
+            renderContacts(document.getElementById('searchInput').value.trim());
+            if (appState.activeContactId) renderMessages();
         };
     }
 
@@ -1320,56 +1005,6 @@
         return merged;
     }
 
-    async function fetchCloudRoom(roomId) {
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json?t=${Date.now()}`);
-            if (!res.ok) return;
-            const data = await res.json();
-            if (!data) return;
-            const list = Object.values(data).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-            appState.roomMessages[roomId] = list;
-            saveState(false);
-            renderContacts(document.getElementById('searchInput').value.trim());
-            if (appState.activeContactId) {
-                const contact = appState.contacts.find(c => c.id === appState.activeContactId);
-                if (contact && getRoomId(getMyId(), contact.phone) === roomId) renderMessages();
-            }
-        } catch (_) {}
-    }
-
-    async function pushCloudMessage(roomId, msg) {
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(msg)
-            });
-            if (!res.ok) notifyCloudIssue('لم تُحفظ الرسالة في Firebase (تحقق من Rules)');
-        } catch (_) {}
-    }
-
-    function startRealtimeSync() {
-        if (pollTimer) clearInterval(pollTimer);
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        const syncAll = () => {
-            fetchRegisteredUsers();
-            const myId = getMyId();
-            const roomIds = new Set(appState.contacts.map(c => getRoomId(myId, c.phone)));
-            if (appState.activeContactId) {
-                const active = appState.contacts.find(c => c.id === appState.activeContactId);
-                if (active) roomIds.add(getRoomId(myId, active.phone));
-            }
-            roomIds.forEach(rId => fetchCloudRoom(rId));
-        };
-        syncAll();
-        pollTimer = setInterval(syncAll, 2000);
-    }
-
     function showToast(msg) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
@@ -1384,13 +1019,12 @@
             label.textContent = appState.currentUser.identifier;
             avatar.textContent = appState.currentUser.identifier.charAt(0).toUpperCase() || 'س';
         } else {
-            label.textContent = '0549260127';
-            avatar.textContent = 'J';
+            label.textContent = 'تسجيل الدخول';
+            avatar.textContent = 'س';
         }
     }
 
     function openLoginModal() {
-        document.getElementById('loginFirebaseUrl').value = getCloudUrl();
         document.getElementById('loginStep1').style.display = 'block';
         document.getElementById('loginStep2').style.display = 'none';
         document.getElementById('loginModal').classList.add('active');
@@ -1409,9 +1043,6 @@
     function goToCaptchaStep() {
         const val = document.getElementById('loginIdentifier').value.trim();
         if (!val) return showToast('يرجى إدخال الرقم أو الحساب أولاً');
-        const fbUrl = document.getElementById('loginFirebaseUrl').value.trim();
-        if (fbUrl && !fbUrl.startsWith('https://')) return showToast('رابط Firebase يجب أن يبدأ بـ https://');
-        setCloudUrl(fbUrl);
         document.getElementById('loginStep1').style.display = 'none';
         document.getElementById('loginStep2').style.display = 'block';
         document.getElementById('captchaInput').value = '';
@@ -1442,7 +1073,7 @@
         }
     }
 
-    async function completeLogin() {
+    function completeLogin() {
         const entered = document.getElementById('captchaInput').value.trim();
         if (entered !== appState.captchaCode) {
             showToast('الأرقام غير مطابقة! حاول مرة أخرى');
@@ -1453,19 +1084,17 @@
             provider: appState.selectedProvider,
             identifier: document.getElementById('loginIdentifier').value.trim()
         };
-        await registerCurrentUserInDirectory();
         saveState();
         updateHeaderAccountUI();
         closeModal('loginModal');
         renderContacts();
         if (appState.activeContactId) renderMessages();
-        startRealtimeSync();
         showToast('تم تسجيل الدخول بنجاح في سابت ✓');
     }
 
     function focusSearchToAdd() {
         document.getElementById('searchInput').focus();
-        showToast('اكتب الرقم الكامل لصديقك للتحقق من تسجيله وإضافته');
+        showToast('اكتب رقم الشخص لإضافته إلى المحادثات');
     }
 
     function setFilterChip(filter, btn) {
@@ -1490,7 +1119,7 @@
         renderContacts(document.getElementById('searchInput').value.trim());
     }
 
-    async function handleSearch(query) {
+    function handleSearch(query) {
         const clean = query.trim();
         const resultBox = document.getElementById('searchResultBox');
         const contentBox = document.getElementById('searchResultContent');
@@ -1500,42 +1129,24 @@
 
         if (!clean || normQuery.length < 8) {
             resultBox.style.display = 'none';
-            resultBox.classList.remove('not-found');
             return;
         }
 
         const alreadyAdded = appState.contacts.some(c => normalizePhoneOrId(c.phone) === normQuery);
         if (alreadyAdded) {
             resultBox.style.display = 'none';
-            resultBox.classList.remove('not-found');
             return;
         }
 
-        await fetchRegisteredUsers();
-        const registered = isUserRegistered(clean);
-
-        if (registered) {
-            appState.pendingNumber = registered.identifier || clean;
-            resultBox.classList.remove('not-found');
-            contentBox.innerHTML = `
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--teal);">✓ مستخدم مسجل في سابت</div>
-                    <div style="font-size: 13px; color: var(--text-muted);" dir="ltr">${escapeHtml(appState.pendingNumber)}</div>
-                </div>
-                <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
-            `;
-            resultBox.style.display = 'block';
-        } else {
-            appState.pendingNumber = '';
-            resultBox.classList.add('not-found');
-            contentBox.innerHTML = `
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--danger);">✕ هذا الرقم غير مسجل في تطبيق سابت</div>
-                    <div style="font-size: 12px; color: var(--text-muted);">تأكد من ربط Firebase وأن صاحب الرقم قد سجّل دخوله.</div>
-                </div>
-            `;
-            resultBox.style.display = 'block';
-        }
+        appState.pendingNumber = clean;
+        contentBox.innerHTML = `
+            <div>
+                <div style="font-size: 13px; font-weight: 700; color: var(--teal);">إضافة رقم إلى سابت</div>
+                <div style="font-size: 13px; color: var(--text-muted);" dir="ltr">${escapeHtml(clean)}</div>
+            </div>
+            <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
+        `;
+        resultBox.style.display = 'block';
     }
 
     function triggerAddConfirmation() {
@@ -1559,13 +1170,12 @@
             name,
             phone: appState.pendingNumber,
             time: getCurrentTime(),
-            preview: `رقم مسجل: ${appState.pendingNumber}`,
+            preview: `رقم: ${appState.pendingNumber}`,
             category: 'all'
         };
         appState.contacts.unshift(newContact);
         saveState();
         renderContacts();
-        startRealtimeSync();
 
         document.getElementById('searchInput').value = '';
         document.getElementById('searchResultBox').style.display = 'none';
@@ -1587,11 +1197,10 @@
         else if (appState.activeFilter === 'pinned') items = items.filter(c => c.pinned);
         else if (appState.activeFilter === 'work') items = items.filter(c => c.category === 'work');
 
-        const totalUnread = appState.contacts.reduce((sum, c) => sum + (c.unread || 0), 0);
-        document.getElementById('sectionCountBadge').textContent = totalUnread || items.length;
+        document.getElementById('sectionCountBadge').textContent = items.length;
 
         if (items.length === 0) {
-            list.innerHTML = `<div class="empty-state"><p>لا توجد محادثات مطابقة للتصفية الحالية.</p></div>`;
+            list.innerHTML = `<div class="empty-state"><p>لا توجد محادثات بعد.<br>اكتب رقم الشخص في شريط البحث بالأعلى لإضافته.</p></div>`;
             return;
         }
 
@@ -1600,41 +1209,19 @@
             const msgs = appState.roomMessages[roomId] || [];
             const lastMsg = msgs[msgs.length - 1];
             const previewText = lastMsg
-                ? (lastMsg.type === 'audio' ? 'مقطع صوتي' : lastMsg.content)
-                : (contact.preview || `رقم مسجل: ${contact.phone}`);
+                ? (lastMsg.type === 'audio' ? '🎤 مقطع صوتي' : lastMsg.content)
+                : (contact.preview || `رقم: ${contact.phone}`);
             const timeText = lastMsg ? lastMsg.time : (contact.time || 'جديد');
 
-            const waveHtml = (!lastMsg && contact.isAudioWave)
-                ? `<span class="wave-bars"><span></span><span></span><span></span><span></span><span></span><span></span></span>`
-                : '';
-
-            const badgesHtml = `
-                ${contact.pinned ? '<span class="pin-icon">📌</span>' : ''}
-                ${(contact.unread || 0) > 0 ? `<span class="unread-pill">${contact.unread}</span>` : ''}
-                ${contact.readCheck ? '<span class="check-double">✓✓</span>' : ''}
-            `;
-
-            const avatarContent = contact.avatarStyle === 'initial-teal'
-                ? escapeHtml(contact.name.charAt(0))
-                : escapeHtml(contact.name.charAt(0));
-
             return `
-                <div class="chat-item ${contact.pinned ? 'featured-pin' : ''}" onclick="openChatScreen('${contact.id}')">
-                    <div class="avatar-wrap">
-                        <div class="chat-avatar ${contact.avatarStyle || ''}">${avatarContent}</div>
-                        ${contact.online ? '<span class="online-dot"></span>' : ''}
-                        ${contact.isGroup ? '<span class="group-mini-avatar">👥</span>' : ''}
-                    </div>
+                <div class="chat-item" tabindex="0" onclick="openChatScreen('${contact.id}')">
+                    <div class="chat-avatar">${escapeHtml(contact.name.charAt(0))}</div>
                     <div class="chat-info">
                         <div class="chat-name">${escapeHtml(contact.name)}</div>
-                        <div class="chat-preview-row">
-                            <span class="chat-preview">${escapeHtml(previewText)}</span>
-                            ${waveHtml}
-                        </div>
+                        <div class="chat-preview">${escapeHtml(previewText)}</div>
                     </div>
                     <div class="chat-meta-col">
                         <span class="chat-time" dir="ltr">${escapeHtml(timeText)}</span>
-                        <div class="chat-badges-row">${badgesHtml}</div>
                     </div>
                 </div>
             `;
@@ -1644,15 +1231,11 @@
     function openChatScreen(contactId) {
         const contact = appState.contacts.find(c => c.id === contactId);
         if (!contact) return;
-        contact.unread = 0;
-        saveState(false);
-
         appState.activeContactId = contactId;
         document.getElementById('activeChatName').textContent = contact.name;
         document.getElementById('activeChatAvatar').textContent = contact.name.charAt(0);
         document.getElementById('chatScreen').classList.add('active');
         renderMessages();
-        fetchCloudRoom(getRoomId(getMyId(), contact.phone));
     }
 
     function closeChatScreen() {
@@ -1708,7 +1291,6 @@
         appState.roomMessages[roomId].push(msg);
         saveState(true);
         renderMessages();
-        pushCloudMessage(roomId, msg);
     }
 
     function sendTextMessage() {
