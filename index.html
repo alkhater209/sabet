@@ -691,61 +691,6 @@
             margin-bottom: 12px;
         }
 
-        .otp-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-            direction: ltr;
-            margin: 14px 0 10px;
-        }
-
-        .otp-box {
-            width: 100%;
-            height: 52px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border);
-            background: var(--bg-app);
-            color: #67e8f9;
-            font-size: 22px;
-            font-weight: 800;
-            text-align: center;
-            outline: none;
-            caret-color: var(--cyan);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .otp-box:focus {
-            border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(0, 210, 211, 0.2);
-        }
-
-        .otp-hint-box {
-            background: rgba(0, 210, 211, 0.1);
-            border: 1px solid rgba(0, 210, 211, 0.35);
-            border-radius: 12px;
-            padding: 9px 12px;
-            font-size: 12px;
-            color: #bae6fd;
-            margin-bottom: 12px;
-            line-height: 1.6;
-        }
-
-        details.emailjs-box {
-            background: rgba(7, 19, 29, 0.75);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 9px 12px;
-            margin-bottom: 12px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        details.emailjs-box summary {
-            cursor: pointer;
-            color: #67e8f9;
-            font-weight: 700;
-        }
-
         .btn-full {
             width: 100%;
             padding: 12px;
@@ -925,7 +870,7 @@
         </div>
     </section>
 
-    <!-- Multi-Step Login Modal (يتطلب Firebase للمزامنة بين الأجهزة) -->
+    <!-- Multi-Step Login Modal (3 خطوات بدون رمز 6 أرقام) -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -937,7 +882,6 @@
                 <div class="step-dot active" id="dot1"></div>
                 <div class="step-dot" id="dot2"></div>
                 <div class="step-dot" id="dot3"></div>
-                <div class="step-dot" id="dot4"></div>
             </div>
 
             <!-- الخطوة 1: رقم الهاتف + رابط Firebase الإلزامي -->
@@ -989,50 +933,19 @@
                 </div>
             </div>
 
-            <!-- الخطوة 3: إدخال حساب Gmail -->
+            <!-- الخطوة 3: إدخال حساب Gmail وتأكيد الدخول -->
             <div id="loginStep3" style="display: none;">
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
-                    أدخل حساب Gmail لتوليد رمز التحقق المكوّن من 6 أرقام:
+                    أدخل حساب Gmail لإتمام تسجيل الدخول وربط حسابك بـ Firebase:
                 </p>
                 <div class="form-group">
                     <label>حساب Gmail <span class="req-badge">*</span></label>
                     <input type="email" id="loginGmail" class="form-control" placeholder="name@gmail.com" dir="ltr">
                 </div>
 
-                <details class="emailjs-box">
-                    <summary>إعداد إرسال حقيقي إلى صندوق Gmail (اختياري عبر EmailJS)</summary>
-                    <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
-                        <input type="text" id="ejsServiceId" class="form-control" placeholder="EmailJS Service ID" dir="ltr">
-                        <input type="text" id="ejsTemplateId" class="form-control" placeholder="EmailJS Template ID" dir="ltr">
-                        <input type="text" id="ejsPublicKey" class="form-control" placeholder="EmailJS Public Key" dir="ltr">
-                    </div>
-                </details>
-
                 <div class="btn-row">
                     <button class="btn-no" onclick="showLoginStep(2)">رجوع</button>
-                    <button class="btn-yes" id="sendOtpBtn" onclick="sendOtpToGmail()">إرسال الرمز</button>
-                </div>
-            </div>
-
-            <!-- الخطوة 4: إدخال رمز 6 أرقام في 6 مربعات -->
-            <div id="loginStep4" style="display: none;">
-                <div class="otp-hint-box" id="otpSentBanner"></div>
-                <label style="font-size: 12px; color: var(--text-muted); display: block;">اكتب الرمز المكوّن من 6 أرقام في المربعات:</label>
-                <div class="otp-grid" id="otpGrid">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="الرقم 1">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="الرقم 2">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="الرقم 3">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="الرقم 4">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="الرقم 5">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="الرقم 6">
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-muted); margin-bottom:8px;">
-                    <span id="otpPreviewCode" dir="ltr"></span>
-                    <button type="button" onclick="sendOtpToGmail()" style="background:none; border:none; color:var(--cyan); font-weight:700; cursor:pointer;">إعادة إرسال الرمز</button>
-                </div>
-                <div class="btn-row">
-                    <button class="btn-no" onclick="showLoginStep(3)">تغيير Gmail</button>
-                    <button class="btn-yes" onclick="verifyOtpAndLogin()">تأكيد الدخول</button>
+                    <button class="btn-yes" id="completeLoginBtn" onclick="completeLogin()">تأكيد الدخول</button>
                 </div>
             </div>
         </div>
@@ -1068,20 +981,17 @@
 </div>
 
 <script>
-    // يمكنك وضع رابط Firebase الافتراضي هنا ليُعبَّأ تلقائياً لجميع المستخدمين
     const DEFAULT_FIREBASE_DB_URL = '';
 
-    const STORAGE_KEY = 'sabt_app_data_v7';
+    const STORAGE_KEY = 'sabt_app_data_v8';
     const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
     const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
-    const EMAILJS_CFG_KEY = 'sabt_emailjs_cfg_v1';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
 
     let appState = {
         currentUser: null,
         selectedProvider: 'رقم الهاتف',
         captchaCode: '',
-        emailOtpCode: '',
         pendingNumber: '',
         activeContactId: null,
         activeFilter: 'all',
@@ -1230,10 +1140,8 @@
             if (appState.currentUser) registerCurrentUserInDirectory();
         });
         renderContacts();
-        setupOtpInputs();
         startRealtimeSync();
 
-        // إذا لم يكن المستخدم مسجلاً بعد، افتح نافذة التسجيل المطلوبة
         if (!appState.currentUser || !getCloudUrl()) {
             setTimeout(() => openLoginModal(), 250);
         }
@@ -1354,15 +1262,14 @@
     }
 
     function showLoginStep(step) {
-        for (let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 3; i++) {
             document.getElementById('loginStep' + i).style.display = (i === step) ? 'block' : 'none';
             document.getElementById('dot' + i).classList.toggle('active', i <= step);
         }
         const titles = {
             1: 'تسجيل الدخول (يتطلب Firebase)',
             2: 'التحقق من الأرقام المبعثرة',
-            3: 'ربط حساب Gmail',
-            4: 'إدخال رمز التحقق (6 أرقام)'
+            3: 'ربط حساب Gmail'
         };
         document.getElementById('loginModalTitle').textContent = titles[step] || 'تسجيل الدخول إلى سابت';
     }
@@ -1375,12 +1282,6 @@
         if (appState.currentUser && appState.currentUser.gmail) {
             document.getElementById('loginGmail').value = appState.currentUser.gmail;
         }
-        try {
-            const cfg = JSON.parse(localStorage.getItem(EMAILJS_CFG_KEY) || '{}');
-            document.getElementById('ejsServiceId').value = cfg.serviceId || '';
-            document.getElementById('ejsTemplateId').value = cfg.templateId || '';
-            document.getElementById('ejsPublicKey').value = cfg.publicKey || '';
-        } catch (_) {}
         showLoginStep(1);
         document.getElementById('loginModal').classList.add('active');
     }
@@ -1454,132 +1355,24 @@
         showLoginStep(3);
     }
 
-    function clearOtpBoxes() {
-        const boxes = document.querySelectorAll('#otpGrid .otp-box');
-        boxes.forEach(b => { b.value = ''; });
-        if (boxes[0]) boxes[0].focus();
-    }
-
-    async function sendOtpToGmail() {
+    async function completeLogin() {
         const gmail = document.getElementById('loginGmail').value.trim().toLowerCase();
         if (!gmail || !gmail.includes('@') || !gmail.includes('.')) {
             return showToast('يرجى إدخال حساب Gmail صحيح');
         }
-
-        const serviceId = document.getElementById('ejsServiceId').value.trim();
-        const templateId = document.getElementById('ejsTemplateId').value.trim();
-        const publicKey = document.getElementById('ejsPublicKey').value.trim();
-        localStorage.setItem(EMAILJS_CFG_KEY, JSON.stringify({ serviceId, templateId, publicKey }));
-
-        const otp = Math.floor(100000 + Math.random() * 900000).toString();
-        appState.emailOtpCode = otp;
-
-        let sentRealEmail = false;
-        if (serviceId && templateId && publicKey) {
-            const btn = document.getElementById('sendOtpBtn');
-            btn.disabled = true;
-            btn.textContent = 'جاري الإرسال...';
-            try {
-                const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        service_id: serviceId,
-                        template_id: templateId,
-                        user_id: publicKey,
-                        template_params: {
-                            to_email: gmail,
-                            otp_code: otp,
-                            app_name: 'سابت'
-                        }
-                    })
-                });
-                sentRealEmail = res.ok;
-            } catch (_) {}
-            btn.disabled = false;
-            btn.textContent = 'إرسال الرمز';
-        }
-
-        if (sentRealEmail) {
-            document.getElementById('otpSentBanner').innerHTML =
-                `تم إرسال رمز التحقق الحقيقي إلى صندوق الوارد في <strong>${escapeHtml(gmail)}</strong>.`;
-            document.getElementById('otpPreviewCode').textContent = 'تفقد البريد الوارد أو الرسائل غير المرغوب فيها';
-            showToast('تم إرسال الرمز إلى بريدك الإلكتروني ✓');
-        } else {
-            document.getElementById('otpSentBanner').innerHTML =
-                `المتصفح على GitHub Pages لا يرسل بريداً مباشراً بدون ربط EmailJS.<br>تم توليد رمز التحقق لحساب <strong>${escapeHtml(gmail)}</strong>:`;
-            document.getElementById('otpPreviewCode').textContent = `الرمز: ${otp}`;
-            showToast('تم توليد رمز التحقق المكون من 6 أرقام');
-        }
-
-        showLoginStep(4);
-        clearOtpBoxes();
-    }
-
-    function setupOtpInputs() {
-        const boxes = Array.from(document.querySelectorAll('#otpGrid .otp-box'));
-        boxes.forEach((box, idx) => {
-            box.addEventListener('input', (e) => {
-                const digits = e.target.value.replace(/\D/g, '');
-                if (!digits) {
-                    e.target.value = '';
-                    return;
-                }
-                if (digits.length > 1) {
-                    digits.slice(0, boxes.length - idx).split('').forEach((ch, offset) => {
-                        boxes[idx + offset].value = ch;
-                    });
-                    const nextIdx = Math.min(idx + digits.length, boxes.length - 1);
-                    boxes[nextIdx].focus();
-                    return;
-                }
-                e.target.value = digits;
-                if (idx < boxes.length - 1) {
-                    boxes[idx + 1].focus();
-                }
-            });
-
-            box.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !box.value && idx > 0) {
-                    boxes[idx - 1].value = '';
-                    boxes[idx - 1].focus();
-                } else if (e.key === 'Enter') {
-                    verifyOtpAndLogin();
-                }
-            });
-
-            box.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
-                if (!pasted) return;
-                pasted.slice(0, boxes.length - idx).split('').forEach((ch, offset) => {
-                    boxes[idx + offset].value = ch;
-                });
-                const nextIdx = Math.min(idx + pasted.length, boxes.length - 1);
-                boxes[nextIdx].focus();
-            });
-        });
-    }
-
-    async function verifyOtpAndLogin() {
-        const boxes = Array.from(document.querySelectorAll('#otpGrid .otp-box'));
-        const enteredOtp = boxes.map(b => b.value.trim()).join('');
-        if (enteredOtp.length < 6) return showToast('يرجى تعبئة جميع المربعات الستة');
-        if (enteredOtp !== appState.emailOtpCode) {
-            showToast('رمز التحقق غير صحيح! حاول مرة أخرى');
-            clearOtpBoxes();
-            return;
-        }
-
         if (!getCloudUrl()) {
             showLoginStep(1);
             return showToast('يرجى إدخال رابط Firebase أولاً');
         }
 
+        const btn = document.getElementById('completeLoginBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري الربط...';
+
         appState.currentUser = {
             provider: appState.selectedProvider,
             phone: document.getElementById('loginPhone').value.trim(),
-            gmail: document.getElementById('loginGmail').value.trim().toLowerCase()
+            gmail
         };
         await registerCurrentUserInDirectory();
         saveState();
@@ -1588,6 +1381,9 @@
         renderContacts();
         if (appState.activeContactId) renderMessages();
         startRealtimeSync();
+
+        btn.disabled = false;
+        btn.textContent = 'تأكيد الدخول';
         showToast('تم التسجيل وربط Firebase بنجاح ✓');
     }
 
