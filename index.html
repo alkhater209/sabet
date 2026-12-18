@@ -181,31 +181,15 @@
             animation: fadeIn 0.2s ease;
         }
 
+        .search-results-area.not-found {
+            border-color: rgba(239, 68, 68, 0.55);
+        }
+
         .search-result-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-        }
-
-        .sync-banner {
-            margin: 10px 20px 0;
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            background: rgba(14, 165, 233, 0.12);
-            border: 1px solid rgba(14, 165, 233, 0.35);
-            color: #bae6fd;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .sync-banner.cloud {
-            background: rgba(16, 185, 129, 0.14);
-            border-color: rgba(16, 185, 129, 0.4);
-            color: #a7f3d0;
         }
 
         .main-content {
@@ -241,6 +225,7 @@
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
             transition: transform 0.15s ease;
+            flex-shrink: 0;
         }
 
         .add-person-btn:active {
@@ -710,20 +695,9 @@
         </div>
 
         <div class="search-results-area" id="searchResultBox">
-            <div class="search-result-item">
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--accent);">✓ مستخدم مسجل في سابت</div>
-                    <div style="font-size: 13px; color: var(--text-muted);" id="foundNumberDisplay" dir="ltr"></div>
-                </div>
-                <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
-            </div>
+            <div class="search-result-item" id="searchResultContent"></div>
         </div>
     </section>
-
-    <div class="sync-banner" id="syncBanner">
-        <span id="syncStatusText">وضع التجربة المحلي (نفس المتصفح فقط)</span>
-        <button onclick="openCloudConfigModal()" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:11px;font-weight:700;">ربط Firebase</button>
-    </div>
 
     <main class="main-content">
         <div class="section-header">
@@ -841,27 +815,6 @@
         </div>
     </div>
 
-    <!-- نافذة ربط Firebase Realtime Database -->
-    <div class="modal-overlay" id="cloudConfigModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h2 class="modal-title">ربط المزامنة السحابية</h2>
-                <button class="close-modal" onclick="closeModal('cloudConfigModal')">&times;</button>
-            </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.6;">
-                أدخل رابط <strong>Database URL</strong> لمشروع Firebase Realtime Database ليصل ما يرسله مجتبى إلى علي في أي جهاز آخر.
-            </p>
-            <div class="form-group">
-                <label>Database URL</label>
-                <input type="text" id="firebaseDbUrlInput" class="form-control" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com">
-            </div>
-            <div class="btn-row">
-                <button class="btn-yes" onclick="saveCloudConfig()">حفظ وتفعيل</button>
-                <button class="btn-no" onclick="clearCloudConfig()">إلغاء الربط</button>
-            </div>
-        </div>
-    </div>
-
     <!-- نافذة تأكيد إضافة الشخص -->
     <div class="modal-overlay" id="confirmAddModal">
         <div class="modal-card" style="text-align: center;">
@@ -896,11 +849,12 @@
 </div>
 
 <script>
-    // ضع رابط Firebase Realtime Database هنا لتفعيل المزامنة بين الأجهزة تلقائياً للجميع
+    // ضع رابط Firebase Realtime Database هنا لتفعيل المزامنة السحابية بين الأجهزة
     const DEFAULT_FIREBASE_DB_URL = '';
 
     const STORAGE_KEY = 'sabt_app_data_v2';
     const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
+    const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
 
     let appState = {
@@ -913,6 +867,7 @@
         roomMessages: {}
     };
 
+    let registeredUsersMap = {};
     let pollTimer = null;
 
     function normalizeId(raw) {
@@ -934,43 +889,70 @@
         return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
     }
 
-    function updateSyncBanner() {
-        const banner = document.getElementById('syncBanner');
-        const text = document.getElementById('syncStatusText');
-        const url = getCloudUrl();
-        if (url) {
-            banner.classList.add('cloud');
-            text.textContent = 'مزامنة سحابية مفعلة (Firebase Realtime DB)';
-        } else {
-            banner.classList.remove('cloud');
-            text.textContent = 'وضع محلي/تبويبات (اربط Firebase للمزامنة بين الأجهزة)';
+    function registerCurrentUserInDirectory() {
+        if (!appState.currentUser || !appState.currentUser.identifier) return;
+        const raw = appState.currentUser.identifier.trim();
+        const norm = normalizeId(raw);
+        if (!norm) return;
+
+        const record = {
+            id: norm,
+            identifier: raw,
+            provider: appState.currentUser.provider || 'رقم الهاتف',
+            updatedAt: Date.now()
+        };
+        registeredUsersMap[norm] = record;
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
+
+        if (channel) {
+            channel.postMessage({ type: 'USERS_UPDATED', users: registeredUsersMap });
+        }
+
+        const baseUrl = getCloudUrl();
+        if (baseUrl) {
+            fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(record)
+            }).catch(() => {});
         }
     }
 
-    function openCloudConfigModal() {
-        document.getElementById('firebaseDbUrlInput').value = getCloudUrl();
-        document.getElementById('cloudConfigModal').classList.add('active');
+    async function fetchRegisteredUsers() {
+        try {
+            const localMap = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '{}');
+            registeredUsersMap = { ...localMap, ...registeredUsersMap };
+        } catch (_) {}
+
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_users.json`);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+                registeredUsersMap = { ...registeredUsersMap, ...data };
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
+            }
+        } catch (_) {}
     }
 
-    function saveCloudConfig() {
-        const url = document.getElementById('firebaseDbUrlInput').value.trim().replace(/\/+$/, '');
-        if (url && !url.startsWith('https://')) {
-            showToast('يجب أن يبدأ الرابط بـ https://');
-            return;
+    function isUserRegistered(query) {
+        const norm = normalizeId(query);
+        if (!norm) return null;
+        if (registeredUsersMap[norm]) return registeredUsersMap[norm];
+
+        const digits = norm.replace(/\D/g, '');
+        if (!digits) return null;
+
+        for (const key of Object.keys(registeredUsersMap)) {
+            const u = registeredUsersMap[key];
+            const uDigits = normalizeId((u && u.identifier) || key).replace(/\D/g, '');
+            if (uDigits && uDigits === digits) {
+                return u;
+            }
         }
-        localStorage.setItem(CLOUD_URL_KEY, url);
-        closeModal('cloudConfigModal');
-        updateSyncBanner();
-        startRealtimeSync();
-        showToast(url ? 'تم تفعيل المزامنة السحابية ✓' : 'تم إيقاف المزامنة السحابية');
-    }
-
-    function clearCloudConfig() {
-        localStorage.removeItem(CLOUD_URL_KEY);
-        closeModal('cloudConfigModal');
-        updateSyncBanner();
-        startRealtimeSync();
-        showToast('تمت العودة للوضع المحلي');
+        return null;
     }
 
     function loadState() {
@@ -984,7 +966,8 @@
             } catch (_) {}
         }
         updateHeaderAccountUI();
-        updateSyncBanner();
+        fetchRegisteredUsers();
+        if (appState.currentUser) registerCurrentUserInDirectory();
         renderContacts();
         startRealtimeSync();
     }
@@ -1002,7 +985,8 @@
 
     if (channel) {
         channel.onmessage = (event) => {
-            if (event.data && event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
+            if (!event.data) return;
+            if (event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
                 appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     currentUser: appState.currentUser,
@@ -1011,6 +995,9 @@
                 }));
                 renderContacts(document.getElementById('searchInput').value.trim());
                 if (appState.activeContactId) renderMessages();
+            } else if (event.data.type === 'USERS_UPDATED' && event.data.users) {
+                registeredUsersMap = { ...registeredUsersMap, ...event.data.users };
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
             }
         };
     }
@@ -1073,6 +1060,7 @@
         if (!baseUrl) return;
 
         const syncAll = () => {
+            fetchRegisteredUsers();
             const myId = getMyId();
             const roomIds = new Set();
             for (const c of appState.contacts) {
@@ -1191,6 +1179,7 @@
             provider: appState.selectedProvider,
             identifier: document.getElementById('loginIdentifier').value.trim()
         };
+        registerCurrentUserInDirectory();
         saveState();
         updateHeaderAccountUI();
         closeModal('loginModal');
@@ -1206,26 +1195,56 @@
         showToast('اكتب الرقم الكامل لصديقك في خانة البحث بالأعلى');
     }
 
-    function handleSearch(query) {
+    async function handleSearch(query) {
         const clean = query.trim();
         const resultBox = document.getElementById('searchResultBox');
+        const contentBox = document.getElementById('searchResultContent');
         const digitsOnly = clean.replace(/[^0-9+]/g, '');
 
         renderContacts(clean);
 
-        if (digitsOnly.length >= 8) {
-            const exists = appState.contacts.some(c => c.phone.includes(digitsOnly));
-            if (!exists) {
-                appState.pendingNumber = digitsOnly;
-                document.getElementById('foundNumberDisplay').textContent = digitsOnly;
-                resultBox.style.display = 'block';
-                return;
-            }
+        if (!clean || digitsOnly.length < 8) {
+            resultBox.style.display = 'none';
+            resultBox.classList.remove('not-found');
+            return;
         }
-        resultBox.style.display = 'none';
+
+        const alreadyAdded = appState.contacts.some(c => normalizeId(c.phone) === normalizeId(digitsOnly));
+        if (alreadyAdded) {
+            resultBox.style.display = 'none';
+            resultBox.classList.remove('not-found');
+            return;
+        }
+
+        await fetchRegisteredUsers();
+        const registered = isUserRegistered(digitsOnly);
+
+        if (registered) {
+            appState.pendingNumber = registered.identifier || digitsOnly;
+            resultBox.classList.remove('not-found');
+            contentBox.innerHTML = `
+                <div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--accent);">✓ مستخدم مسجل في سابت</div>
+                    <div style="font-size: 13px; color: var(--text-muted);" dir="ltr">${escapeHtml(appState.pendingNumber)}</div>
+                </div>
+                <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
+            `;
+            resultBox.style.display = 'block';
+        } else {
+            appState.pendingNumber = '';
+            resultBox.classList.add('not-found');
+            contentBox.innerHTML = `
+                <div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--danger);">✕ هذا الرقم غير مسجل في تطبيق سابت</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">تأكد من كتابة الرقم كاملاً أو أن صاحب الرقم قد سجل دخوله في سابت.</div>
+                </div>
+            `;
+            resultBox.style.display = 'block';
+        }
     }
 
     function triggerAddConfirmation() {
+        if (!appState.pendingNumber) return;
         document.getElementById('confirmPhoneText').textContent = appState.pendingNumber;
         document.getElementById('confirmAddModal').classList.add('active');
     }
@@ -1243,6 +1262,7 @@
             showToast('يرجى كتابة اسم الشخص أولاً');
             return;
         }
+        if (!appState.pendingNumber) return;
 
         const newContact = {
             id: 'user-' + Date.now(),
@@ -1256,7 +1276,9 @@
         startRealtimeSync();
 
         document.getElementById('searchInput').value = '';
-        document.getElementById('searchResultBox').style.display = 'none';
+        const resultBox = document.getElementById('searchResultBox');
+        resultBox.style.display = 'none';
+        resultBox.classList.remove('not-found');
         closeModal('namePersonModal');
         showToast(`تمت إضافة "${name}" بنجاح`);
     }
@@ -1290,13 +1312,13 @@
 
             return `
                 <div class="chat-item" onclick="openChatScreen('${contact.id}')">
-                    <div class="chat-avatar">${contact.name.charAt(0)}</div>
+                    <div class="chat-avatar">${escapeHtml(contact.name.charAt(0))}</div>
                     <div class="chat-info">
                         <div class="chat-top-row">
-                            <span class="chat-name">${contact.name}</span>
+                            <span class="chat-name">${escapeHtml(contact.name)}</span>
                             <span class="chat-time">${time}</span>
                         </div>
-                        <div class="chat-preview">${preview}</div>
+                        <div class="chat-preview">${escapeHtml(preview)}</div>
                     </div>
                 </div>
             `;
