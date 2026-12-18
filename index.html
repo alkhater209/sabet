@@ -788,6 +788,11 @@
                     <input type="text" id="loginIdentifier" class="form-control" placeholder="05XXXXXXXX" dir="ltr">
                 </div>
 
+                <div class="form-group">
+                    <label>رابط قاعدة البيانات السحابية (اختياري - للمزامنة بين الأجهزة):</label>
+                    <input type="text" id="loginFirebaseUrl" class="form-control" placeholder="https://your-project-default-rtdb.firebaseio.com" dir="ltr">
+                </div>
+
                 <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي</button>
             </div>
 
@@ -849,10 +854,10 @@
 </div>
 
 <script>
-    // ضع رابط Firebase Realtime Database هنا لتفعيل المزامنة السحابية بين الأجهزة
+    // ضع رابط Firebase Realtime Database هنا (أو أدخله من نافذة تسجيل الدخول) لتفعيل المزامنة بين الأجهزة
     const DEFAULT_FIREBASE_DB_URL = '';
 
-    const STORAGE_KEY = 'sabt_app_data_v2';
+    const STORAGE_KEY = 'sabt_app_data_v3';
     const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
     const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
@@ -869,19 +874,39 @@
 
     let registeredUsersMap = {};
     let pollTimer = null;
+    let lastCloudErrorAt = 0;
 
-    function normalizeId(raw) {
-        return (raw || '').trim().toLowerCase().replace(/[^a-z0-9+_-]/g, '');
+    function notifyCloudIssue(msg) {
+        const now = Date.now();
+        if (now - lastCloudErrorAt > 8000) {
+            lastCloudErrorAt = now;
+            showToast(msg);
+        }
+    }
+
+    // توحيد الأرقام والمعرّفات (يدعم 05... و 9665... و +9665...)
+    function normalizePhoneOrId(raw) {
+        const trimmed = (raw || '').trim().toLowerCase();
+        if (!trimmed) return '';
+        let digits = trimmed.replace(/\D/g, '');
+        if (digits.length >= 9) {
+            if (digits.startsWith('00')) digits = digits.slice(2);
+            if (digits.startsWith('05') && digits.length === 10) {
+                digits = '966' + digits.slice(1);
+            }
+            return digits;
+        }
+        return trimmed.replace(/[^a-z0-9_-]/g, '');
     }
 
     function getMyId() {
         if (!appState.currentUser || !appState.currentUser.identifier) return 'guest';
-        return normalizeId(appState.currentUser.identifier) || 'guest';
+        return normalizePhoneOrId(appState.currentUser.identifier) || 'guest';
     }
 
     function getRoomId(idA, idB) {
-        const a = normalizeId(idA) || 'guest';
-        const b = normalizeId(idB) || 'unknown';
+        const a = normalizePhoneOrId(idA) || 'guest';
+        const b = normalizePhoneOrId(idB) || 'unknown';
         return [a, b].sort().join('__');
     }
 
@@ -889,10 +914,19 @@
         return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
     }
 
-    function registerCurrentUserInDirectory() {
+    function setCloudUrl(url) {
+        const clean = (url || '').trim().replace(/\/+$/, '');
+        if (clean) {
+            localStorage.setItem(CLOUD_URL_KEY, clean);
+        } else {
+            localStorage.removeItem(CLOUD_URL_KEY);
+        }
+    }
+
+    async function registerCurrentUserInDirectory() {
         if (!appState.currentUser || !appState.currentUser.identifier) return;
         const raw = appState.currentUser.identifier.trim();
-        const norm = normalizeId(raw);
+        const norm = normalizePhoneOrId(raw);
         if (!norm) return;
 
         const record = {
@@ -909,12 +943,18 @@
         }
 
         const baseUrl = getCloudUrl();
-        if (baseUrl) {
-            fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
+        if (!baseUrl) return;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(record)
-            }).catch(() => {});
+            });
+            if (!res.ok) {
+                notifyCloudIssue('تعذر تسجيل الحساب في Firebase (تحقق من Rules)');
+            }
+        } catch (_) {
+            notifyCloudIssue('تعذر الاتصال بـ Firebase أثناء تسجيل الحساب');
         }
     }
 
@@ -925,30 +965,38 @@
         } catch (_) {}
 
         const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
+        if (!baseUrl) return registeredUsersMap;
         try {
-            const res = await fetch(`${baseUrl}/sabt_users.json`);
-            if (!res.ok) return;
+            const res = await fetch(`${baseUrl}/sabt_users.json?t=${Date.now()}`);
+            if (!res.ok) {
+                notifyCloudIssue('تعذر قراءة دليل المستخدمين من Firebase');
+                return registeredUsersMap;
+            }
             const data = await res.json();
             if (data && typeof data === 'object') {
-                registeredUsersMap = { ...registeredUsersMap, ...data };
+                const normalizedCloud = {};
+                for (const [k, v] of Object.entries(data)) {
+                    if (!v) continue;
+                    const normKey = normalizePhoneOrId((v && v.identifier) || k) || k;
+                    normalizedCloud[normKey] = { ...v, id: normKey };
+                }
+                registeredUsersMap = { ...registeredUsersMap, ...normalizedCloud };
                 localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
             }
-        } catch (_) {}
+        } catch (_) {
+            notifyCloudIssue('انقطع الاتصال بقاعدة بيانات Firebase');
+        }
+        return registeredUsersMap;
     }
 
     function isUserRegistered(query) {
-        const norm = normalizeId(query);
+        const norm = normalizePhoneOrId(query);
         if (!norm) return null;
         if (registeredUsersMap[norm]) return registeredUsersMap[norm];
 
-        const digits = norm.replace(/\D/g, '');
-        if (!digits) return null;
-
-        for (const key of Object.keys(registeredUsersMap)) {
-            const u = registeredUsersMap[key];
-            const uDigits = normalizeId((u && u.identifier) || key).replace(/\D/g, '');
-            if (uDigits && uDigits === digits) {
+        for (const [key, u] of Object.entries(registeredUsersMap)) {
+            const uNorm = normalizePhoneOrId((u && u.identifier) || key);
+            if (uNorm && uNorm === norm) {
                 return u;
             }
         }
@@ -966,8 +1014,9 @@
             } catch (_) {}
         }
         updateHeaderAccountUI();
-        fetchRegisteredUsers();
-        if (appState.currentUser) registerCurrentUserInDirectory();
+        fetchRegisteredUsers().then(() => {
+            if (appState.currentUser) registerCurrentUserInDirectory();
+        });
         renderContacts();
         startRealtimeSync();
     }
@@ -1025,8 +1074,11 @@
         const baseUrl = getCloudUrl();
         if (!baseUrl) return;
         try {
-            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json`);
-            if (!res.ok) return;
+            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json?t=${Date.now()}`);
+            if (!res.ok) {
+                notifyCloudIssue('تعذر جلب رسائل الغرفة من Firebase');
+                return;
+            }
             const data = await res.json();
             if (!data) return;
             const list = Object.values(data).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
@@ -1046,12 +1098,17 @@
         const baseUrl = getCloudUrl();
         if (!baseUrl) return;
         try {
-            await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
+            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(msg)
             });
-        } catch (_) {}
+            if (!res.ok) {
+                notifyCloudIssue('لم تُحفظ الرسالة في Firebase (تحقق من Rules)');
+            }
+        } catch (_) {
+            notifyCloudIssue('تعذر إرسال الرسالة إلى Firebase');
+        }
     }
 
     function startRealtimeSync() {
@@ -1074,7 +1131,7 @@
         };
 
         syncAll();
-        pollTimer = setInterval(syncAll, 2500);
+        pollTimer = setInterval(syncAll, 2000);
     }
 
     function showToast(msg) {
@@ -1090,11 +1147,12 @@
         if (appState.currentUser) {
             label.textContent = appState.currentUser.identifier;
             label.style.color = '#38bdf8';
-            avatar.innerHTML = `<span style="font-weight:800; font-size:14px;">${appState.currentUser.provider[0]}</span>`;
+            avatar.innerHTML = `<span style="font-weight:800; font-size:14px;">${escapeHtml(appState.currentUser.provider[0])}</span>`;
         }
     }
 
     function openLoginModal() {
+        document.getElementById('loginFirebaseUrl').value = getCloudUrl();
         document.getElementById('loginStep1').style.display = 'block';
         document.getElementById('loginStep2').style.display = 'none';
         document.getElementById('loginModal').classList.add('active');
@@ -1126,6 +1184,12 @@
             showToast('يرجى إدخال الرقم أو الحساب أولاً');
             return;
         }
+        const fbUrl = document.getElementById('loginFirebaseUrl').value.trim();
+        if (fbUrl && !fbUrl.startsWith('https://')) {
+            showToast('رابط Firebase يجب أن يبدأ بـ https://');
+            return;
+        }
+        setCloudUrl(fbUrl);
         document.getElementById('loginStep1').style.display = 'none';
         document.getElementById('loginStep2').style.display = 'block';
         document.getElementById('captchaInput').value = '';
@@ -1167,7 +1231,7 @@
         }
     }
 
-    function completeLogin() {
+    async function completeLogin() {
         const entered = document.getElementById('captchaInput').value.trim();
         if (entered !== appState.captchaCode) {
             showToast('الأرقام غير مطابقة! حاول مرة أخرى');
@@ -1179,7 +1243,7 @@
             provider: appState.selectedProvider,
             identifier: document.getElementById('loginIdentifier').value.trim()
         };
-        registerCurrentUserInDirectory();
+        await registerCurrentUserInDirectory();
         saveState();
         updateHeaderAccountUI();
         closeModal('loginModal');
@@ -1199,17 +1263,17 @@
         const clean = query.trim();
         const resultBox = document.getElementById('searchResultBox');
         const contentBox = document.getElementById('searchResultContent');
-        const digitsOnly = clean.replace(/[^0-9+]/g, '');
+        const normQuery = normalizePhoneOrId(clean);
 
         renderContacts(clean);
 
-        if (!clean || digitsOnly.length < 8) {
+        if (!clean || normQuery.length < 8) {
             resultBox.style.display = 'none';
             resultBox.classList.remove('not-found');
             return;
         }
 
-        const alreadyAdded = appState.contacts.some(c => normalizeId(c.phone) === normalizeId(digitsOnly));
+        const alreadyAdded = appState.contacts.some(c => normalizePhoneOrId(c.phone) === normQuery);
         if (alreadyAdded) {
             resultBox.style.display = 'none';
             resultBox.classList.remove('not-found');
@@ -1217,10 +1281,10 @@
         }
 
         await fetchRegisteredUsers();
-        const registered = isUserRegistered(digitsOnly);
+        const registered = isUserRegistered(clean);
 
         if (registered) {
-            appState.pendingNumber = registered.identifier || digitsOnly;
+            appState.pendingNumber = registered.identifier || clean;
             resultBox.classList.remove('not-found');
             contentBox.innerHTML = `
                 <div>
@@ -1236,7 +1300,7 @@
             contentBox.innerHTML = `
                 <div>
                     <div style="font-size: 13px; font-weight: 700; color: var(--danger);">✕ هذا الرقم غير مسجل في تطبيق سابت</div>
-                    <div style="font-size: 12px; color: var(--text-muted);">تأكد من كتابة الرقم كاملاً أو أن صاحب الرقم قد سجل دخوله في سابت.</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">تأكد من ربط Firebase في تسجيل الدخول وأن صاحب الرقم قد سجّل دخوله.</div>
                 </div>
             `;
             resultBox.style.display = 'block';
