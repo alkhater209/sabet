@@ -191,6 +191,10 @@
             display: none;
         }
 
+        .search-results-area.not-found {
+            border-color: rgba(239, 68, 68, 0.65);
+        }
+
         .search-result-item {
             display: flex;
             justify-content: space-between;
@@ -569,7 +573,7 @@
             border: 1px solid var(--border);
             border-radius: 22px;
             padding: 22px;
-            max-height: 90vh;
+            max-height: 92vh;
             overflow-y: auto;
         }
 
@@ -577,7 +581,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .modal-title {
@@ -614,14 +618,14 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .provider-btn {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 12px;
+            padding: 9px 11px;
             background: var(--bg-app);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -645,14 +649,19 @@
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .form-group label {
             display: block;
             font-size: 12px;
             color: var(--text-muted);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
+        }
+
+        .req-badge {
+            color: #f87171;
+            font-weight: 800;
         }
 
         .form-control {
@@ -682,7 +691,6 @@
             margin-bottom: 12px;
         }
 
-        /* 6-digit OTP Boxes */
         .otp-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -722,6 +730,22 @@
             line-height: 1.6;
         }
 
+        details.emailjs-box {
+            background: rgba(7, 19, 29, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        details.emailjs-box summary {
+            cursor: pointer;
+            color: #67e8f9;
+            font-weight: 700;
+        }
+
         .btn-full {
             width: 100%;
             padding: 12px;
@@ -745,7 +769,7 @@
         .btn-row {
             display: flex;
             gap: 10px;
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
         .btn-yes {
@@ -876,7 +900,7 @@
             <div class="chat-avatar" id="activeChatAvatar">ص</div>
             <div class="chat-info">
                 <div class="chat-name" id="activeChatName">اسم الشخص</div>
-                <div class="chat-time" style="color: var(--teal);">متصل الآن</div>
+                <div class="chat-time" style="color: var(--teal);">متصل الآن • مزامنة Firebase</div>
             </div>
         </div>
 
@@ -901,7 +925,7 @@
         </div>
     </section>
 
-    <!-- Multi-Step Login Modal -->
+    <!-- Multi-Step Login Modal (يتطلب Firebase للمزامنة بين الأجهزة) -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -916,7 +940,7 @@
                 <div class="step-dot" id="dot4"></div>
             </div>
 
-            <!-- الخطوة 1: رقم الهاتف -->
+            <!-- الخطوة 1: رقم الهاتف + رابط Firebase الإلزامي -->
             <div id="loginStep1">
                 <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 8px;">اختر طريقة الربط أو الحساب:</label>
                 <div class="providers-grid">
@@ -935,8 +959,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label>أدخل رقم الهاتف الكامل:</label>
+                    <label>رقم الهاتف الكامل <span class="req-badge">*</span></label>
                     <input type="text" id="loginPhone" class="form-control" placeholder="05XXXXXXXX" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label>رابط قاعدة بيانات Firebase Realtime Database <span class="req-badge">* (مطلوب لاستقبال الرسائل بين الأجهزة)</span></label>
+                    <input type="url" id="loginFirebaseUrl" class="form-control" placeholder="https://your-project-default-rtdb.firebaseio.com" dir="ltr">
                 </div>
 
                 <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي (الأرقام المبعثرة)</button>
@@ -962,16 +991,26 @@
 
             <!-- الخطوة 3: إدخال حساب Gmail -->
             <div id="loginStep3" style="display: none;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-                    أدخل حساب Gmail ليتم إرسال رمز التحقق المكوّن من 6 أرقام إليه:
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+                    أدخل حساب Gmail لتوليد رمز التحقق المكوّن من 6 أرقام:
                 </p>
                 <div class="form-group">
-                    <label>حساب Gmail</label>
+                    <label>حساب Gmail <span class="req-badge">*</span></label>
                     <input type="email" id="loginGmail" class="form-control" placeholder="name@gmail.com" dir="ltr">
                 </div>
+
+                <details class="emailjs-box">
+                    <summary>إعداد إرسال حقيقي إلى صندوق Gmail (اختياري عبر EmailJS)</summary>
+                    <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
+                        <input type="text" id="ejsServiceId" class="form-control" placeholder="EmailJS Service ID" dir="ltr">
+                        <input type="text" id="ejsTemplateId" class="form-control" placeholder="EmailJS Template ID" dir="ltr">
+                        <input type="text" id="ejsPublicKey" class="form-control" placeholder="EmailJS Public Key" dir="ltr">
+                    </div>
+                </details>
+
                 <div class="btn-row">
                     <button class="btn-no" onclick="showLoginStep(2)">رجوع</button>
-                    <button class="btn-yes" onclick="sendOtpToGmail()">إرسال الرمز</button>
+                    <button class="btn-yes" id="sendOtpBtn" onclick="sendOtpToGmail()">إرسال الرمز</button>
                 </div>
             </div>
 
@@ -1029,7 +1068,13 @@
 </div>
 
 <script>
-    const STORAGE_KEY = 'sabt_app_data_v6';
+    // يمكنك وضع رابط Firebase الافتراضي هنا ليُعبَّأ تلقائياً لجميع المستخدمين
+    const DEFAULT_FIREBASE_DB_URL = '';
+
+    const STORAGE_KEY = 'sabt_app_data_v7';
+    const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
+    const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
+    const EMAILJS_CFG_KEY = 'sabt_emailjs_cfg_v1';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
 
     let appState = {
@@ -1044,6 +1089,18 @@
         contacts: [],
         roomMessages: {}
     };
+
+    let registeredUsersMap = {};
+    let pollTimer = null;
+    let lastCloudErrorAt = 0;
+
+    function notifyCloudIssue(msg) {
+        const now = Date.now();
+        if (now - lastCloudErrorAt > 8000) {
+            lastCloudErrorAt = now;
+            showToast(msg);
+        }
+    }
 
     function normalizePhoneOrId(raw) {
         const trimmed = (raw || '').trim().toLowerCase();
@@ -1066,6 +1123,98 @@
         return [normalizePhoneOrId(idA) || 'guest', normalizePhoneOrId(idB) || 'unknown'].sort().join('__');
     }
 
+    function getCloudUrl() {
+        return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
+    }
+
+    function setCloudUrl(url) {
+        const clean = (url || '').trim().replace(/\/+$/, '');
+        if (clean) localStorage.setItem(CLOUD_URL_KEY, clean);
+        else localStorage.removeItem(CLOUD_URL_KEY);
+    }
+
+    async function testFirebaseConnection(url) {
+        const clean = (url || '').trim().replace(/\/+$/, '');
+        if (!clean || !clean.startsWith('https://')) return false;
+        try {
+            const res = await fetch(`${clean}/sabt_ping.json?t=${Date.now()}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ts: Date.now() })
+            });
+            return res.ok;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    async function registerCurrentUserInDirectory() {
+        if (!appState.currentUser || !appState.currentUser.phone) return;
+        const raw = appState.currentUser.phone.trim();
+        const norm = normalizePhoneOrId(raw);
+        if (!norm) return;
+
+        const record = {
+            id: norm,
+            identifier: raw,
+            gmail: appState.currentUser.gmail || '',
+            provider: appState.currentUser.provider || 'رقم الهاتف',
+            updatedAt: Date.now()
+        };
+        registeredUsersMap[norm] = record;
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
+        if (channel) channel.postMessage({ type: 'USERS_UPDATED', users: registeredUsersMap });
+
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(record)
+            });
+            if (!res.ok) notifyCloudIssue('تعذر تسجيل الحساب في Firebase (تحقق من Rules)');
+        } catch (_) {
+            notifyCloudIssue('تعذر الاتصال بـ Firebase أثناء تسجيل الحساب');
+        }
+    }
+
+    async function fetchRegisteredUsers() {
+        try {
+            const localMap = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '{}');
+            registeredUsersMap = { ...localMap, ...registeredUsersMap };
+        } catch (_) {}
+
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return registeredUsersMap;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_users.json?t=${Date.now()}`);
+            if (!res.ok) return registeredUsersMap;
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+                const normalizedCloud = {};
+                for (const [k, v] of Object.entries(data)) {
+                    if (!v) continue;
+                    const normKey = normalizePhoneOrId((v && v.identifier) || k) || k;
+                    normalizedCloud[normKey] = { ...v, id: normKey };
+                }
+                registeredUsersMap = { ...registeredUsersMap, ...normalizedCloud };
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
+            }
+        } catch (_) {}
+        return registeredUsersMap;
+    }
+
+    function isUserRegistered(query) {
+        const norm = normalizePhoneOrId(query);
+        if (!norm) return null;
+        if (registeredUsersMap[norm]) return registeredUsersMap[norm];
+        for (const [key, u] of Object.entries(registeredUsersMap)) {
+            if (normalizePhoneOrId((u && u.identifier) || key) === norm) return u;
+        }
+        return null;
+    }
+
     function loadState() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -1077,8 +1226,17 @@
             } catch (_) {}
         }
         updateHeaderAccountUI();
+        fetchRegisteredUsers().then(() => {
+            if (appState.currentUser) registerCurrentUserInDirectory();
+        });
         renderContacts();
         setupOtpInputs();
+        startRealtimeSync();
+
+        // إذا لم يكن المستخدم مسجلاً بعد، افتح نافذة التسجيل المطلوبة
+        if (!appState.currentUser || !getCloudUrl()) {
+            setTimeout(() => openLoginModal(), 250);
+        }
     }
 
     function saveState(broadcast = true) {
@@ -1094,15 +1252,20 @@
 
     if (channel) {
         channel.onmessage = (event) => {
-            if (!event.data || event.data.type !== 'STATE_UPDATED' || !event.data.roomMessages) return;
-            appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                currentUser: appState.currentUser,
-                contacts: appState.contacts,
-                roomMessages: appState.roomMessages
-            }));
-            renderContacts(document.getElementById('searchInput').value.trim());
-            if (appState.activeContactId) renderMessages();
+            if (!event.data) return;
+            if (event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
+                appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    currentUser: appState.currentUser,
+                    contacts: appState.contacts,
+                    roomMessages: appState.roomMessages
+                }));
+                renderContacts(document.getElementById('searchInput').value.trim());
+                if (appState.activeContactId) renderMessages();
+            } else if (event.data.type === 'USERS_UPDATED' && event.data.users) {
+                registeredUsersMap = { ...registeredUsersMap, ...event.data.users };
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
+            }
         };
     }
 
@@ -1119,11 +1282,63 @@
         return merged;
     }
 
+    async function fetchCloudRoom(roomId) {
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json?t=${Date.now()}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data) return;
+            const list = Object.values(data).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            appState.roomMessages[roomId] = list;
+            saveState(false);
+            renderContacts(document.getElementById('searchInput').value.trim());
+            if (appState.activeContactId) {
+                const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+                if (contact && getRoomId(getMyId(), contact.phone) === roomId) renderMessages();
+            }
+        } catch (_) {}
+    }
+
+    async function pushCloudMessage(roomId, msg) {
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        try {
+            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(msg)
+            });
+            if (!res.ok) notifyCloudIssue('لم تُحفظ الرسالة في Firebase (تحقق من Rules)');
+        } catch (_) {
+            notifyCloudIssue('تعذر إرسال الرسالة إلى Firebase');
+        }
+    }
+
+    function startRealtimeSync() {
+        if (pollTimer) clearInterval(pollTimer);
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        const syncAll = () => {
+            fetchRegisteredUsers();
+            const myId = getMyId();
+            const roomIds = new Set(appState.contacts.map(c => getRoomId(myId, c.phone)));
+            if (appState.activeContactId) {
+                const active = appState.contacts.find(c => c.id === appState.activeContactId);
+                if (active) roomIds.add(getRoomId(myId, active.phone));
+            }
+            roomIds.forEach(rId => fetchCloudRoom(rId));
+        };
+        syncAll();
+        pollTimer = setInterval(syncAll, 2000);
+    }
+
     function showToast(msg) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
         toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+        setTimeout(() => { toast.style.display = 'none'; }, 3200);
     }
 
     function updateHeaderAccountUI() {
@@ -1144,7 +1359,7 @@
             document.getElementById('dot' + i).classList.toggle('active', i <= step);
         }
         const titles = {
-            1: 'تسجيل الدخول إلى سابت',
+            1: 'تسجيل الدخول (يتطلب Firebase)',
             2: 'التحقق من الأرقام المبعثرة',
             3: 'ربط حساب Gmail',
             4: 'إدخال رمز التحقق (6 أرقام)'
@@ -1153,12 +1368,19 @@
     }
 
     function openLoginModal() {
+        document.getElementById('loginFirebaseUrl').value = getCloudUrl();
         if (appState.currentUser && appState.currentUser.phone) {
             document.getElementById('loginPhone').value = appState.currentUser.phone;
         }
         if (appState.currentUser && appState.currentUser.gmail) {
             document.getElementById('loginGmail').value = appState.currentUser.gmail;
         }
+        try {
+            const cfg = JSON.parse(localStorage.getItem(EMAILJS_CFG_KEY) || '{}');
+            document.getElementById('ejsServiceId').value = cfg.serviceId || '';
+            document.getElementById('ejsTemplateId').value = cfg.templateId || '';
+            document.getElementById('ejsPublicKey').value = cfg.publicKey || '';
+        } catch (_) {}
         showLoginStep(1);
         document.getElementById('loginModal').classList.add('active');
     }
@@ -1173,9 +1395,21 @@
         appState.selectedProvider = providerName;
     }
 
-    function goToCaptchaStep() {
+    async function goToCaptchaStep() {
         const phone = document.getElementById('loginPhone').value.trim();
+        const fbUrl = document.getElementById('loginFirebaseUrl').value.trim();
         if (!phone) return showToast('يرجى كتابة رقم الهاتف أولاً');
+        if (!fbUrl || !fbUrl.startsWith('https://')) {
+            return showToast('رابط Firebase مطلوب ويجب أن يبدأ بـ https://');
+        }
+
+        showToast('جاري التحقق من اتصال Firebase...');
+        const ok = await testFirebaseConnection(fbUrl);
+        if (!ok) {
+            return showToast('فشل الاتصال بـ Firebase! تأكد من الرابط ومن تفعيل Rules');
+        }
+
+        setCloudUrl(fbUrl);
         showLoginStep(2);
         document.getElementById('captchaInput').value = '';
         generateCaptcha();
@@ -1226,21 +1460,60 @@
         if (boxes[0]) boxes[0].focus();
     }
 
-    function sendOtpToGmail() {
+    async function sendOtpToGmail() {
         const gmail = document.getElementById('loginGmail').value.trim().toLowerCase();
         if (!gmail || !gmail.includes('@') || !gmail.includes('.')) {
             return showToast('يرجى إدخال حساب Gmail صحيح');
         }
+
+        const serviceId = document.getElementById('ejsServiceId').value.trim();
+        const templateId = document.getElementById('ejsTemplateId').value.trim();
+        const publicKey = document.getElementById('ejsPublicKey').value.trim();
+        localStorage.setItem(EMAILJS_CFG_KEY, JSON.stringify({ serviceId, templateId, publicKey }));
+
         const otp = Math.floor(100000 + Math.random() * 900000).toString();
         appState.emailOtpCode = otp;
 
-        document.getElementById('otpSentBanner').innerHTML =
-            `تم إرسال رمز التحقق المكوّن من 6 أرقام إلى <strong>${escapeHtml(gmail)}</strong>.`;
-        document.getElementById('otpPreviewCode').textContent = `رمز التجربة (بدون خادم بريد): ${otp}`;
+        let sentRealEmail = false;
+        if (serviceId && templateId && publicKey) {
+            const btn = document.getElementById('sendOtpBtn');
+            btn.disabled = true;
+            btn.textContent = 'جاري الإرسال...';
+            try {
+                const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        service_id: serviceId,
+                        template_id: templateId,
+                        user_id: publicKey,
+                        template_params: {
+                            to_email: gmail,
+                            otp_code: otp,
+                            app_name: 'سابت'
+                        }
+                    })
+                });
+                sentRealEmail = res.ok;
+            } catch (_) {}
+            btn.disabled = false;
+            btn.textContent = 'إرسال الرمز';
+        }
+
+        if (sentRealEmail) {
+            document.getElementById('otpSentBanner').innerHTML =
+                `تم إرسال رمز التحقق الحقيقي إلى صندوق الوارد في <strong>${escapeHtml(gmail)}</strong>.`;
+            document.getElementById('otpPreviewCode').textContent = 'تفقد البريد الوارد أو الرسائل غير المرغوب فيها';
+            showToast('تم إرسال الرمز إلى بريدك الإلكتروني ✓');
+        } else {
+            document.getElementById('otpSentBanner').innerHTML =
+                `المتصفح على GitHub Pages لا يرسل بريداً مباشراً بدون ربط EmailJS.<br>تم توليد رمز التحقق لحساب <strong>${escapeHtml(gmail)}</strong>:`;
+            document.getElementById('otpPreviewCode').textContent = `الرمز: ${otp}`;
+            showToast('تم توليد رمز التحقق المكون من 6 أرقام');
+        }
 
         showLoginStep(4);
         clearOtpBoxes();
-        showToast('تم إرسال الرمز إلى حساب Gmail ✓');
     }
 
     function setupOtpInputs() {
@@ -1288,16 +1561,19 @@
         });
     }
 
-    function verifyOtpAndLogin() {
+    async function verifyOtpAndLogin() {
         const boxes = Array.from(document.querySelectorAll('#otpGrid .otp-box'));
         const enteredOtp = boxes.map(b => b.value.trim()).join('');
-        if (enteredOtp.length < 6) {
-            return showToast('يرجى تعبئة جميع المربعات الستة');
-        }
+        if (enteredOtp.length < 6) return showToast('يرجى تعبئة جميع المربعات الستة');
         if (enteredOtp !== appState.emailOtpCode) {
             showToast('رمز التحقق غير صحيح! حاول مرة أخرى');
             clearOtpBoxes();
             return;
+        }
+
+        if (!getCloudUrl()) {
+            showLoginStep(1);
+            return showToast('يرجى إدخال رابط Firebase أولاً');
         }
 
         appState.currentUser = {
@@ -1305,17 +1581,23 @@
             phone: document.getElementById('loginPhone').value.trim(),
             gmail: document.getElementById('loginGmail').value.trim().toLowerCase()
         };
+        await registerCurrentUserInDirectory();
         saveState();
         updateHeaderAccountUI();
         closeModal('loginModal');
         renderContacts();
         if (appState.activeContactId) renderMessages();
-        showToast('تم تأكيد الحساب وتسجيل الدخول بنجاح ✓');
+        startRealtimeSync();
+        showToast('تم التسجيل وربط Firebase بنجاح ✓');
     }
 
     function focusSearchToAdd() {
+        if (!appState.currentUser || !getCloudUrl()) {
+            openLoginModal();
+            return showToast('سجّل الدخول واربط Firebase أولاً');
+        }
         document.getElementById('searchInput').focus();
-        showToast('اكتب رقم الشخص لإضافته إلى المحادثات');
+        showToast('اكتب الرقم الكامل لصديقك للتحقق من تسجيله في سابت');
     }
 
     function setFilterChip(filter, btn) {
@@ -1340,7 +1622,7 @@
         renderContacts(document.getElementById('searchInput').value.trim());
     }
 
-    function handleSearch(query) {
+    async function handleSearch(query) {
         const clean = query.trim();
         const resultBox = document.getElementById('searchResultBox');
         const contentBox = document.getElementById('searchResultContent');
@@ -1350,24 +1632,54 @@
 
         if (!clean || normQuery.length < 8) {
             resultBox.style.display = 'none';
+            resultBox.classList.remove('not-found');
+            return;
+        }
+
+        if (!appState.currentUser || !getCloudUrl()) {
+            resultBox.classList.add('not-found');
+            contentBox.innerHTML = `
+                <div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--danger);">يجب تسجيل الدخول وربط Firebase أولاً</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">اضغط على زر تسجيل الدخول في الأعلى.</div>
+                </div>
+            `;
+            resultBox.style.display = 'block';
             return;
         }
 
         const alreadyAdded = appState.contacts.some(c => normalizePhoneOrId(c.phone) === normQuery);
         if (alreadyAdded) {
             resultBox.style.display = 'none';
+            resultBox.classList.remove('not-found');
             return;
         }
 
-        appState.pendingNumber = clean;
-        contentBox.innerHTML = `
-            <div>
-                <div style="font-size: 13px; font-weight: 700; color: var(--teal);">إضافة رقم إلى سابت</div>
-                <div style="font-size: 13px; color: var(--text-muted);" dir="ltr">${escapeHtml(clean)}</div>
-            </div>
-            <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
-        `;
-        resultBox.style.display = 'block';
+        await fetchRegisteredUsers();
+        const registered = isUserRegistered(clean);
+
+        if (registered) {
+            appState.pendingNumber = registered.identifier || clean;
+            resultBox.classList.remove('not-found');
+            contentBox.innerHTML = `
+                <div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--teal);">✓ مستخدم مسجل في سابت</div>
+                    <div style="font-size: 13px; color: var(--text-muted);" dir="ltr">${escapeHtml(appState.pendingNumber)}</div>
+                </div>
+                <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
+            `;
+            resultBox.style.display = 'block';
+        } else {
+            appState.pendingNumber = '';
+            resultBox.classList.add('not-found');
+            contentBox.innerHTML = `
+                <div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--danger);">✕ هذا الرقم غير مسجل في تطبيق سابت</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">يجب أن يسجل الطرف الآخر دخوله على نفس رابط Firebase أولاً.</div>
+                </div>
+            `;
+            resultBox.style.display = 'block';
+        }
     }
 
     function triggerAddConfirmation() {
@@ -1391,12 +1703,13 @@
             name,
             phone: appState.pendingNumber,
             time: getCurrentTime(),
-            preview: `رقم: ${appState.pendingNumber}`,
+            preview: `رقم مسجل: ${appState.pendingNumber}`,
             category: 'all'
         };
         appState.contacts.unshift(newContact);
         saveState();
         renderContacts();
+        startRealtimeSync();
 
         document.getElementById('searchInput').value = '';
         document.getElementById('searchResultBox').style.display = 'none';
@@ -1421,7 +1734,7 @@
         document.getElementById('sectionCountBadge').textContent = items.length;
 
         if (items.length === 0) {
-            list.innerHTML = `<div class="empty-state"><p>لا توجد محادثات بعد.<br>اكتب رقم الشخص في شريط البحث بالأعلى لإضافته.</p></div>`;
+            list.innerHTML = `<div class="empty-state"><p>لا توجد محادثات بعد.<br>سجّل الدخول واربط Firebase، ثم اكتب رقم الطرف الآخر في البحث لإضافته.</p></div>`;
             return;
         }
 
@@ -1431,7 +1744,7 @@
             const lastMsg = msgs[msgs.length - 1];
             const previewText = lastMsg
                 ? (lastMsg.type === 'audio' ? '🎤 مقطع صوتي' : lastMsg.content)
-                : (contact.preview || `رقم: ${contact.phone}`);
+                : (contact.preview || `رقم مسجل: ${contact.phone}`);
             const timeText = lastMsg ? lastMsg.time : (contact.time || 'جديد');
 
             return `
@@ -1457,6 +1770,7 @@
         document.getElementById('activeChatAvatar').textContent = contact.name.charAt(0);
         document.getElementById('chatScreen').classList.add('active');
         renderMessages();
+        fetchCloudRoom(getRoomId(getMyId(), contact.phone));
     }
 
     function closeChatScreen() {
@@ -1512,6 +1826,7 @@
         appState.roomMessages[roomId].push(msg);
         saveState(true);
         renderMessages();
+        pushCloudMessage(roomId, msg);
     }
 
     function sendTextMessage() {
