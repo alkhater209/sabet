@@ -288,8 +288,8 @@
 
         .chat-item {
             display: flex;
-            align-items: center;
-            gap: 13px;
+            flex-direction: column;
+            gap: 10px;
             padding: 13px 14px;
             background: linear-gradient(135deg, rgba(15, 33, 48, 0.94), rgba(10, 23, 35, 0.94));
             border-radius: 20px;
@@ -298,12 +298,24 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
+        .chat-item.unknown-sender {
+            border-color: rgba(250, 204, 21, 0.42);
+            background: linear-gradient(135deg, rgba(24, 38, 49, 0.96), rgba(12, 25, 37, 0.96));
+        }
+
         .chat-item:hover,
         .chat-item:focus-visible {
             border-color: var(--border-active);
             background: linear-gradient(135deg, rgba(11, 56, 70, 0.95), rgba(8, 35, 48, 0.95));
             box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 18px rgba(0, 229, 255, 0.16);
             outline: none;
+        }
+
+        .chat-item-main {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
         }
 
         .chat-avatar {
@@ -320,9 +332,22 @@
             flex-shrink: 0;
         }
 
+        .chat-avatar.unknown-avatar {
+            background: linear-gradient(135deg, #334155, #0f172a);
+            border: 1.5px solid rgba(250, 204, 21, 0.55);
+            color: #fde047;
+        }
+
         .chat-info {
             flex: 1;
             min-width: 0;
+        }
+
+        .chat-name-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 3px;
         }
 
         .chat-name {
@@ -332,7 +357,17 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            margin-bottom: 3px;
+        }
+
+        .unknown-badge {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: rgba(250, 204, 21, 0.15);
+            color: #fde047;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            flex-shrink: 0;
         }
 
         .chat-preview {
@@ -355,6 +390,44 @@
             font-size: 11.5px;
             color: #7d96a8;
             font-weight: 600;
+        }
+
+        /* شريط إضافة أو حظر داخل نفس المستطيل مثل واتساب */
+        .unknown-actions-bar {
+            display: flex;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 184, 209, 0.12);
+        }
+
+        .wa-action-btn {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .wa-action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .wa-btn-add {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        .wa-btn-block {
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.42);
         }
 
         .add-person-btn {
@@ -439,6 +512,25 @@
             padding: 14px 16px;
             background: var(--bg-card);
             border-bottom: 1px solid var(--border);
+        }
+
+        .chat-unknown-banner {
+            display: none;
+            background: rgba(14, 30, 44, 0.96);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-unknown-banner.active {
+            display: flex;
+        }
+
+        .chat-unknown-banner-text {
+            font-size: 12px;
+            color: #cbd5e1;
+            text-align: center;
         }
 
         .back-btn {
@@ -711,6 +803,11 @@
             color: #fff;
         }
 
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
         .btn-row {
             display: flex;
             gap: 10px;
@@ -845,7 +942,16 @@
             <div class="chat-avatar" id="activeChatAvatar">ص</div>
             <div class="chat-info">
                 <div class="chat-name" id="activeChatName">اسم الشخص</div>
-                <div class="chat-time" style="color: var(--teal);">متصل الآن • مزامنة Firebase</div>
+                <div class="chat-time" id="activeChatSub" style="color: var(--teal);">متصل الآن • مزامنة Firebase</div>
+            </div>
+        </div>
+
+        <!-- شريط إضافة / حظر داخل شاشة المحادثة للرقم غير المحفوظ -->
+        <div class="chat-unknown-banner" id="chatUnknownBanner">
+            <div class="chat-unknown-banner-text">هذا الرقم ليس في جهات اتصالك بعد</div>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="wa-action-btn wa-btn-add" onclick="openSaveUnknownContact()">+ إضافة</button>
+                <button type="button" class="wa-action-btn wa-btn-block" onclick="openBlockUnknownContact()">حظر</button>
             </div>
         </div>
 
@@ -870,7 +976,7 @@
         </div>
     </section>
 
-    <!-- Multi-Step Login Modal (3 خطوات بدون رمز 6 أرقام) -->
+    <!-- Multi-Step Login Modal -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -884,7 +990,6 @@
                 <div class="step-dot" id="dot3"></div>
             </div>
 
-            <!-- الخطوة 1: رقم الهاتف + رابط Firebase الإلزامي -->
             <div id="loginStep1">
                 <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 8px;">اختر طريقة الربط أو الحساب:</label>
                 <div class="providers-grid">
@@ -915,7 +1020,6 @@
                 <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي (الأرقام المبعثرة)</button>
             </div>
 
-            <!-- الخطوة 2: الأرقام المبعثرة (Captcha) -->
             <div id="loginStep2" style="display: none;">
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
                     اكتب الأرقام المبعثرة الظاهرة في الصورة للتحقق:
@@ -933,7 +1037,6 @@
                 </div>
             </div>
 
-            <!-- الخطوة 3: إدخال حساب Gmail وتأكيد الدخول -->
             <div id="loginStep3" style="display: none;">
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
                     أدخل حساب Gmail لإتمام تسجيل الدخول وربط حسابك بـ Firebase:
@@ -977,13 +1080,27 @@
         </div>
     </div>
 
+    <!-- نافذة تأكيد الحظر -->
+    <div class="modal-overlay" id="confirmBlockModal">
+        <div class="modal-card" style="text-align: center;">
+            <div class="chat-avatar unknown-avatar" style="margin: 0 auto 12px; width: 60px; height: 60px; font-size: 24px;">!</div>
+            <h3 class="modal-title" style="margin-bottom: 8px;">هل تريد حظر هذا الرقم؟</h3>
+            <p id="confirmBlockPhoneText" style="color: #f87171; font-weight: 800; font-size: 16px; margin-bottom: 6px;" dir="ltr"></p>
+            <p style="font-size: 12.5px; color: var(--text-muted);">لن تتمكن من استقبال أو إرسال رسائل من هذا الرقم بعد الحظر.</p>
+            <div class="btn-row">
+                <button class="btn-full btn-danger" style="flex:1;" onclick="confirmBlockContact()">حظر</button>
+                <button class="btn-no" onclick="closeModal('confirmBlockModal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <div class="toast" id="toast"></div>
 </div>
 
 <script>
     const DEFAULT_FIREBASE_DB_URL = '';
 
-    const STORAGE_KEY = 'sabt_app_data_v8';
+    const STORAGE_KEY = 'sabt_app_data_v9';
     const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
     const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
@@ -993,10 +1110,13 @@
         selectedProvider: 'رقم الهاتف',
         captchaCode: '',
         pendingNumber: '',
+        pendingConvertContactId: null,
+        pendingBlockContactId: null,
         activeContactId: null,
         activeFilter: 'all',
         activeTab: 'chats',
         contacts: [],
+        blockedPhones: [],
         roomMessages: {}
     };
 
@@ -1024,6 +1144,14 @@
         return trimmed.replace(/[^a-z0-9_-]/g, '');
     }
 
+    function formatDisplayPhone(rawOrNorm) {
+        const clean = (rawOrNorm || '').trim();
+        if (clean.startsWith('966') && clean.length === 12) {
+            return '0' + clean.slice(3);
+        }
+        return clean;
+    }
+
     function getMyId() {
         if (!appState.currentUser || !appState.currentUser.phone) return 'guest';
         return normalizePhoneOrId(appState.currentUser.phone) || 'guest';
@@ -1031,6 +1159,12 @@
 
     function getRoomId(idA, idB) {
         return [normalizePhoneOrId(idA) || 'guest', normalizePhoneOrId(idB) || 'unknown'].sort().join('__');
+    }
+
+    function isPhoneBlocked(phoneOrNorm) {
+        const norm = normalizePhoneOrId(phoneOrNorm);
+        if (!norm) return false;
+        return appState.blockedPhones.some(b => normalizePhoneOrId(b) === norm);
     }
 
     function getCloudUrl() {
@@ -1132,6 +1266,7 @@
                 const parsed = JSON.parse(saved);
                 appState.currentUser = parsed.currentUser || null;
                 appState.contacts = Array.isArray(parsed.contacts) ? parsed.contacts : [];
+                appState.blockedPhones = Array.isArray(parsed.blockedPhones) ? parsed.blockedPhones : [];
                 appState.roomMessages = parsed.roomMessages && typeof parsed.roomMessages === 'object' ? parsed.roomMessages : {};
             } catch (_) {}
         }
@@ -1151,6 +1286,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
             currentUser: appState.currentUser,
             contacts: appState.contacts,
+            blockedPhones: appState.blockedPhones,
             roomMessages: appState.roomMessages
         }));
         if (broadcast && channel) {
@@ -1163,11 +1299,8 @@
             if (!event.data) return;
             if (event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
                 appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    currentUser: appState.currentUser,
-                    contacts: appState.contacts,
-                    roomMessages: appState.roomMessages
-                }));
+                discoverUnknownSendersFromRooms();
+                saveState(false);
                 renderContacts(document.getElementById('searchInput').value.trim());
                 if (appState.activeContactId) renderMessages();
             } else if (event.data.type === 'USERS_UPDATED' && event.data.users) {
@@ -1188,6 +1321,80 @@
             merged[roomId] = Array.from(byId.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
         }
         return merged;
+    }
+
+    // اكتشاف أي شخص غير معروف أرسل لك رسالة وإظهاره تلقائياً في القائمة
+    function discoverUnknownSendersFromRooms() {
+        const myId = getMyId();
+        if (!myId || myId === 'guest') return false;
+
+        let addedNew = false;
+        for (const [roomId, msgs] of Object.entries(appState.roomMessages || {})) {
+            if (!Array.isArray(msgs) || msgs.length === 0) continue;
+            const parts = roomId.split('__');
+            if (parts.length !== 2 || !parts.includes(myId)) continue;
+
+            const otherNorm = parts[0] === myId ? parts[1] : parts[0];
+            if (!otherNorm || otherNorm === 'guest' || otherNorm === 'unknown') continue;
+            if (isPhoneBlocked(otherNorm)) continue;
+
+            const alreadyExists = appState.contacts.some(c => normalizePhoneOrId(c.phone) === otherNorm);
+            if (alreadyExists) continue;
+
+            const reg = registeredUsersMap[otherNorm];
+            const incomingMsg = [...msgs].reverse().find(m => m && m.senderId === otherNorm);
+            const displayPhone = (reg && reg.identifier) || (incomingMsg && incomingMsg.senderName) || formatDisplayPhone(otherNorm);
+
+            appState.contacts.unshift({
+                id: 'unknown-' + otherNorm,
+                name: displayPhone,
+                phone: displayPhone,
+                isUnknown: true,
+                time: (msgs[msgs.length - 1] && msgs[msgs.length - 1].time) || getCurrentTime(),
+                preview: '',
+                category: 'all'
+            });
+            addedNew = true;
+        }
+        return addedNew;
+    }
+
+    // فحص جميع الغرف في Firebase لاكتشاف أي رسالة جديدة من شخص غير معروف
+    async function discoverIncomingRoomsFromCloud() {
+        const baseUrl = getCloudUrl();
+        const myId = getMyId();
+        if (!baseUrl || !myId || myId === 'guest') return;
+
+        try {
+            const res = await fetch(`${baseUrl}/sabt_rooms.json?t=${Date.now()}`);
+            if (!res.ok) return;
+            const allRooms = await res.json();
+            if (!allRooms || typeof allRooms !== 'object') return;
+
+            let updated = false;
+            for (const [roomId, roomData] of Object.entries(allRooms)) {
+                if (!roomData || typeof roomData !== 'object') continue;
+                const parts = roomId.split('__');
+                if (parts.length !== 2 || !parts.includes(myId)) continue;
+
+                const otherNorm = parts[0] === myId ? parts[1] : parts[0];
+                if (!otherNorm || otherNorm === 'guest' || otherNorm === 'unknown') continue;
+                if (isPhoneBlocked(otherNorm)) continue;
+
+                const list = Object.values(roomData).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                if (list.length === 0) continue;
+
+                appState.roomMessages[roomId] = list;
+                updated = true;
+            }
+
+            if (updated) {
+                discoverUnknownSendersFromRooms();
+                saveState(false);
+                renderContacts(document.getElementById('searchInput').value.trim());
+                if (appState.activeContactId) renderMessages();
+            }
+        } catch (_) {}
     }
 
     async function fetchCloudRoom(roomId) {
@@ -1228,13 +1435,18 @@
         if (pollTimer) clearInterval(pollTimer);
         const baseUrl = getCloudUrl();
         if (!baseUrl) return;
-        const syncAll = () => {
-            fetchRegisteredUsers();
+        const syncAll = async () => {
+            await fetchRegisteredUsers();
+            await discoverIncomingRoomsFromCloud();
             const myId = getMyId();
-            const roomIds = new Set(appState.contacts.map(c => getRoomId(myId, c.phone)));
+            const roomIds = new Set(
+                appState.contacts
+                    .filter(c => !isPhoneBlocked(c.phone))
+                    .map(c => getRoomId(myId, c.phone))
+            );
             if (appState.activeContactId) {
                 const active = appState.contacts.find(c => c.id === appState.activeContactId);
-                if (active) roomIds.add(getRoomId(myId, active.phone));
+                if (active && !isPhoneBlocked(active.phone)) roomIds.add(getRoomId(myId, active.phone));
             }
             roomIds.forEach(rId => fetchCloudRoom(rId));
         };
@@ -1444,7 +1656,7 @@
             return;
         }
 
-        const alreadyAdded = appState.contacts.some(c => normalizePhoneOrId(c.phone) === normQuery);
+        const alreadyAdded = appState.contacts.some(c => !c.isUnknown && normalizePhoneOrId(c.phone) === normQuery);
         if (alreadyAdded) {
             resultBox.style.display = 'none';
             resultBox.classList.remove('not-found');
@@ -1456,6 +1668,7 @@
 
         if (registered) {
             appState.pendingNumber = registered.identifier || clean;
+            appState.pendingConvertContactId = null;
             resultBox.classList.remove('not-found');
             contentBox.innerHTML = `
                 <div>
@@ -1490,22 +1703,88 @@
         document.getElementById('namePersonModal').classList.add('active');
     }
 
+    // زر "إضافة" من مستطيل الشخص غير المعروف
+    function openSaveUnknownContact(contactId = appState.activeContactId, event) {
+        if (event) event.stopPropagation();
+        const contact = appState.contacts.find(c => c.id === contactId);
+        if (!contact) return;
+        appState.pendingNumber = contact.phone;
+        appState.pendingConvertContactId = contact.id;
+        document.getElementById('newContactName').value = '';
+        document.getElementById('namePersonModal').classList.add('active');
+    }
+
+    // زر "حظر" من مستطيل الشخص غير المعروف
+    function openBlockUnknownContact(contactId = appState.activeContactId, event) {
+        if (event) event.stopPropagation();
+        const contact = appState.contacts.find(c => c.id === contactId);
+        if (!contact) return;
+        appState.pendingBlockContactId = contact.id;
+        document.getElementById('confirmBlockPhoneText').textContent = contact.phone;
+        document.getElementById('confirmBlockModal').classList.add('active');
+    }
+
+    function confirmBlockContact() {
+        const contact = appState.contacts.find(c => c.id === appState.pendingBlockContactId);
+        if (!contact) return closeModal('confirmBlockModal');
+
+        const norm = normalizePhoneOrId(contact.phone);
+        if (norm && !isPhoneBlocked(norm)) {
+            appState.blockedPhones.push(norm);
+        }
+        appState.contacts = appState.contacts.filter(c => c.id !== contact.id);
+        saveState();
+
+        if (appState.activeContactId === contact.id) {
+            closeChatScreen();
+        }
+        appState.pendingBlockContactId = null;
+        closeModal('confirmBlockModal');
+        renderContacts(document.getElementById('searchInput').value.trim());
+        showToast('تم حظر الرقم بنجاح');
+    }
+
     function saveNewContact() {
         const name = document.getElementById('newContactName').value.trim();
         if (!name || !appState.pendingNumber) return showToast('يرجى كتابة اسم الشخص أولاً');
 
-        const newContact = {
-            id: 'user-' + Date.now(),
-            name,
-            phone: appState.pendingNumber,
-            time: getCurrentTime(),
-            preview: `رقم مسجل: ${appState.pendingNumber}`,
-            category: 'all'
-        };
-        appState.contacts.unshift(newContact);
+        const normPending = normalizePhoneOrId(appState.pendingNumber);
+        // إلغاء الحظر تلقائياً إذا كان محظوراً سابقاً
+        appState.blockedPhones = appState.blockedPhones.filter(b => normalizePhoneOrId(b) !== normPending);
+
+        const existingUnknown = appState.contacts.find(c =>
+            c.id === appState.pendingConvertContactId || normalizePhoneOrId(c.phone) === normPending
+        );
+
+        if (existingUnknown) {
+            existingUnknown.name = name;
+            existingUnknown.isUnknown = false;
+            existingUnknown.preview = `رقم مسجل: ${existingUnknown.phone}`;
+        } else {
+            appState.contacts.unshift({
+                id: 'user-' + Date.now(),
+                name,
+                phone: appState.pendingNumber,
+                isUnknown: false,
+                time: getCurrentTime(),
+                preview: `رقم مسجل: ${appState.pendingNumber}`,
+                category: 'all'
+            });
+        }
+
+        appState.pendingConvertContactId = null;
         saveState();
         renderContacts();
         startRealtimeSync();
+
+        if (appState.activeContactId) {
+            const active = appState.contacts.find(c => c.id === appState.activeContactId);
+            if (active) {
+                document.getElementById('activeChatName').textContent = active.name;
+                document.getElementById('activeChatAvatar').textContent = active.name.charAt(0);
+                document.getElementById('chatUnknownBanner').classList.toggle('active', !!active.isUnknown);
+            }
+        }
 
         document.getElementById('searchInput').value = '';
         document.getElementById('searchResultBox').style.display = 'none';
@@ -1518,8 +1797,8 @@
         const myId = getMyId();
 
         let items = appState.contacts.filter(c =>
-            c.name.toLowerCase().includes(filter.toLowerCase()) ||
-            c.phone.includes(filter)
+            !isPhoneBlocked(c.phone) &&
+            (c.name.toLowerCase().includes(filter.toLowerCase()) || c.phone.includes(filter))
         );
 
         if (appState.activeFilter === 'unread') items = items.filter(c => (c.unread || 0) > 0);
@@ -1542,17 +1821,29 @@
                 ? (lastMsg.type === 'audio' ? '🎤 مقطع صوتي' : lastMsg.content)
                 : (contact.preview || `رقم مسجل: ${contact.phone}`);
             const timeText = lastMsg ? lastMsg.time : (contact.time || 'جديد');
+            const isUnknown = !!contact.isUnknown;
 
             return `
-                <div class="chat-item" tabindex="0" onclick="openChatScreen('${contact.id}')">
-                    <div class="chat-avatar">${escapeHtml(contact.name.charAt(0))}</div>
-                    <div class="chat-info">
-                        <div class="chat-name">${escapeHtml(contact.name)}</div>
-                        <div class="chat-preview">${escapeHtml(previewText)}</div>
+                <div class="chat-item ${isUnknown ? 'unknown-sender' : ''}" tabindex="0" onclick="openChatScreen('${contact.id}')">
+                    <div class="chat-item-main">
+                        <div class="chat-avatar ${isUnknown ? 'unknown-avatar' : ''}">${isUnknown ? '؟' : escapeHtml(contact.name.charAt(0))}</div>
+                        <div class="chat-info">
+                            <div class="chat-name-row">
+                                <span class="chat-name" dir="${isUnknown ? 'ltr' : 'auto'}">${escapeHtml(contact.name)}</span>
+                                ${isUnknown ? '<span class="unknown-badge">رقم غير محفوظ</span>' : ''}
+                            </div>
+                            <div class="chat-preview">${escapeHtml(previewText)}</div>
+                        </div>
+                        <div class="chat-meta-col">
+                            <span class="chat-time" dir="ltr">${escapeHtml(timeText)}</span>
+                        </div>
                     </div>
-                    <div class="chat-meta-col">
-                        <span class="chat-time" dir="ltr">${escapeHtml(timeText)}</span>
-                    </div>
+                    ${isUnknown ? `
+                        <div class="unknown-actions-bar" onclick="event.stopPropagation()">
+                            <button type="button" class="wa-action-btn wa-btn-add" onclick="openSaveUnknownContact('${contact.id}', event)">+ إضافة</button>
+                            <button type="button" class="wa-action-btn wa-btn-block" onclick="openBlockUnknownContact('${contact.id}', event)">حظر</button>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }).join('');
@@ -1563,7 +1854,8 @@
         if (!contact) return;
         appState.activeContactId = contactId;
         document.getElementById('activeChatName').textContent = contact.name;
-        document.getElementById('activeChatAvatar').textContent = contact.name.charAt(0);
+        document.getElementById('activeChatAvatar').textContent = contact.isUnknown ? '؟' : contact.name.charAt(0);
+        document.getElementById('chatUnknownBanner').classList.toggle('active', !!contact.isUnknown);
         document.getElementById('chatScreen').classList.add('active');
         renderMessages();
         fetchCloudRoom(getRoomId(getMyId(), contact.phone));
@@ -1571,6 +1863,7 @@
 
     function closeChatScreen() {
         document.getElementById('chatScreen').classList.remove('active');
+        document.getElementById('chatUnknownBanner').classList.remove('active');
         appState.activeContactId = null;
         renderContacts(document.getElementById('searchInput').value.trim());
     }
@@ -1607,6 +1900,8 @@
     function appendMessageToActiveRoom(type, content) {
         const contact = appState.contacts.find(c => c.id === appState.activeContactId);
         if (!contact) return;
+        if (isPhoneBlocked(contact.phone)) return showToast('هذا الرقم محظور');
+
         const myId = getMyId();
         const roomId = getRoomId(myId, contact.phone);
         const msg = {
