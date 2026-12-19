@@ -22,8 +22,8 @@
             --border: rgba(148, 184, 209, 0.14);
             --border-active: rgba(0, 229, 255, 0.72);
             --danger: #ef4444;
-            --msg-sent: #0284c7;
-            --msg-received: #0e1e2b;
+            --msg-sent: #06b6d4;
+            --msg-received: #112232;
         }
 
         * {
@@ -77,13 +77,7 @@
             padding: 5px 7px 5px 14px;
             border-radius: 999px;
             cursor: pointer;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
             max-width: 240px;
-        }
-
-        .profile-trigger:hover {
-            border-color: var(--cyan);
-            box-shadow: 0 0 14px rgba(0, 210, 211, 0.2);
         }
 
         .avatar-circle {
@@ -110,758 +104,246 @@
             text-overflow: ellipsis;
         }
 
-        .app-title-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .app-name {
-            font-size: 25px;
-            font-weight: 800;
-            color: #f8fafc;
-        }
-
+        .app-title-group { display: flex; align-items: center; gap: 10px; }
+        .app-name { font-size: 25px; font-weight: 800; color: #f8fafc; }
         .app-logo-badge {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
+            width: 34px; height: 34px; border-radius: 10px;
             background: linear-gradient(135deg, #00e5ff, #10b981);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 19px;
-            color: #04131c;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 19px; color: #04131c;
         }
 
-        .search-section {
-            padding: 6px 18px 10px;
-        }
-
-        .search-box {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
+        .search-section { padding: 6px 18px 10px; }
+        .search-box { position: relative; display: flex; align-items: center; }
         .search-box input {
-            width: 100%;
-            background: rgba(14, 31, 46, 0.92);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 12px 44px 12px 42px;
-            color: var(--text-main);
-            font-size: 13.5px;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%; background: rgba(14, 31, 46, 0.92);
+            border: 1px solid var(--border); border-radius: 16px;
+            padding: 12px 44px 12px 42px; color: var(--text-main); font-size: 13.5px; outline: none;
         }
+        .search-box input:focus { border-color: var(--cyan); }
+        .search-icon-right { position: absolute; right: 14px; color: var(--text-muted); pointer-events: none; }
+        .search-voice-btn { position: absolute; left: 12px; background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; }
+        .search-results-area { margin-top: 8px; background: var(--bg-card); border-radius: 14px; border: 1px solid var(--cyan); padding: 11px 13px; display: none; }
+        .search-results-area.not-found { border-color: rgba(239, 68, 68, 0.65); }
+        .search-result-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-        .search-box input:focus {
-            border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(0, 210, 211, 0.12);
-        }
+        .section-header { display: flex; justify-content: space-between; align-items: center; padding: 4px 18px 10px; }
+        .section-title-wrap { display: flex; align-items: center; gap: 8px; }
+        .section-title { font-size: 16px; font-weight: 800; color: #e2e8f0; }
+        .count-badge { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: #06b6d4; color: #04151e; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+        .see-all-link { background: none; border: none; color: #22d3ee; font-size: 13px; font-weight: 700; cursor: pointer; }
 
-        .search-icon-right {
-            position: absolute;
-            right: 14px;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
+        .filter-chips { display: flex; gap: 8px; padding: 0 18px 12px; overflow-x: auto; scrollbar-width: none; }
+        .filter-chips::-webkit-scrollbar { display: none; }
+        .chip-btn { background: rgba(14, 30, 44, 0.85); border: 1px solid var(--border); color: #94a3b8; padding: 6px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .chip-btn.active { background: rgba(6, 182, 212, 0.16); border-color: #22d3ee; color: #67e8f9; }
 
-        .search-voice-btn {
-            position: absolute;
-            left: 12px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-        }
-
-        .search-results-area {
-            margin-top: 8px;
-            background: var(--bg-card);
-            border-radius: 14px;
-            border: 1px solid var(--cyan);
-            padding: 11px 13px;
-            display: none;
-        }
-
-        .search-results-area.not-found {
-            border-color: rgba(239, 68, 68, 0.65);
-        }
-
-        .search-result-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 4px 18px 10px;
-        }
-
-        .section-title-wrap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .section-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: #e2e8f0;
-        }
-
-        .count-badge {
-            min-width: 22px;
-            height: 22px;
-            padding: 0 7px;
-            border-radius: 999px;
-            background: #06b6d4;
-            color: #04151e;
-            font-size: 12px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .see-all-link {
-            background: none;
-            border: none;
-            color: #22d3ee;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .filter-chips {
-            display: flex;
-            gap: 8px;
-            padding: 0 18px 12px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .filter-chips::-webkit-scrollbar {
-            display: none;
-        }
-
-        .chip-btn {
-            background: rgba(14, 30, 44, 0.85);
-            border: 1px solid var(--border);
-            color: #94a3b8;
-            padding: 6px 15px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .chip-btn.active {
-            background: rgba(6, 182, 212, 0.16);
-            border-color: #22d3ee;
-            color: #67e8f9;
-        }
-
-        .main-content {
-            flex: 1;
-            overflow-y: auto;
-            padding: 6px 18px 98px;
-        }
-
-        .chat-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .main-content { flex: 1; overflow-y: auto; padding: 6px 18px 98px; }
+        .chat-list { display: flex; flex-direction: column; gap: 12px; }
 
         .chat-item {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 13px 14px;
+            display: flex; flex-direction: column; gap: 10px; padding: 13px 14px;
             background: linear-gradient(135deg, rgba(15, 33, 48, 0.94), rgba(10, 23, 35, 0.94));
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            cursor: pointer;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            border-radius: 20px; border: 1px solid var(--border); cursor: pointer;
         }
-
-        .chat-item.unknown-sender {
-            border-color: rgba(250, 204, 21, 0.42);
-            background: linear-gradient(135deg, rgba(24, 38, 49, 0.96), rgba(12, 25, 37, 0.96));
-        }
-
-        .chat-item:hover,
-        .chat-item:focus-visible {
-            border-color: var(--border-active);
-            background: linear-gradient(135deg, rgba(11, 56, 70, 0.95), rgba(8, 35, 48, 0.95));
-            box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 18px rgba(0, 229, 255, 0.16);
-            outline: none;
-        }
-
-        .chat-item-main {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            width: 100%;
-        }
+        .chat-item.unknown-sender { border-color: rgba(250, 204, 21, 0.42); }
+        .chat-item-main { display: flex; align-items: center; gap: 13px; width: 100%; }
 
         .chat-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
+            width: 48px; height: 48px; border-radius: 50%;
             background: linear-gradient(135deg, #0ea5e9, #10b981);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 18px;
-            color: #fff;
-            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 18px; color: #fff; flex-shrink: 0;
         }
+        .chat-avatar.unknown-avatar { background: linear-gradient(135deg, #334155, #0f172a); border: 1.5px solid rgba(250, 204, 21, 0.55); color: #fde047; }
+        .chat-info { flex: 1; min-width: 0; }
+        .chat-name-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+        .chat-name { font-weight: 800; font-size: 15px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .unknown-badge { font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(250, 204, 21, 0.15); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); }
+        .chat-preview { font-size: 12.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chat-meta-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+        .chat-time { font-size: 11.5px; color: #7d96a8; font-weight: 600; }
 
-        .chat-avatar.unknown-avatar {
-            background: linear-gradient(135deg, #334155, #0f172a);
-            border: 1.5px solid rgba(250, 204, 21, 0.55);
-            color: #fde047;
-        }
-
-        .chat-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .chat-name-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 3px;
-        }
-
-        .chat-name {
-            font-weight: 800;
-            font-size: 15px;
-            color: #f8fafc;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .unknown-badge {
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 1px 7px;
-            border-radius: 999px;
-            background: rgba(250, 204, 21, 0.15);
-            color: #fde047;
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            flex-shrink: 0;
-        }
-
-        .chat-preview {
-            font-size: 12.5px;
-            color: #94a3b8;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .chat-meta-col {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-
-        .chat-time {
-            font-size: 11.5px;
-            color: #7d96a8;
-            font-weight: 600;
-        }
-
-        /* شريط إضافة أو حظر داخل نفس المستطيل مثل واتساب */
-        .unknown-actions-bar {
-            display: flex;
-            gap: 8px;
-            padding-top: 8px;
-            border-top: 1px solid rgba(148, 184, 209, 0.12);
-        }
-
-        .wa-action-btn {
-            flex: 1;
-            padding: 7px 10px;
-            border-radius: 12px;
-            font-size: 12.5px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            transition: transform 0.12s ease, opacity 0.15s ease;
-        }
-
-        .wa-action-btn:active {
-            transform: scale(0.98);
-        }
-
-        .wa-btn-add {
-            background: rgba(16, 185, 129, 0.16);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.45);
-        }
-
-        .wa-btn-block {
-            background: rgba(239, 68, 68, 0.14);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.42);
-        }
-
-        .add-person-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: linear-gradient(135deg, #0ea5e9, #10b981);
-            color: #04131c;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 12px;
-            font-size: 12.5px;
-            font-weight: 800;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 44px 20px;
-            color: var(--text-muted);
-            background: rgba(14, 30, 44, 0.55);
-            border: 1px dashed var(--border);
-            border-radius: 18px;
-            line-height: 1.7;
-        }
+        .unknown-actions-bar { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(148, 184, 209, 0.12); }
+        .wa-action-btn { flex: 1; padding: 7px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+        .wa-btn-add { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .wa-btn-block { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.42); }
+        .add-person-btn { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #04131c; border: none; padding: 7px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+        .empty-state { text-align: center; padding: 44px 20px; color: var(--text-muted); background: rgba(14, 30, 44, 0.55); border: 1px dashed var(--border); border-radius: 18px; line-height: 1.7; }
 
         .bottom-nav {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 74px;
-            background: rgba(6, 17, 27, 0.96);
-            backdrop-filter: blur(14px);
-            border-top: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            align-items: center;
-            z-index: 20;
-            padding: 6px 6px 10px;
+            position: absolute; bottom: 0; left: 0; right: 0; height: 74px;
+            background: rgba(6, 17, 27, 0.96); backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+            align-items: center; z-index: 20; padding: 6px 6px 10px;
         }
+        .nav-btn { background: none; border: none; color: #6f8799; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; padding: 6px 2px; border-radius: 14px; }
+        .nav-btn.active { color: #22d3ee; background: rgba(34, 211, 238, 0.12); }
 
-        .nav-btn {
-            background: none;
-            border: none;
-            color: #6f8799;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 6px 2px;
-            border-radius: 14px;
-        }
-
-        .nav-btn.active {
-            color: #22d3ee;
-            background: rgba(34, 211, 238, 0.12);
-        }
-
+        /* شاشة الدردشة المحدثة حسب الصورة */
         .chat-screen {
-            position: absolute;
-            inset: 0;
-            background: var(--bg-app);
-            z-index: 30;
-            display: none;
-            flex-direction: column;
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 55%), #05111b;
+            z-index: 30; display: none; flex-direction: column;
         }
-
-        .chat-screen.active {
-            display: flex;
-        }
+        .chat-screen.active { display: flex; }
 
         .chat-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 14px; background: rgba(10, 25, 38, 0.96);
+            border-bottom: 1px solid var(--border); position: relative; z-index: 35;
+        }
+        .chat-header-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .chat-header-left { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+        .header-icon-btn {
+            width: 34px; height: 34px; border-radius: 50%; border: none;
+            background: transparent; color: #cbd5e1; display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .header-icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+        .status-online { font-size: 11.5px; font-weight: 700; color: #10b981; display: flex; align-items: center; gap: 5px; }
+        .status-offline { font-size: 11.5px; font-weight: 700; color: #ef4444; display: flex; align-items: center; gap: 5px; }
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+        /* قائمة الثلاث نقاط وقائمة المزيد */
+        .three-dots-menu {
+            position: absolute; top: 58px; left: 14px; width: 220px;
+            background: #0d2132; border: 1px solid rgba(148, 184, 209, 0.25);
+            border-radius: 16px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+            z-index: 60; display: none; flex-direction: column; overflow: hidden;
+        }
+        .three-dots-menu.active { display: flex; }
+        .menu-item-btn {
+            width: 100%; background: none; border: none; color: #f1f5f9;
+            padding: 12px 14px; text-align: right; font-size: 13px; font-weight: 700;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(148, 184, 209, 0.08);
+        }
+        .menu-item-btn:last-child { border-bottom: none; }
+        .menu-item-btn:hover { background: rgba(34, 211, 238, 0.12); }
+        .menu-item-btn.danger { color: #f87171; }
+
+        .disappearing-badge {
+            font-size: 10.5px; color: #67e8f9; background: rgba(6, 182, 212, 0.16);
+            padding: 2px 7px; border-radius: 999px; margin-right: 6px;
         }
 
-        .chat-unknown-banner {
-            display: none;
-            background: rgba(14, 30, 44, 0.96);
-            border-bottom: 1px solid var(--border);
-            padding: 10px 14px;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .chat-unknown-banner.active {
-            display: flex;
-        }
-
-        .chat-unknown-banner-text {
-            font-size: 12px;
-            color: #cbd5e1;
-            text-align: center;
-        }
-
-        .back-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: none;
-            color: var(--text-main);
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+        .date-pill {
+            align-self: center; background: rgba(17, 35, 51, 0.9);
+            border: 1px solid var(--border); color: #94a3b8;
+            font-size: 11.5px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 4px;
         }
 
         .messages-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            flex: 1; overflow-y: auto; padding: 14px;
+            display: flex; flex-direction: column; gap: 10px;
             background-image: radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px);
             background-size: 20px 20px;
         }
 
         .message-bubble {
-            max-width: 78%;
-            padding: 10px 14px;
-            border-radius: 16px;
-            font-size: 14px;
-            line-height: 1.5;
-            word-wrap: break-word;
+            max-width: 84%; padding: 10px 14px; border-radius: 16px;
+            font-size: 13.5px; line-height: 1.55; word-wrap: break-word;
         }
+        .message-bubble.sent { align-self: flex-start; background: linear-gradient(135deg, #06b6d4, #0284c7); color: #fff; border-bottom-right-radius: 4px; }
+        .message-bubble.received { align-self: flex-end; background: var(--msg-received); color: var(--text-main); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+        .msg-meta { font-size: 10px; opacity: 0.78; margin-top: 5px; text-align: left; }
 
-        .message-bubble.sent {
-            align-self: flex-start;
-            background: var(--msg-sent);
-            color: #fff;
-            border-bottom-right-radius: 4px;
-        }
+        /* جدول داخل الرسالة */
+        .msg-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; background: rgba(4, 15, 24, 0.45); border-radius: 8px; overflow: hidden; }
+        .msg-table td { border: 1px solid rgba(255, 255, 255, 0.22); padding: 6px 8px; text-align: center; }
 
-        .message-bubble.received {
-            align-self: flex-end;
-            background: var(--msg-received);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            border-bottom-left-radius: 4px;
-        }
+        /* موعد داخل الرسالة */
+        .appt-card { background: rgba(4, 15, 24, 0.55); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 10px; margin-top: 4px; }
+        .appt-actions { display: flex; gap: 8px; margin-top: 8px; }
+        .appt-btn-accept { flex: 1; background: #10b981; color: #fff; border: none; border-radius: 8px; padding: 6px; font-weight: 800; font-size: 12px; cursor: pointer; }
+        .appt-btn-reject { flex: 1; background: #ef4444; color: #fff; border: none; border-radius: 8px; padding: 6px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
-        .msg-meta {
-            font-size: 10px;
-            opacity: 0.78;
-            margin-top: 4px;
-            text-align: left;
+        /* تصويت / سؤال داخل الرسالة */
+        .poll-card { background: rgba(4, 15, 24, 0.55); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 10px; margin-top: 4px; }
+        .poll-opt-btn {
+            width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff; border-radius: 9px; padding: 7px 10px; margin-top: 6px; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
         }
+        .poll-opt-btn.voted { background: rgba(16, 185, 129, 0.35); border-color: #34d399; }
 
-        audio {
-            height: 34px;
-            width: 210px;
-            border-radius: 20px;
-            margin-top: 4px;
+        /* شريط الأزرار التفاعلية (سؤال، تصويت، موعد، جدول) */
+        .chat-tools-strip {
+            display: flex; gap: 6px; padding: 8px 12px 4px;
+            overflow-x: auto; scrollbar-width: none; background: rgba(7, 19, 29, 0.92);
         }
+        .chat-tools-strip::-webkit-scrollbar { display: none; }
+        .tool-pill-btn {
+            background: #0e2234; border: 1px solid rgba(148, 184, 209, 0.22);
+            color: #e2e8f0; border-radius: 11px; padding: 6px 11px;
+            font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .tool-pill-btn:hover { border-color: var(--cyan); color: #67e8f9; }
 
         .chat-input-bar {
-            padding: 12px 14px;
-            background: var(--bg-card);
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            padding: 8px 12px 12px; background: rgba(7, 19, 29, 0.96);
+            display: flex; align-items: center; gap: 8px;
         }
+        .input-capsule {
+            flex: 1; display: flex; align-items: center; gap: 6px;
+            background: #0d1f2f; border: 1px solid var(--border); border-radius: 24px; padding: 4px 12px;
+        }
+        .input-capsule input { flex: 1; background: none; border: none; color: #fff; font-size: 13.5px; padding: 7px 4px; outline: none; }
+        .capsule-icon-btn { background: none; border: none; color: #94a3b8; cursor: pointer; display: flex; align-items: center; padding: 3px; }
+        .send-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: #0ea5e9; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
-        .chat-input-bar input {
-            flex: 1;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 11px 16px;
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-        }
+        .modal-overlay { position: absolute; inset: 0; background: rgba(2, 8, 15, 0.86); backdrop-filter: blur(6px); z-index: 80; display: none; justify-content: center; align-items: center; padding: 18px; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { width: 100%; max-width: 410px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .modal-title { font-size: 17px; font-weight: 800; }
+        .close-modal { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+        .form-group { margin-bottom: 11px; }
+        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+        .form-control { width: 100%; background: var(--bg-app); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 13.5px; outline: none; }
+        .form-control:focus { border-color: var(--cyan); }
+        .btn-full { width: 100%; padding: 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-success { background: var(--teal); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+        .btn-yes { flex: 1; padding: 10px; border-radius: 12px; border: none; background: var(--teal); color: #fff; font-weight: 700; cursor: pointer; }
+        .btn-no { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-app); color: var(--text-muted); font-weight: 700; cursor: pointer; }
 
-        .circle-action-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
+        .choice-option-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--bg-app); margin-bottom: 7px; cursor: pointer; font-size: 13px; font-weight: 700;
         }
+        .choice-option-row.selected { border-color: var(--cyan); background: rgba(0, 210, 211, 0.14); color: #67e8f9; }
 
-        .mic-btn {
-            background: var(--bg-input);
-            color: var(--cyan);
-        }
+        .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; background: var(--bg-app); border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
-        .mic-btn.recording {
-            background: var(--danger);
-            color: #fff;
-        }
+        .step-indicator { display: flex; gap: 6px; margin-bottom: 14px; }
+        .step-dot { flex: 1; height: 4px; border-radius: 999px; background: rgba(148, 184, 209, 0.2); }
+        .step-dot.active { background: linear-gradient(90deg, var(--cyan), var(--teal)); }
+        .providers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .provider-btn { display: flex; align-items: center; gap: 8px; padding: 9px 11px; background: var(--bg-app); border: 1px solid var(--border); border-radius: 12px; color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; }
+        .provider-btn.selected { border-color: var(--cyan); background: rgba(0, 210, 211, 0.14); }
+        .provider-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .captcha-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #050c12; padding: 10px; border-radius: 12px; border: 1px dashed var(--cyan); margin-bottom: 12px; }
 
-        .send-btn {
-            background: var(--blue);
-            color: #fff;
-        }
-
-        .modal-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(2, 8, 15, 0.86);
-            backdrop-filter: blur(6px);
-            z-index: 50;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 400px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 22px;
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-
-        .modal-title {
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .close-modal {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        .step-indicator {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .step-dot {
-            flex: 1;
-            height: 4px;
-            border-radius: 999px;
-            background: rgba(148, 184, 209, 0.2);
-        }
-
-        .step-dot.active {
-            background: linear-gradient(90deg, var(--cyan), var(--teal));
-        }
-
-        .providers-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .provider-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 11px;
-            background: var(--bg-app);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: var(--text-main);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: right;
-        }
-
-        .provider-btn.selected {
-            border-color: var(--cyan);
-            background: rgba(0, 210, 211, 0.14);
-        }
-
-        .provider-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
-        .req-badge {
-            color: #f87171;
-            font-weight: 800;
-        }
-
-        .form-control {
-            width: 100%;
-            background: var(--bg-app);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 11px 14px;
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: var(--cyan);
-        }
-
-        .captcha-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #050c12;
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px dashed var(--cyan);
-            margin-bottom: 12px;
-        }
-
-        .btn-full {
-            width: 100%;
-            padding: 12px;
-            border-radius: 12px;
-            border: none;
-            font-weight: 800;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--blue);
-            color: #fff;
-        }
-
-        .btn-success {
-            background: var(--teal);
-            color: #fff;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: #fff;
-        }
-
-        .btn-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .btn-yes {
-            flex: 1;
-            padding: 11px;
-            border-radius: 12px;
-            border: none;
-            background: var(--teal);
-            color: #fff;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-no {
-            flex: 1;
-            padding: 11px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--bg-app);
-            color: var(--text-muted);
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .toast {
-            position: absolute;
-            bottom: 88px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0d2233;
-            color: #fff;
-            border: 1px solid var(--cyan);
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            z-index: 100;
-            display: none;
-            white-space: nowrap;
-        }
+        .toast { position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%); background: #0d2233; color: #fff; border: 1px solid var(--cyan); padding: 10px 18px; border-radius: 999px; font-size: 13px; z-index: 120; display: none; white-space: nowrap; }
     </style>
 </head>
 <body>
 
 <div class="app-container">
     <header class="top-header">
-        <button class="profile-trigger" onclick="openLoginModal()" title="الحساب وتسجيل الدخول">
+        <button class="profile-trigger" onclick="openLoginModal()">
             <div class="avatar-circle" id="headerAvatar">س</div>
             <span class="profile-status-text" id="headerAccountLabel">تسجيل الدخول</span>
         </button>
-
         <div class="app-title-group">
             <h1 class="app-name">سابت</h1>
             <div class="app-logo-badge">س</div>
@@ -870,22 +352,11 @@
 
     <section class="search-section">
         <div class="search-box">
-            <svg class="search-icon-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+            <svg class="search-icon-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <input type="text" id="searchInput" placeholder="اكتب رقم الشخص لإضافته أو ابحث في جهاتك..." oninput="handleSearch(this.value)">
-            <button type="button" class="search-voice-btn" onclick="focusSearchToAdd()" title="إضافة رقم">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                </svg>
-            </button>
+            <button type="button" class="search-voice-btn" onclick="focusSearchToAdd()">🎤</button>
         </div>
-
-        <div class="search-results-area" id="searchResultBox">
-            <div class="search-result-item" id="searchResultContent"></div>
-        </div>
+        <div class="search-results-area" id="searchResultBox"><div class="search-result-item" id="searchResultContent"></div></div>
     </section>
 
     <div class="section-header">
@@ -896,201 +367,243 @@
         <button type="button" class="see-all-link" onclick="focusSearchToAdd()">+ إضافة</button>
     </div>
 
-    <div class="filter-chips" id="filterChips">
-        <button type="button" class="chip-btn active" data-filter="all" onclick="setFilterChip('all', this)">الكل</button>
-        <button type="button" class="chip-btn" data-filter="unread" onclick="setFilterChip('unread', this)">غير مقروء</button>
-        <button type="button" class="chip-btn" data-filter="groups" onclick="setFilterChip('groups', this)">المجموعات</button>
-        <button type="button" class="chip-btn" data-filter="pinned" onclick="setFilterChip('pinned', this)">المثبتة</button>
-        <button type="button" class="chip-btn" data-filter="work" onclick="setFilterChip('work', this)">العمل</button>
+    <div class="filter-chips">
+        <button type="button" class="chip-btn active" onclick="setFilterChip('all', this)">الكل</button>
+        <button type="button" class="chip-btn" onclick="setFilterChip('unread', this)">غير مقروء</button>
+        <button type="button" class="chip-btn" onclick="setFilterChip('groups', this)">المجموعات</button>
+        <button type="button" class="chip-btn" onclick="setFilterChip('pinned', this)">المثبتة</button>
+        <button type="button" class="chip-btn" onclick="setFilterChip('work', this)">العمل</button>
     </div>
 
-    <main class="main-content">
-        <div class="chat-list" id="contactsList"></div>
-    </main>
+    <main class="main-content"><div class="chat-list" id="contactsList"></div></main>
 
-    <nav class="bottom-nav" aria-label="التنقل السفلي">
-        <button type="button" class="nav-btn active" data-tab="chats" onclick="switchBottomTab('chats', this)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
-            <span>المحادثات</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="calls" onclick="switchBottomTab('calls', this)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>المكالمات</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="messages" onclick="switchBottomTab('messages', this)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>الرسائل</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="communities" onclick="switchBottomTab('communities', this)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>المجتمعات</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="ai" onclick="switchBottomTab('ai', this)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
-            <span>ذكاء اصطناعي</span>
-        </button>
+    <nav class="bottom-nav">
+        <button type="button" class="nav-btn active" onclick="switchBottomTab('chats', this)"><span>المحادثات</span></button>
+        <button type="button" class="nav-btn" onclick="switchBottomTab('calls', this)"><span>المكالمات</span></button>
+        <button type="button" class="nav-btn" onclick="switchBottomTab('messages', this)"><span>الرسائل</span></button>
+        <button type="button" class="nav-btn" onclick="switchBottomTab('communities', this)"><span>المجتمعات</span></button>
+        <button type="button" class="nav-btn" onclick="switchBottomTab('ai', this)"><span>ذكاء اصطناعي</span></button>
     </nav>
 
+    <!-- شاشة الدردشة المحدثة -->
     <section class="chat-screen" id="chatScreen">
         <div class="chat-header">
-            <button class="back-btn" onclick="closeChatScreen()" title="رجوع">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </button>
-            <div class="chat-avatar" id="activeChatAvatar">ص</div>
-            <div class="chat-info">
-                <div class="chat-name" id="activeChatName">اسم الشخص</div>
-                <div class="chat-time" id="activeChatSub" style="color: var(--teal);">متصل الآن • مزامنة Firebase</div>
+            <div class="chat-header-right">
+                <button class="back-btn" onclick="closeChatScreen()" title="رجوع">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+                <div class="chat-avatar" id="activeChatAvatar">ص</div>
+                <div class="chat-info">
+                    <div class="chat-name" id="activeChatName">اسم الشخص</div>
+                    <div id="activeChatPresence" class="status-offline"><span class="status-dot"></span> غير متصل</div>
+                </div>
+            </div>
+
+            <div class="chat-header-left">
+                <button class="header-icon-btn" onclick="showToast('مكالمة صوتية قيد التجهيز')" title="اتصال">📞</button>
+                <button class="header-icon-btn" onclick="showToast('مكالمة فيديو قيد التجهيز')" title="فيديو">🎥</button>
+                <button class="header-icon-btn" onclick="showToast('مساعد الدردشة الذكي')" title="ذكاء اصطناعي">✨</button>
+                <button class="header-icon-btn" onclick="toggleChatMenu(event)" title="المزيد">⋮</button>
             </div>
         </div>
 
-        <!-- شريط إضافة / حظر داخل شاشة المحادثة للرقم غير المحفوظ -->
-        <div class="chat-unknown-banner" id="chatUnknownBanner">
-            <div class="chat-unknown-banner-text">هذا الرقم ليس في جهات اتصالك بعد</div>
-            <div style="display:flex; gap:8px;">
-                <button type="button" class="wa-action-btn wa-btn-add" onclick="openSaveUnknownContact()">+ إضافة</button>
-                <button type="button" class="wa-action-btn wa-btn-block" onclick="openBlockUnknownContact()">حظر</button>
+        <!-- قائمة الثلاث نقاط -->
+        <div class="three-dots-menu" id="chatThreeDotsMenu" onclick="event.stopPropagation()">
+            <div id="mainChatMenu">
+                <button class="menu-item-btn" onclick="openAddPhoneContactModal()">إضافة إلى جهات الاتصال</button>
+                <button class="menu-item-btn" onclick="openDisappearingModal()">
+                    <span>الرسائل ذاتية الاختفاء</span>
+                    <span class="disappearing-badge" id="menuDisappearBadge">إيقاف</span>
+                </button>
+                <button class="menu-item-btn" onclick="toggleSubMoreMenu(true)">
+                    <span>المزيد</span>
+                    <span>‹</span>
+                </button>
+            </div>
+            <div id="subMoreMenu" style="display:none;">
+                <button class="menu-item-btn" onclick="toggleSubMoreMenu(false)"><span>› رجوع</span></button>
+                <button class="menu-item-btn danger" onclick="openBlockCurrentChat()">حظر</button>
+                <button class="menu-item-btn danger" onclick="clearCurrentChatMessages()">مسح محتوى الدردشة</button>
+                <button class="menu-item-btn" onclick="createDesktopShortcut()">إضافة اختصار لهذه الدردشة في سطح المكتب</button>
             </div>
         </div>
 
         <div class="messages-container" id="messagesContainer"></div>
 
+        <!-- شريط الأدوات: سؤال، تصويت، موعد، جدول -->
+        <div class="chat-tools-strip">
+            <button type="button" class="tool-pill-btn" onclick="openPollModal(true)">❓ سؤال</button>
+            <button type="button" class="tool-pill-btn" onclick="openPollModal(false)">📊 تصويت</button>
+            <button type="button" class="tool-pill-btn" onclick="openAppointmentModal()">📅 موعد</button>
+            <button type="button" class="tool-pill-btn" onclick="openTableSizeModal()">▦ جدول</button>
+        </div>
+
         <div class="chat-input-bar">
-            <button class="circle-action-btn mic-btn" id="micBtn" onclick="toggleAudioRecording()" title="تسجيل مقطع صوتي">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                    <line x1="8" y1="23" x2="16" y2="23"></line>
-                </svg>
-            </button>
-            <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendTextMessage()">
-            <button class="circle-action-btn send-btn" onclick="sendTextMessage()" title="إرسال">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-            </button>
+            <button class="send-btn" onclick="sendTextMessage()" title="إرسال">➤</button>
+            <div class="input-capsule">
+                <button type="button" class="capsule-icon-btn" onclick="focusSearchToAdd()" title="إرفاق">+</button>
+                <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendTextMessage()">
+                <button type="button" class="capsule-icon-btn" id="micBtn" onclick="toggleAudioRecording()" title="تسجيل صوتي">🎤</button>
+                <button type="button" class="capsule-icon-btn" onclick="showToast('الملصقات قريباً')" title="ملصق">☺</button>
+                <button type="button" class="capsule-icon-btn" onclick="showToast('الكاميرا قيد التجهيز')" title="كاميرا">📷</button>
+            </div>
         </div>
     </section>
 
-    <!-- Multi-Step Login Modal -->
+    <!-- نافذة إضافة إلى جهات الاتصال (الاسم الأول + اسم العائلة + الهاتف) -->
+    <div class="modal-overlay" id="addPhoneContactModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة إلى جهات الاتصال</h2>
+                <button class="close-modal" onclick="closeModal('addPhoneContactModal')">&times;</button>
+            </div>
+            <div class="form-group"><label>الاسم الأول</label><input type="text" id="contactFirstName" class="form-control" placeholder="مثال: غسان"></div>
+            <div class="form-group"><label>اسم العائلة</label><input type="text" id="contactLastName" class="form-control" placeholder="مثال: العتيبي"></div>
+            <div class="form-group"><label>رقم الهاتف</label><input type="text" id="contactPhoneInput" class="form-control" dir="ltr"></div>
+            <button class="btn-full btn-success" onclick="savePhoneAndAppContact()">حفظ في الهاتف والتطبيق</button>
+        </div>
+    </div>
+
+    <!-- نافذة الرسائل ذاتية الاختفاء -->
+    <div class="modal-overlay" id="disappearingModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">الرسائل ذاتية الاختفاء</h2>
+                <button class="close-modal" onclick="closeModal('disappearingModal')">&times;</button>
+            </div>
+            <div id="disappearingOptionsList"></div>
+            <button class="btn-full btn-primary" style="margin-top:8px;" onclick="saveDisappearingTimer()">تطبيق المدة</button>
+        </div>
+    </div>
+
+    <!-- نافذة أبعاد الجدول -->
+    <div class="modal-overlay" id="tableSizeModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">إنشاء جدول</h2>
+                <button class="close-modal" onclick="closeModal('tableSizeModal')">&times;</button>
+            </div>
+            <div class="grid-2">
+                <div class="form-group"><label>الطول (عدد الصفوف)</label><input type="number" id="tableRowsInput" class="form-control" min="1" max="8" value="3"></div>
+                <div class="form-group"><label>العرض (عدد الأعمدة)</label><input type="number" id="tableColsInput" class="form-control" min="1" max="6" value="3"></div>
+            </div>
+            <button class="btn-full btn-primary" onclick="openTableFillModal()">تم</button>
+        </div>
+    </div>
+
+    <!-- نافذة تعبئة الجدول -->
+    <div class="modal-overlay" id="tableFillModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">تعبئة الجدول</h2>
+                <button class="close-modal" onclick="closeModal('tableFillModal')">&times;</button>
+            </div>
+            <div id="tableFillGridContainer" style="overflow-x:auto; margin-bottom:12px;"></div>
+            <button class="btn-full btn-success" onclick="sendTableMessage()">إرسال الجدول</button>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة موعد -->
+    <div class="modal-overlay" id="appointmentModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة موعد</h2>
+                <button class="close-modal" onclick="closeModal('appointmentModal')">&times;</button>
+            </div>
+            <div class="form-group"><label>اسم الموعد</label><input type="text" id="apptTitleInput" class="form-control" placeholder="مثال: اجتماع المشروع"></div>
+            <div class="grid-2" style="margin-bottom:10px;">
+                <button type="button" class="chip-btn active" id="calGregBtn" onclick="setCalendarMode('gregorian')">ميلادي</button>
+                <button type="button" class="chip-btn" id="calHijriBtn" onclick="setCalendarMode('hijri')">هجري</button>
+            </div>
+            <div class="grid-4">
+                <div class="form-group"><label>السنة</label><input type="number" id="apptYear" class="form-control" value="2026"></div>
+                <div class="form-group"><label>الشهر</label><input type="number" id="apptMonth" class="form-control" min="1" max="12" value="12"></div>
+                <div class="form-group"><label>اليوم</label><input type="number" id="apptDay" class="form-control" min="1" max="30" value="20"></div>
+                <div class="form-group"><label>الدقيقة</label><input type="number" id="apptMinute" class="form-control" min="0" max="59" value="30"></div>
+            </div>
+            <button class="btn-full btn-success" onclick="sendAppointmentMessage()">تم وإرسال الموعد</button>
+        </div>
+    </div>
+
+    <!-- نافذة تصويت / سؤال -->
+    <div class="modal-overlay" id="pollModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title" id="pollModalTitle">إنشاء تصويت</h2>
+                <button class="close-modal" onclick="closeModal('pollModal')">&times;</button>
+            </div>
+            <div class="form-group"><label>السؤال</label><input type="text" id="pollQuestionInput" class="form-control" placeholder="اكتب سؤالك هنا..."></div>
+            <div id="pollOptionsInputs"></div>
+            <button type="button" class="btn-no" id="pollAddOptionBtn" style="width:100%; margin-bottom:10px;" onclick="addPollOptionField()">+ إضافة خيار جديد</button>
+
+            <div id="pollSettingsBox">
+                <div class="toggle-row"><span>السماح بإجابات متعددة</span><input type="checkbox" id="pollMultiToggle"></div>
+                <div class="toggle-row" id="pollAllowAddRow"><span>السماح للآخرين بإضافة خيارات</span><input type="checkbox" id="pollAllowAddToggle" checked></div>
+            </div>
+
+            <button class="btn-full btn-success" onclick="sendPollMessage()">إرسال</button>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول بـ Firebase -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <div class="modal-header">
                 <h2 class="modal-title" id="loginModalTitle">تسجيل الدخول إلى سابت</h2>
                 <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
             </div>
-
             <div class="step-indicator">
                 <div class="step-dot active" id="dot1"></div>
                 <div class="step-dot" id="dot2"></div>
                 <div class="step-dot" id="dot3"></div>
             </div>
-
             <div id="loginStep1">
-                <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 8px;">اختر طريقة الربط أو الحساب:</label>
                 <div class="providers-grid">
-                    <button type="button" class="provider-btn selected" onclick="selectProvider(this, 'رقم الهاتف')">
-                        <span class="provider-dot" style="background:#38bdf8;"></span> رقم الهاتف
-                    </button>
-                    <button type="button" class="provider-btn" onclick="selectProvider(this, 'حساب جوجل')">
-                        <span class="provider-dot" style="background:#ea4335;"></span> حساب جوجل
-                    </button>
-                    <button type="button" class="provider-btn" onclick="selectProvider(this, 'تيليجرام')">
-                        <span class="provider-dot" style="background:#26A5E4;"></span> حساب التيليجرام
-                    </button>
-                    <button type="button" class="provider-btn" onclick="selectProvider(this, 'واتساب')">
-                        <span class="provider-dot" style="background:#25D366;"></span> حساب الواتساب
-                    </button>
+                    <button type="button" class="provider-btn selected" onclick="selectProvider(this, 'رقم الهاتف')"><span class="provider-dot" style="background:#38bdf8;"></span> رقم الهاتف</button>
+                    <button type="button" class="provider-btn" onclick="selectProvider(this, 'حساب جوجل')"><span class="provider-dot" style="background:#ea4335;"></span> حساب جوجل</button>
+                    <button type="button" class="provider-btn" onclick="selectProvider(this, 'تيليجرام')"><span class="provider-dot" style="background:#26A5E4;"></span> تيليجرام</button>
+                    <button type="button" class="provider-btn" onclick="selectProvider(this, 'واتساب')"><span class="provider-dot" style="background:#25D366;"></span> واتساب</button>
                 </div>
-
-                <div class="form-group">
-                    <label>رقم الهاتف الكامل <span class="req-badge">*</span></label>
-                    <input type="text" id="loginPhone" class="form-control" placeholder="05XXXXXXXX" dir="ltr">
-                </div>
-
-                <div class="form-group">
-                    <label>رابط قاعدة بيانات Firebase Realtime Database <span class="req-badge">* (مطلوب لاستقبال الرسائل بين الأجهزة)</span></label>
-                    <input type="url" id="loginFirebaseUrl" class="form-control" placeholder="https://your-project-default-rtdb.firebaseio.com" dir="ltr">
-                </div>
-
-                <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي (الأرقام المبعثرة)</button>
+                <div class="form-group"><label>رقم الهاتف الكامل *</label><input type="text" id="loginPhone" class="form-control" placeholder="05XXXXXXXX" dir="ltr"></div>
+                <div class="form-group"><label>رابط Firebase Realtime Database *</label><input type="url" id="loginFirebaseUrl" class="form-control" placeholder="https://your-project-default-rtdb.firebaseio.com" dir="ltr"></div>
+                <button class="btn-full btn-primary" onclick="goToCaptchaStep()">التالي</button>
             </div>
-
-            <div id="loginStep2" style="display: none;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-                    اكتب الأرقام المبعثرة الظاهرة في الصورة للتحقق:
-                </p>
-                <div class="captcha-box">
-                    <canvas id="captchaCanvas" width="180" height="54"></canvas>
-                    <button type="button" onclick="generateCaptcha()" style="background: var(--bg-input); border:none; color:#fff; padding: 8px 12px; border-radius: 8px; cursor:pointer; font-size:12px;">تحديث ↻</button>
-                </div>
-                <div class="form-group">
-                    <input type="text" id="captchaInput" class="form-control" placeholder="اكتب الأرقام هنا..." dir="ltr" style="text-align:center; font-size:18px; letter-spacing:4px;">
-                </div>
-                <div class="btn-row">
-                    <button class="btn-no" onclick="showLoginStep(1)">رجوع</button>
-                    <button class="btn-yes" onclick="goToGmailStep()">التالي (حساب Gmail)</button>
-                </div>
+            <div id="loginStep2" style="display:none;">
+                <div class="captcha-box"><canvas id="captchaCanvas" width="180" height="54"></canvas><button type="button" onclick="generateCaptcha()" style="background:var(--bg-input);border:none;color:#fff;padding:8px 12px;border-radius:8px;">تحديث ↻</button></div>
+                <div class="form-group"><input type="text" id="captchaInput" class="form-control" dir="ltr" style="text-align:center;font-size:18px;letter-spacing:4px;"></div>
+                <div class="btn-row"><button class="btn-no" onclick="showLoginStep(1)">رجوع</button><button class="btn-yes" onclick="goToGmailStep()">التالي</button></div>
             </div>
-
-            <div id="loginStep3" style="display: none;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
-                    أدخل حساب Gmail لإتمام تسجيل الدخول وربط حسابك بـ Firebase:
-                </p>
-                <div class="form-group">
-                    <label>حساب Gmail <span class="req-badge">*</span></label>
-                    <input type="email" id="loginGmail" class="form-control" placeholder="name@gmail.com" dir="ltr">
-                </div>
-
-                <div class="btn-row">
-                    <button class="btn-no" onclick="showLoginStep(2)">رجوع</button>
-                    <button class="btn-yes" id="completeLoginBtn" onclick="completeLogin()">تأكيد الدخول</button>
-                </div>
+            <div id="loginStep3" style="display:none;">
+                <div class="form-group"><label>حساب Gmail *</label><input type="email" id="loginGmail" class="form-control" placeholder="name@gmail.com" dir="ltr"></div>
+                <div class="btn-row"><button class="btn-no" onclick="showLoginStep(2)">رجوع</button><button class="btn-yes" id="completeLoginBtn" onclick="completeLogin()">تأكيد الدخول</button></div>
             </div>
         </div>
     </div>
 
     <div class="modal-overlay" id="confirmAddModal">
-        <div class="modal-card" style="text-align: center;">
-            <div class="chat-avatar" style="margin: 0 auto 12px; width: 60px; height: 60px; font-size: 24px;">؟</div>
-            <h3 class="modal-title" style="margin-bottom: 8px;">هل تريد إضافة هذا الشخص؟</h3>
-            <p id="confirmPhoneText" style="color: var(--cyan); font-weight: 800; font-size: 16px;" dir="ltr"></p>
-            <div class="btn-row">
-                <button class="btn-yes" onclick="proceedToNamePerson()">نعم</button>
-                <button class="btn-no" onclick="closeModal('confirmAddModal')">لا</button>
-            </div>
+        <div class="modal-card" style="text-align:center;">
+            <h3 class="modal-title" style="margin-bottom:8px;">هل تريد إضافة هذا الشخص؟</h3>
+            <p id="confirmPhoneText" style="color:var(--cyan);font-weight:800;font-size:16px;" dir="ltr"></p>
+            <div class="btn-row"><button class="btn-yes" onclick="proceedToNamePerson()">نعم</button><button class="btn-no" onclick="closeModal('confirmAddModal')">لا</button></div>
         </div>
     </div>
 
     <div class="modal-overlay" id="namePersonModal">
         <div class="modal-card">
-            <div class="modal-header">
-                <h2 class="modal-title">تسمية جهة الاتصال</h2>
-                <button class="close-modal" onclick="closeModal('namePersonModal')">&times;</button>
-            </div>
-            <div class="form-group">
-                <label>اكتب الاسم الذي تريد حفظ الشخص به:</label>
-                <input type="text" id="newContactName" class="form-control" placeholder="مثال: علي">
-            </div>
-            <button class="btn-full btn-success" onclick="saveNewContact()">حفظ وإضافة للمحادثات</button>
+            <div class="modal-header"><h2 class="modal-title">تسمية جهة الاتصال</h2><button class="close-modal" onclick="closeModal('namePersonModal')">&times;</button></div>
+            <div class="form-group"><label>الاسم</label><input type="text" id="newContactName" class="form-control" placeholder="مثال: غسان"></div>
+            <button class="btn-full btn-success" onclick="saveNewContact()">حفظ</button>
         </div>
     </div>
 
-    <!-- نافذة تأكيد الحظر -->
     <div class="modal-overlay" id="confirmBlockModal">
-        <div class="modal-card" style="text-align: center;">
-            <div class="chat-avatar unknown-avatar" style="margin: 0 auto 12px; width: 60px; height: 60px; font-size: 24px;">!</div>
-            <h3 class="modal-title" style="margin-bottom: 8px;">هل تريد حظر هذا الرقم؟</h3>
-            <p id="confirmBlockPhoneText" style="color: #f87171; font-weight: 800; font-size: 16px; margin-bottom: 6px;" dir="ltr"></p>
-            <p style="font-size: 12.5px; color: var(--text-muted);">لن تتمكن من استقبال أو إرسال رسائل من هذا الرقم بعد الحظر.</p>
-            <div class="btn-row">
-                <button class="btn-full btn-danger" style="flex:1;" onclick="confirmBlockContact()">حظر</button>
-                <button class="btn-no" onclick="closeModal('confirmBlockModal')">إلغاء</button>
-            </div>
+        <div class="modal-card" style="text-align:center;">
+            <h3 class="modal-title" style="margin-bottom:8px;">هل تريد حظر هذا الرقم؟</h3>
+            <p id="confirmBlockPhoneText" style="color:#f87171;font-weight:800;font-size:16px;" dir="ltr"></p>
+            <div class="btn-row"><button class="btn-full btn-danger" style="flex:1;" onclick="confirmBlockContact()">حظر</button><button class="btn-no" onclick="closeModal('confirmBlockModal')">إلغاء</button></div>
         </div>
     </div>
 
@@ -1099,11 +612,22 @@
 
 <script>
     const DEFAULT_FIREBASE_DB_URL = '';
-
-    const STORAGE_KEY = 'sabt_app_data_v9';
+    const STORAGE_KEY = 'sabt_app_data_v10';
     const CLOUD_URL_KEY = 'sabt_firebase_db_url_v1';
     const USERS_STORAGE_KEY = 'sabt_registered_users_v1';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('sabt_sync_channel') : null;
+
+    const DISAPPEAR_OPTIONS = [
+        { key: 'off', label: 'إيقاف', ms: 0 },
+        { key: '24h', label: '24 ساعة (يوم)', ms: 24 * 3600e3 },
+        { key: '3d', label: '3 أيام', ms: 3 * 24 * 3600e3 },
+        { key: '5d', label: '5 أيام', ms: 5 * 24 * 3600e3 },
+        { key: '7d', label: '7 أيام (أسبوع)', ms: 7 * 24 * 3600e3 },
+        { key: '30d', label: '30 يوم', ms: 30 * 24 * 3600e3 },
+        { key: '60d', label: '60 يوم', ms: 60 * 24 * 3600e3 },
+        { key: '90d', label: '90 يوم', ms: 90 * 24 * 3600e3 },
+        { key: '1y', label: 'سنة', ms: 365 * 24 * 3600e3 }
+    ];
 
     let appState = {
         currentUser: null,
@@ -1117,20 +641,16 @@
         activeTab: 'chats',
         contacts: [],
         blockedPhones: [],
-        roomMessages: {}
+        roomMessages: {},
+        roomTimers: {},
+        calendarMode: 'gregorian',
+        pollIsQuestion: false,
+        selectedDisappearKey: 'off',
+        tableDims: { rows: 3, cols: 3 }
     };
 
     let registeredUsersMap = {};
     let pollTimer = null;
-    let lastCloudErrorAt = 0;
-
-    function notifyCloudIssue(msg) {
-        const now = Date.now();
-        if (now - lastCloudErrorAt > 8000) {
-            lastCloudErrorAt = now;
-            showToast(msg);
-        }
-    }
 
     function normalizePhoneOrId(raw) {
         const trimmed = (raw || '').trim().toLowerCase();
@@ -1146,15 +666,11 @@
 
     function formatDisplayPhone(rawOrNorm) {
         const clean = (rawOrNorm || '').trim();
-        if (clean.startsWith('966') && clean.length === 12) {
-            return '0' + clean.slice(3);
-        }
-        return clean;
+        return (clean.startsWith('966') && clean.length === 12) ? '0' + clean.slice(3) : clean;
     }
 
     function getMyId() {
-        if (!appState.currentUser || !appState.currentUser.phone) return 'guest';
-        return normalizePhoneOrId(appState.currentUser.phone) || 'guest';
+        return (!appState.currentUser || !appState.currentUser.phone) ? 'guest' : (normalizePhoneOrId(appState.currentUser.phone) || 'guest');
     }
 
     function getRoomId(idA, idB) {
@@ -1163,8 +679,7 @@
 
     function isPhoneBlocked(phoneOrNorm) {
         const norm = normalizePhoneOrId(phoneOrNorm);
-        if (!norm) return false;
-        return appState.blockedPhones.some(b => normalizePhoneOrId(b) === norm);
+        return !!norm && appState.blockedPhones.some(b => normalizePhoneOrId(b) === norm);
     }
 
     function getCloudUrl() {
@@ -1177,58 +692,391 @@
         else localStorage.removeItem(CLOUD_URL_KEY);
     }
 
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    document.addEventListener('click', () => {
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
+    });
+
+    function toggleChatMenu(e) {
+        e.stopPropagation();
+        toggleSubMoreMenu(false);
+        document.getElementById('chatThreeDotsMenu').classList.toggle('active');
+    }
+
+    function toggleSubMoreMenu(showMore) {
+        document.getElementById('mainChatMenu').style.display = showMore ? 'none' : 'block';
+        document.getElementById('subMoreMenu').style.display = showMore ? 'block' : 'none';
+    }
+
+    function isPeerOnlineInApp(phone) {
+        const norm = normalizePhoneOrId(phone);
+        const rec = registeredUsersMap[norm];
+        return !!(rec && rec.updatedAt && (Date.now() - rec.updatedAt < 45000));
+    }
+
+    function updateActiveChatPresenceUI(contact) {
+        const el = document.getElementById('activeChatPresence');
+        if (!contact) return;
+        if (isPeerOnlineInApp(contact.phone)) {
+            el.className = 'status-online';
+            el.innerHTML = '<span class="status-dot"></span> متصل الآن | مزامنة فورية';
+        } else {
+            el.className = 'status-offline';
+            el.innerHTML = '<span class="status-dot"></span> غير متصل';
+        }
+    }
+
+    // إضافة إلى جهات الاتصال (الاسم الأول + اسم العائلة + الهاتف + ملف vCard للهاتف)
+    function openAddPhoneContactModal() {
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+        const parts = (contact.name || '').trim().split(/\s+/);
+        document.getElementById('contactFirstName').value = parts[0] || '';
+        document.getElementById('contactLastName').value = parts.slice(1).join(' ') || '';
+        document.getElementById('contactPhoneInput').value = contact.phone || '';
+        document.getElementById('addPhoneContactModal').classList.add('active');
+    }
+
+    function savePhoneAndAppContact() {
+        const first = document.getElementById('contactFirstName').value.trim();
+        const last = document.getElementById('contactLastName').value.trim();
+        const phone = document.getElementById('contactPhoneInput').value.trim();
+        const fullName = [first, last].filter(Boolean).join(' ').trim();
+        if (!fullName || !phone) return showToast('يرجى إدخال الاسم والهاتف');
+
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (contact) {
+            contact.name = fullName;
+            contact.phone = phone;
+            contact.isUnknown = false;
+        }
+        saveState();
+        renderContacts();
+        if (contact) {
+            document.getElementById('activeChatName').textContent = fullName;
+            document.getElementById('activeChatAvatar').textContent = fullName.charAt(0);
+        }
+
+        // تنزيل بطاقة جهة اتصال (.vcf) لإضافتها إلى هاتف المستخدم
+        const vcf = `BEGIN:VCARD\nVERSION:3.0\nN:${last};${first};;;\nFN:${fullName}\nTEL;TYPE=CELL:${phone}\nEND:VCARD`;
+        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${fullName}.vcf`;
+        a.click();
+
+        closeModal('addPhoneContactModal');
+        showToast('تم حفظ الاسم في التطبيق وتصدير جهة الاتصال للهاتف ✓');
+    }
+
+    // الرسائل ذاتية الاختفاء
+    function openDisappearingModal() {
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+        const roomId = getRoomId(getMyId(), contact.phone);
+        appState.selectedDisappearKey = appState.roomTimers[roomId] || 'off';
+
+        const box = document.getElementById('disappearingOptionsList');
+        box.innerHTML = DISAPPEAR_OPTIONS.map(opt => `
+            <div class="choice-option-row ${opt.key === appState.selectedDisappearKey ? 'selected' : ''}" onclick="selectDisappearKey('${opt.key}', this)">
+                <span>${opt.label}</span>
+                <span>${opt.key === appState.selectedDisappearKey ? '✓' : ''}</span>
+            </div>
+        `).join('');
+        document.getElementById('disappearingModal').classList.add('active');
+    }
+
+    function selectDisappearKey(key, el) {
+        appState.selectedDisappearKey = key;
+        document.querySelectorAll('#disappearingOptionsList .choice-option-row').forEach(r => {
+            r.classList.remove('selected');
+            r.lastElementChild.textContent = '';
+        });
+        el.classList.add('selected');
+        el.lastElementChild.textContent = '✓';
+    }
+
+    async function saveDisappearingTimer() {
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+        const roomId = getRoomId(getMyId(), contact.phone);
+        appState.roomTimers[roomId] = appState.selectedDisappearKey;
+        pruneExpiredMessages();
+        saveState();
+        updateDisappearBadge(roomId);
+
+        const baseUrl = getCloudUrl();
+        if (baseUrl) {
+            fetch(`${baseUrl}/sabt_timers/${encodeURIComponent(roomId)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key: appState.selectedDisappearKey, updatedAt: Date.now() })
+            }).catch(() => {});
+        }
+        closeModal('disappearingModal');
+        renderMessages();
+        showToast('تم تحديث مدة الرسائل ذاتية الاختفاء ✓');
+    }
+
+    function updateDisappearBadge(roomId) {
+        const key = appState.roomTimers[roomId] || 'off';
+        const opt = DISAPPEAR_OPTIONS.find(o => o.key === key) || DISAPPEAR_OPTIONS[0];
+        document.getElementById('menuDisappearBadge').textContent = opt.label;
+    }
+
+    function pruneExpiredMessages() {
+        const now = Date.now();
+        for (const [roomId, msgs] of Object.entries(appState.roomMessages || {})) {
+            const key = appState.roomTimers[roomId] || 'off';
+            const opt = DISAPPEAR_OPTIONS.find(o => o.key === key);
+            if (!opt || !opt.ms) continue;
+            appState.roomMessages[roomId] = (msgs || []).filter(m => (now - (m.ts || now)) < opt.ms);
+        }
+    }
+
+    // خيارات المزيد
+    function openBlockCurrentChat() {
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+        appState.pendingBlockContactId = contact.id;
+        document.getElementById('confirmBlockPhoneText').textContent = contact.phone;
+        document.getElementById('confirmBlockModal').classList.add('active');
+    }
+
+    function confirmBlockContact() {
+        const contact = appState.contacts.find(c => c.id === appState.pendingBlockContactId);
+        if (!contact) return closeModal('confirmBlockModal');
+        const norm = normalizePhoneOrId(contact.phone);
+        if (norm && !isPhoneBlocked(norm)) appState.blockedPhones.push(norm);
+        appState.contacts = appState.contacts.filter(c => c.id !== contact.id);
+        saveState();
+        closeModal('confirmBlockModal');
+        if (appState.activeContactId === contact.id) closeChatScreen();
+        renderContacts();
+        showToast('تم حظر الشخص');
+    }
+
+    async function clearCurrentChatMessages() {
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+        const roomId = getRoomId(getMyId(), contact.phone);
+        appState.roomMessages[roomId] = [];
+        saveState();
+        renderMessages();
+        const baseUrl = getCloudUrl();
+        if (baseUrl) {
+            fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json`, { method: 'DELETE' }).catch(() => {});
+        }
+        showToast('تم مسح محتوى الدردشة');
+    }
+
+    function createDesktopShortcut() {
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
+        const contact = appState.contacts.find(c => c.id === appState.activeContactId);
+        if (!contact) return;
+        const targetUrl = `${location.origin}${location.pathname}?chat=${encodeURIComponent(normalizePhoneOrId(contact.phone))}`;
+        const shortcutContent = `[InternetShortcut]\nURL=${targetUrl}\n`;
+        const blob = new Blob([shortcutContent], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `سابت - ${contact.name}.url`;
+        a.click();
+        showToast('تم إنشاء اختصار الدردشة لسطح المكتب ✓');
+    }
+
+    // الجدول
+    function openTableSizeModal() { document.getElementById('tableSizeModal').classList.add('active'); }
+
+    function openTableFillModal() {
+        const rows = Math.max(1, Math.min(8, parseInt(document.getElementById('tableRowsInput').value, 10) || 3));
+        const cols = Math.max(1, Math.min(6, parseInt(document.getElementById('tableColsInput').value, 10) || 3));
+        appState.tableDims = { rows, cols };
+        let html = '<table class="msg-table">';
+        for (let r = 0; r < rows; r++) {
+            html += '<tr>';
+            for (let c = 0; c < cols; c++) {
+                html += `<td><input type="text" class="form-control tbl-cell" data-r="${r}" data-c="${c}" style="padding:5px;font-size:12px;" placeholder="${r + 1},${c + 1}"></td>`;
+            }
+            html += '</tr>';
+        }
+        html += '</table>';
+        document.getElementById('tableFillGridContainer').innerHTML = html;
+        closeModal('tableSizeModal');
+        document.getElementById('tableFillModal').classList.add('active');
+    }
+
+    function sendTableMessage() {
+        const { rows, cols } = appState.tableDims;
+        const matrix = Array.from({ length: rows }, () => Array(cols).fill(''));
+        document.querySelectorAll('#tableFillGridContainer .tbl-cell').forEach(inp => {
+            matrix[+inp.dataset.r][+inp.dataset.c] = inp.value.trim();
+        });
+        appendMessageToActiveRoom('table', { rows, cols, matrix });
+        closeModal('tableFillModal');
+    }
+
+    // الموعد (هجري/ميلادي + قبول/رفض للمستقبل فقط + اهتزاز وتذكير)
+    function openAppointmentModal() {
+        setCalendarMode(appState.calendarMode || 'gregorian');
+        document.getElementById('appointmentModal').classList.add('active');
+    }
+
+    function setCalendarMode(mode) {
+        appState.calendarMode = mode;
+        document.getElementById('calGregBtn').classList.toggle('active', mode === 'gregorian');
+        document.getElementById('calHijriBtn').classList.toggle('active', mode === 'hijri');
+        document.getElementById('apptYear').value = mode === 'hijri' ? 1448 : 2026;
+    }
+
+    function sendAppointmentMessage() {
+        const title = document.getElementById('apptTitleInput').value.trim() || 'موعد';
+        const year = parseInt(document.getElementById('apptYear').value, 10) || 2026;
+        const month = parseInt(document.getElementById('apptMonth').value, 10) || 1;
+        const day = parseInt(document.getElementById('apptDay').value, 10) || 1;
+        const minute = parseInt(document.getElementById('apptMinute').value, 10) || 0;
+
+        appendMessageToActiveRoom('appointment', {
+            title,
+            calendar: appState.calendarMode,
+            year, month, day, minute,
+            status: 'pending'
+        });
+        closeModal('appointmentModal');
+        document.getElementById('apptTitleInput').value = '';
+    }
+
+    function respondAppointment(roomId, msgId, decision) {
+        const msgs = appState.roomMessages[roomId] || [];
+        const msg = msgs.find(m => m.id === msgId);
+        if (!msg || !msg.content) return;
+        msg.content.status = decision;
+        saveState(true);
+        renderMessages();
+        pushCloudMessage(roomId, msg);
+
+        if (decision === 'accepted') {
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+            showToast(`تم قبول الموعد وسيتم تذكيرك: ${msg.content.title}`);
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('تذكير موعد في سابت', { body: msg.content.title });
+            }
+        } else {
+            showToast('تم رفض الموعد');
+        }
+    }
+
+    // التصويت والسؤال
+    function openPollModal(isQuestion) {
+        appState.pollIsQuestion = isQuestion;
+        document.getElementById('pollModalTitle').textContent = isQuestion ? 'إنشاء سؤال (صح / خطأ)' : 'إنشاء تصويت';
+        document.getElementById('pollQuestionInput').value = '';
+
+        const optsBox = document.getElementById('pollOptionsInputs');
+        if (isQuestion) {
+            optsBox.innerHTML = `
+                <div class="form-group"><input type="text" class="form-control poll-opt-input" value="صح ✓" readonly></div>
+                <div class="form-group"><input type="text" class="form-control poll-opt-input" value="خطأ ✕" readonly></div>
+            `;
+            document.getElementById('pollAddOptionBtn').style.display = 'none';
+            document.getElementById('pollAllowAddRow').style.display = 'none';
+            document.getElementById('pollAllowAddToggle').checked = false;
+        } else {
+            optsBox.innerHTML = `
+                <div class="form-group"><input type="text" class="form-control poll-opt-input" placeholder="الخيار 1"></div>
+                <div class="form-group"><input type="text" class="form-control poll-opt-input" placeholder="الخيار 2"></div>
+            `;
+            document.getElementById('pollAddOptionBtn').style.display = 'block';
+            document.getElementById('pollAllowAddRow').style.display = 'flex';
+        }
+        document.getElementById('pollModal').classList.add('active');
+    }
+
+    function addPollOptionField() {
+        const idx = document.querySelectorAll('#pollOptionsInputs .poll-opt-input').length + 1;
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.innerHTML = `<input type="text" class="form-control poll-opt-input" placeholder="الخيار ${idx}">`;
+        document.getElementById('pollOptionsInputs').appendChild(div);
+    }
+
+    function sendPollMessage() {
+        const question = document.getElementById('pollQuestionInput').value.trim();
+        if (!question) return showToast('يرجى كتابة السؤال');
+        const options = Array.from(document.querySelectorAll('#pollOptionsInputs .poll-opt-input'))
+            .map(i => i.value.trim()).filter(Boolean);
+        if (options.length < 2) return showToast('يرجى تعبئة خيارين على الأقل');
+
+        appendMessageToActiveRoom('poll', {
+            question,
+            isQuestion: appState.pollIsQuestion,
+            multiSelect: document.getElementById('pollMultiToggle').checked,
+            allowAddOptions: appState.pollIsQuestion ? false : document.getElementById('pollAllowAddToggle').checked,
+            options: options.map((text, i) => ({ id: 'o_' + i, text, votes: [] }))
+        });
+        closeModal('pollModal');
+    }
+
+    function votePollOption(roomId, msgId, optId) {
+        const myId = getMyId();
+        const msgs = appState.roomMessages[roomId] || [];
+        const msg = msgs.find(m => m.id === msgId);
+        if (!msg || !msg.content) return;
+        const p = msg.content;
+        p.options.forEach(o => {
+            o.votes = Array.isArray(o.votes) ? o.votes : [];
+            if (!p.multiSelect) o.votes = o.votes.filter(v => v !== myId);
+        });
+        const target = p.options.find(o => o.id === optId);
+        if (!target) return;
+        if (target.votes.includes(myId)) target.votes = target.votes.filter(v => v !== myId);
+        else target.votes.push(myId);
+
+        saveState(true);
+        renderMessages();
+        pushCloudMessage(roomId, msg);
+    }
+
+    // تسجيل الدخول والمزامنة
     async function testFirebaseConnection(url) {
         const clean = (url || '').trim().replace(/\/+$/, '');
         if (!clean || !clean.startsWith('https://')) return false;
         try {
             const res = await fetch(`${clean}/sabt_ping.json?t=${Date.now()}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'PUT', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ ts: Date.now() })
             });
             return res.ok;
-        } catch (_) {
-            return false;
-        }
+        } catch (_) { return false; }
     }
 
     async function registerCurrentUserInDirectory() {
         if (!appState.currentUser || !appState.currentUser.phone) return;
-        const raw = appState.currentUser.phone.trim();
-        const norm = normalizePhoneOrId(raw);
+        const norm = normalizePhoneOrId(appState.currentUser.phone);
         if (!norm) return;
-
-        const record = {
-            id: norm,
-            identifier: raw,
-            gmail: appState.currentUser.gmail || '',
-            provider: appState.currentUser.provider || 'رقم الهاتف',
-            updatedAt: Date.now()
-        };
+        const record = { id: norm, identifier: appState.currentUser.phone.trim(), gmail: appState.currentUser.gmail || '', updatedAt: Date.now() };
         registeredUsersMap[norm] = record;
         localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
-        if (channel) channel.postMessage({ type: 'USERS_UPDATED', users: registeredUsersMap });
-
         const baseUrl = getCloudUrl();
         if (!baseUrl) return;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(record)
-            });
-            if (!res.ok) notifyCloudIssue('تعذر تسجيل الحساب في Firebase (تحقق من Rules)');
-        } catch (_) {
-            notifyCloudIssue('تعذر الاتصال بـ Firebase أثناء تسجيل الحساب');
-        }
+        fetch(`${baseUrl}/sabt_users/${encodeURIComponent(norm)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record)
+        }).catch(() => {});
     }
 
     async function fetchRegisteredUsers() {
-        try {
-            const localMap = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '{}');
-            registeredUsersMap = { ...localMap, ...registeredUsersMap };
-        } catch (_) {}
-
+        try { registeredUsersMap = { ...JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '{}'), ...registeredUsersMap }; } catch (_) {}
         const baseUrl = getCloudUrl();
         if (!baseUrl) return registeredUsersMap;
         try {
@@ -1236,295 +1084,48 @@
             if (!res.ok) return registeredUsersMap;
             const data = await res.json();
             if (data && typeof data === 'object') {
-                const normalizedCloud = {};
                 for (const [k, v] of Object.entries(data)) {
                     if (!v) continue;
-                    const normKey = normalizePhoneOrId((v && v.identifier) || k) || k;
-                    normalizedCloud[normKey] = { ...v, id: normKey };
+                    const normKey = normalizePhoneOrId(v.identifier || k) || k;
+                    registeredUsersMap[normKey] = { ...v, id: normKey };
                 }
-                registeredUsersMap = { ...registeredUsersMap, ...normalizedCloud };
                 localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
             }
         } catch (_) {}
         return registeredUsersMap;
     }
 
-    function isUserRegistered(query) {
-        const norm = normalizePhoneOrId(query);
-        if (!norm) return null;
-        if (registeredUsersMap[norm]) return registeredUsersMap[norm];
-        for (const [key, u] of Object.entries(registeredUsersMap)) {
-            if (normalizePhoneOrId((u && u.identifier) || key) === norm) return u;
-        }
-        return null;
-    }
-
-    function loadState() {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            try {
-                const parsed = JSON.parse(saved);
-                appState.currentUser = parsed.currentUser || null;
-                appState.contacts = Array.isArray(parsed.contacts) ? parsed.contacts : [];
-                appState.blockedPhones = Array.isArray(parsed.blockedPhones) ? parsed.blockedPhones : [];
-                appState.roomMessages = parsed.roomMessages && typeof parsed.roomMessages === 'object' ? parsed.roomMessages : {};
-            } catch (_) {}
-        }
-        updateHeaderAccountUI();
-        fetchRegisteredUsers().then(() => {
-            if (appState.currentUser) registerCurrentUserInDirectory();
-        });
-        renderContacts();
-        startRealtimeSync();
-
-        if (!appState.currentUser || !getCloudUrl()) {
-            setTimeout(() => openLoginModal(), 250);
-        }
-    }
-
-    function saveState(broadcast = true) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            currentUser: appState.currentUser,
-            contacts: appState.contacts,
-            blockedPhones: appState.blockedPhones,
-            roomMessages: appState.roomMessages
-        }));
-        if (broadcast && channel) {
-            channel.postMessage({ type: 'STATE_UPDATED', roomMessages: appState.roomMessages });
-        }
-    }
-
-    if (channel) {
-        channel.onmessage = (event) => {
-            if (!event.data) return;
-            if (event.data.type === 'STATE_UPDATED' && event.data.roomMessages) {
-                appState.roomMessages = mergeMessageMaps(appState.roomMessages, event.data.roomMessages);
-                discoverUnknownSendersFromRooms();
-                saveState(false);
-                renderContacts(document.getElementById('searchInput').value.trim());
-                if (appState.activeContactId) renderMessages();
-            } else if (event.data.type === 'USERS_UPDATED' && event.data.users) {
-                registeredUsersMap = { ...registeredUsersMap, ...event.data.users };
-                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(registeredUsersMap));
-            }
-        };
-    }
-
-    function mergeMessageMaps(localMap, remoteMap) {
-        const merged = { ...localMap };
-        for (const roomId of Object.keys(remoteMap || {})) {
-            const existing = Array.isArray(merged[roomId]) ? merged[roomId] : [];
-            const incoming = Array.isArray(remoteMap[roomId]) ? remoteMap[roomId] : Object.values(remoteMap[roomId] || {});
-            const byId = new Map();
-            for (const m of existing) if (m && m.id) byId.set(m.id, m);
-            for (const m of incoming) if (m && m.id) byId.set(m.id, m);
-            merged[roomId] = Array.from(byId.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        }
-        return merged;
-    }
-
-    // اكتشاف أي شخص غير معروف أرسل لك رسالة وإظهاره تلقائياً في القائمة
-    function discoverUnknownSendersFromRooms() {
-        const myId = getMyId();
-        if (!myId || myId === 'guest') return false;
-
-        let addedNew = false;
-        for (const [roomId, msgs] of Object.entries(appState.roomMessages || {})) {
-            if (!Array.isArray(msgs) || msgs.length === 0) continue;
-            const parts = roomId.split('__');
-            if (parts.length !== 2 || !parts.includes(myId)) continue;
-
-            const otherNorm = parts[0] === myId ? parts[1] : parts[0];
-            if (!otherNorm || otherNorm === 'guest' || otherNorm === 'unknown') continue;
-            if (isPhoneBlocked(otherNorm)) continue;
-
-            const alreadyExists = appState.contacts.some(c => normalizePhoneOrId(c.phone) === otherNorm);
-            if (alreadyExists) continue;
-
-            const reg = registeredUsersMap[otherNorm];
-            const incomingMsg = [...msgs].reverse().find(m => m && m.senderId === otherNorm);
-            const displayPhone = (reg && reg.identifier) || (incomingMsg && incomingMsg.senderName) || formatDisplayPhone(otherNorm);
-
-            appState.contacts.unshift({
-                id: 'unknown-' + otherNorm,
-                name: displayPhone,
-                phone: displayPhone,
-                isUnknown: true,
-                time: (msgs[msgs.length - 1] && msgs[msgs.length - 1].time) || getCurrentTime(),
-                preview: '',
-                category: 'all'
-            });
-            addedNew = true;
-        }
-        return addedNew;
-    }
-
-    // فحص جميع الغرف في Firebase لاكتشاف أي رسالة جديدة من شخص غير معروف
-    async function discoverIncomingRoomsFromCloud() {
-        const baseUrl = getCloudUrl();
-        const myId = getMyId();
-        if (!baseUrl || !myId || myId === 'guest') return;
-
-        try {
-            const res = await fetch(`${baseUrl}/sabt_rooms.json?t=${Date.now()}`);
-            if (!res.ok) return;
-            const allRooms = await res.json();
-            if (!allRooms || typeof allRooms !== 'object') return;
-
-            let updated = false;
-            for (const [roomId, roomData] of Object.entries(allRooms)) {
-                if (!roomData || typeof roomData !== 'object') continue;
-                const parts = roomId.split('__');
-                if (parts.length !== 2 || !parts.includes(myId)) continue;
-
-                const otherNorm = parts[0] === myId ? parts[1] : parts[0];
-                if (!otherNorm || otherNorm === 'guest' || otherNorm === 'unknown') continue;
-                if (isPhoneBlocked(otherNorm)) continue;
-
-                const list = Object.values(roomData).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-                if (list.length === 0) continue;
-
-                appState.roomMessages[roomId] = list;
-                updated = true;
-            }
-
-            if (updated) {
-                discoverUnknownSendersFromRooms();
-                saveState(false);
-                renderContacts(document.getElementById('searchInput').value.trim());
-                if (appState.activeContactId) renderMessages();
-            }
-        } catch (_) {}
-    }
-
-    async function fetchCloudRoom(roomId) {
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}.json?t=${Date.now()}`);
-            if (!res.ok) return;
-            const data = await res.json();
-            if (!data) return;
-            const list = Object.values(data).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-            appState.roomMessages[roomId] = list;
-            saveState(false);
-            renderContacts(document.getElementById('searchInput').value.trim());
-            if (appState.activeContactId) {
-                const contact = appState.contacts.find(c => c.id === appState.activeContactId);
-                if (contact && getRoomId(getMyId(), contact.phone) === roomId) renderMessages();
-            }
-        } catch (_) {}
-    }
-
-    async function pushCloudMessage(roomId, msg) {
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        try {
-            const res = await fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(msg)
-            });
-            if (!res.ok) notifyCloudIssue('لم تُحفظ الرسالة في Firebase (تحقق من Rules)');
-        } catch (_) {
-            notifyCloudIssue('تعذر إرسال الرسالة إلى Firebase');
-        }
-    }
-
-    function startRealtimeSync() {
-        if (pollTimer) clearInterval(pollTimer);
-        const baseUrl = getCloudUrl();
-        if (!baseUrl) return;
-        const syncAll = async () => {
-            await fetchRegisteredUsers();
-            await discoverIncomingRoomsFromCloud();
-            const myId = getMyId();
-            const roomIds = new Set(
-                appState.contacts
-                    .filter(c => !isPhoneBlocked(c.phone))
-                    .map(c => getRoomId(myId, c.phone))
-            );
-            if (appState.activeContactId) {
-                const active = appState.contacts.find(c => c.id === appState.activeContactId);
-                if (active && !isPhoneBlocked(active.phone)) roomIds.add(getRoomId(myId, active.phone));
-            }
-            roomIds.forEach(rId => fetchCloudRoom(rId));
-        };
-        syncAll();
-        pollTimer = setInterval(syncAll, 2000);
-    }
-
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 3200);
-    }
-
-    function updateHeaderAccountUI() {
-        const label = document.getElementById('headerAccountLabel');
-        const avatar = document.getElementById('headerAvatar');
-        if (appState.currentUser && appState.currentUser.phone) {
-            label.textContent = appState.currentUser.phone;
-            avatar.textContent = appState.currentUser.phone.charAt(0).toUpperCase() || 'س';
-        } else {
-            label.textContent = 'تسجيل الدخول';
-            avatar.textContent = 'س';
-        }
-    }
-
-    function showLoginStep(step) {
-        for (let i = 1; i <= 3; i++) {
-            document.getElementById('loginStep' + i).style.display = (i === step) ? 'block' : 'none';
-            document.getElementById('dot' + i).classList.toggle('active', i <= step);
-        }
-        const titles = {
-            1: 'تسجيل الدخول (يتطلب Firebase)',
-            2: 'التحقق من الأرقام المبعثرة',
-            3: 'ربط حساب Gmail'
-        };
-        document.getElementById('loginModalTitle').textContent = titles[step] || 'تسجيل الدخول إلى سابت';
-    }
-
     function openLoginModal() {
         document.getElementById('loginFirebaseUrl').value = getCloudUrl();
-        if (appState.currentUser && appState.currentUser.phone) {
-            document.getElementById('loginPhone').value = appState.currentUser.phone;
-        }
-        if (appState.currentUser && appState.currentUser.gmail) {
-            document.getElementById('loginGmail').value = appState.currentUser.gmail;
+        if (appState.currentUser) {
+            document.getElementById('loginPhone').value = appState.currentUser.phone || '';
+            document.getElementById('loginGmail').value = appState.currentUser.gmail || '';
         }
         showLoginStep(1);
         document.getElementById('loginModal').classList.add('active');
     }
 
-    function closeModal(id) {
-        document.getElementById(id).classList.remove('active');
+    function showLoginStep(step) {
+        for (let i = 1; i <= 3; i++) {
+            document.getElementById('loginStep' + i).style.display = i === step ? 'block' : 'none';
+            document.getElementById('dot' + i).classList.toggle('active', i <= step);
+        }
     }
 
-    function selectProvider(btn, providerName) {
+    function selectProvider(btn, name) {
         document.querySelectorAll('.provider-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-        appState.selectedProvider = providerName;
+        appState.selectedProvider = name;
     }
 
     async function goToCaptchaStep() {
         const phone = document.getElementById('loginPhone').value.trim();
         const fbUrl = document.getElementById('loginFirebaseUrl').value.trim();
-        if (!phone) return showToast('يرجى كتابة رقم الهاتف أولاً');
-        if (!fbUrl || !fbUrl.startsWith('https://')) {
-            return showToast('رابط Firebase مطلوب ويجب أن يبدأ بـ https://');
-        }
-
-        showToast('جاري التحقق من اتصال Firebase...');
+        if (!phone || !fbUrl.startsWith('https://')) return showToast('أدخل رقم الهاتف ورابط Firebase الصحيح');
         const ok = await testFirebaseConnection(fbUrl);
-        if (!ok) {
-            return showToast('فشل الاتصال بـ Firebase! تأكد من الرابط ومن تفعيل Rules');
-        }
-
+        if (!ok) return showToast('فشل الاتصال بـ Firebase');
         setCloudUrl(fbUrl);
         showLoginStep(2);
-        document.getElementById('captchaInput').value = '';
         generateCaptcha();
     }
 
@@ -1535,77 +1136,47 @@
         appState.captchaCode = code;
         ctx.fillStyle = '#07131d';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = 0; i < 6; i++) {
-            ctx.strokeStyle = i % 2 === 0 ? 'rgba(0, 210, 211, 0.35)' : 'rgba(16, 185, 129, 0.35)';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
-            ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
-            ctx.stroke();
-        }
-
         ctx.font = 'bold 28px monospace';
         ctx.fillStyle = '#22d3ee';
-        ctx.textBaseline = 'middle';
-        for (let i = 0; i < code.length; i++) {
-            ctx.save();
-            ctx.translate(24 + i * 30, 28);
-            ctx.rotate((Math.random() - 0.5) * 0.45);
-            ctx.fillText(code[i], 0, 0);
-            ctx.restore();
-        }
+        for (let i = 0; i < code.length; i++) ctx.fillText(code[i], 22 + i * 30, 36);
     }
 
     function goToGmailStep() {
-        const entered = document.getElementById('captchaInput').value.trim();
-        if (entered !== appState.captchaCode) {
-            showToast('الأرقام المبعثرة غير مطابقة! حاول مرة أخرى');
+        if (document.getElementById('captchaInput').value.trim() !== appState.captchaCode) {
             generateCaptcha();
-            return;
+            return showToast('الأرقام المبعثرة غير مطابقة');
         }
         showLoginStep(3);
     }
 
     async function completeLogin() {
         const gmail = document.getElementById('loginGmail').value.trim().toLowerCase();
-        if (!gmail || !gmail.includes('@') || !gmail.includes('.')) {
-            return showToast('يرجى إدخال حساب Gmail صحيح');
-        }
-        if (!getCloudUrl()) {
-            showLoginStep(1);
-            return showToast('يرجى إدخال رابط Firebase أولاً');
-        }
-
-        const btn = document.getElementById('completeLoginBtn');
-        btn.disabled = true;
-        btn.textContent = 'جاري الربط...';
-
-        appState.currentUser = {
-            provider: appState.selectedProvider,
-            phone: document.getElementById('loginPhone').value.trim(),
-            gmail
-        };
+        if (!gmail.includes('@')) return showToast('أدخل حساب Gmail صحيح');
+        appState.currentUser = { provider: appState.selectedProvider, phone: document.getElementById('loginPhone').value.trim(), gmail };
         await registerCurrentUserInDirectory();
         saveState();
         updateHeaderAccountUI();
         closeModal('loginModal');
         renderContacts();
-        if (appState.activeContactId) renderMessages();
         startRealtimeSync();
+        showToast('تم تسجيل الدخول وربط Firebase ✓');
+    }
 
-        btn.disabled = false;
-        btn.textContent = 'تأكيد الدخول';
-        showToast('تم التسجيل وربط Firebase بنجاح ✓');
+    function updateHeaderAccountUI() {
+        const label = document.getElementById('headerAccountLabel');
+        const avatar = document.getElementById('headerAvatar');
+        if (appState.currentUser && appState.currentUser.phone) {
+            label.textContent = appState.currentUser.phone;
+            avatar.textContent = appState.currentUser.phone.charAt(0).toUpperCase();
+        } else {
+            label.textContent = 'تسجيل الدخول';
+            avatar.textContent = 'س';
+        }
     }
 
     function focusSearchToAdd() {
-        if (!appState.currentUser || !getCloudUrl()) {
-            openLoginModal();
-            return showToast('سجّل الدخول واربط Firebase أولاً');
-        }
+        if (!appState.currentUser || !getCloudUrl()) return openLoginModal();
         document.getElementById('searchInput').focus();
-        showToast('اكتب الرقم الكامل لصديقك للتحقق من تسجيله في سابت');
     }
 
     function setFilterChip(filter, btn) {
@@ -1619,80 +1190,31 @@
         appState.activeTab = tab;
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const titles = {
-            chats: 'المحادثات وجهات الاتصال',
-            calls: 'سجل المكالمات',
-            messages: 'الرسائل الواردة',
-            communities: 'المجتمعات والفرق',
-            ai: 'مساعد سابت الذكي'
-        };
-        document.getElementById('sectionTitleText').textContent = titles[tab] || 'المحادثات وجهات الاتصال';
         renderContacts(document.getElementById('searchInput').value.trim());
     }
 
     async function handleSearch(query) {
         const clean = query.trim();
-        const resultBox = document.getElementById('searchResultBox');
-        const contentBox = document.getElementById('searchResultContent');
-        const normQuery = normalizePhoneOrId(clean);
-
+        const box = document.getElementById('searchResultBox');
+        const content = document.getElementById('searchResultContent');
+        const norm = normalizePhoneOrId(clean);
         renderContacts(clean);
-
-        if (!clean || normQuery.length < 8) {
-            resultBox.style.display = 'none';
-            resultBox.classList.remove('not-found');
-            return;
-        }
-
-        if (!appState.currentUser || !getCloudUrl()) {
-            resultBox.classList.add('not-found');
-            contentBox.innerHTML = `
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--danger);">يجب تسجيل الدخول وربط Firebase أولاً</div>
-                    <div style="font-size: 12px; color: var(--text-muted);">اضغط على زر تسجيل الدخول في الأعلى.</div>
-                </div>
-            `;
-            resultBox.style.display = 'block';
-            return;
-        }
-
-        const alreadyAdded = appState.contacts.some(c => !c.isUnknown && normalizePhoneOrId(c.phone) === normQuery);
-        if (alreadyAdded) {
-            resultBox.style.display = 'none';
-            resultBox.classList.remove('not-found');
-            return;
-        }
-
+        if (!clean || norm.length < 8) { box.style.display = 'none'; return; }
         await fetchRegisteredUsers();
-        const registered = isUserRegistered(clean);
-
-        if (registered) {
-            appState.pendingNumber = registered.identifier || clean;
-            appState.pendingConvertContactId = null;
-            resultBox.classList.remove('not-found');
-            contentBox.innerHTML = `
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--teal);">✓ مستخدم مسجل في سابت</div>
-                    <div style="font-size: 13px; color: var(--text-muted);" dir="ltr">${escapeHtml(appState.pendingNumber)}</div>
-                </div>
-                <button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>
-            `;
-            resultBox.style.display = 'block';
+        const reg = registeredUsersMap[norm];
+        if (reg) {
+            appState.pendingNumber = reg.identifier || clean;
+            box.classList.remove('not-found');
+            content.innerHTML = `<div><div style="font-size:13px;font-weight:700;color:var(--teal);">✓ مستخدم مسجل</div><div style="font-size:12px;" dir="ltr">${escapeHtml(appState.pendingNumber)}</div></div><button class="add-person-btn" onclick="triggerAddConfirmation()">+ إضافة</button>`;
+            box.style.display = 'block';
         } else {
-            appState.pendingNumber = '';
-            resultBox.classList.add('not-found');
-            contentBox.innerHTML = `
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--danger);">✕ هذا الرقم غير مسجل في تطبيق سابت</div>
-                    <div style="font-size: 12px; color: var(--text-muted);">يجب أن يسجل الطرف الآخر دخوله على نفس رابط Firebase أولاً.</div>
-                </div>
-            `;
-            resultBox.style.display = 'block';
+            box.classList.add('not-found');
+            content.innerHTML = `<div style="font-size:12.5px;color:var(--danger);font-weight:700;">✕ هذا الرقم غير مسجل في سابت</div>`;
+            box.style.display = 'block';
         }
     }
 
     function triggerAddConfirmation() {
-        if (!appState.pendingNumber) return;
         document.getElementById('confirmPhoneText').textContent = appState.pendingNumber;
         document.getElementById('confirmAddModal').classList.add('active');
     }
@@ -1703,147 +1225,41 @@
         document.getElementById('namePersonModal').classList.add('active');
     }
 
-    // زر "إضافة" من مستطيل الشخص غير المعروف
-    function openSaveUnknownContact(contactId = appState.activeContactId, event) {
-        if (event) event.stopPropagation();
-        const contact = appState.contacts.find(c => c.id === contactId);
-        if (!contact) return;
-        appState.pendingNumber = contact.phone;
-        appState.pendingConvertContactId = contact.id;
-        document.getElementById('newContactName').value = '';
-        document.getElementById('namePersonModal').classList.add('active');
-    }
-
-    // زر "حظر" من مستطيل الشخص غير المعروف
-    function openBlockUnknownContact(contactId = appState.activeContactId, event) {
-        if (event) event.stopPropagation();
-        const contact = appState.contacts.find(c => c.id === contactId);
-        if (!contact) return;
-        appState.pendingBlockContactId = contact.id;
-        document.getElementById('confirmBlockPhoneText').textContent = contact.phone;
-        document.getElementById('confirmBlockModal').classList.add('active');
-    }
-
-    function confirmBlockContact() {
-        const contact = appState.contacts.find(c => c.id === appState.pendingBlockContactId);
-        if (!contact) return closeModal('confirmBlockModal');
-
-        const norm = normalizePhoneOrId(contact.phone);
-        if (norm && !isPhoneBlocked(norm)) {
-            appState.blockedPhones.push(norm);
-        }
-        appState.contacts = appState.contacts.filter(c => c.id !== contact.id);
-        saveState();
-
-        if (appState.activeContactId === contact.id) {
-            closeChatScreen();
-        }
-        appState.pendingBlockContactId = null;
-        closeModal('confirmBlockModal');
-        renderContacts(document.getElementById('searchInput').value.trim());
-        showToast('تم حظر الرقم بنجاح');
-    }
-
     function saveNewContact() {
         const name = document.getElementById('newContactName').value.trim();
-        if (!name || !appState.pendingNumber) return showToast('يرجى كتابة اسم الشخص أولاً');
-
-        const normPending = normalizePhoneOrId(appState.pendingNumber);
-        // إلغاء الحظر تلقائياً إذا كان محظوراً سابقاً
-        appState.blockedPhones = appState.blockedPhones.filter(b => normalizePhoneOrId(b) !== normPending);
-
-        const existingUnknown = appState.contacts.find(c =>
-            c.id === appState.pendingConvertContactId || normalizePhoneOrId(c.phone) === normPending
-        );
-
-        if (existingUnknown) {
-            existingUnknown.name = name;
-            existingUnknown.isUnknown = false;
-            existingUnknown.preview = `رقم مسجل: ${existingUnknown.phone}`;
-        } else {
-            appState.contacts.unshift({
-                id: 'user-' + Date.now(),
-                name,
-                phone: appState.pendingNumber,
-                isUnknown: false,
-                time: getCurrentTime(),
-                preview: `رقم مسجل: ${appState.pendingNumber}`,
-                category: 'all'
-            });
-        }
-
-        appState.pendingConvertContactId = null;
+        if (!name || !appState.pendingNumber) return;
+        appState.contacts.unshift({ id: 'user-' + Date.now(), name, phone: appState.pendingNumber, time: getCurrentTime(), preview: `رقم: ${appState.pendingNumber}` });
         saveState();
         renderContacts();
-        startRealtimeSync();
-
-        if (appState.activeContactId) {
-            const active = appState.contacts.find(c => c.id === appState.activeContactId);
-            if (active) {
-                document.getElementById('activeChatName').textContent = active.name;
-                document.getElementById('activeChatAvatar').textContent = active.name.charAt(0);
-                document.getElementById('chatUnknownBanner').classList.toggle('active', !!active.isUnknown);
-            }
-        }
-
+        closeModal('namePersonModal');
         document.getElementById('searchInput').value = '';
         document.getElementById('searchResultBox').style.display = 'none';
-        closeModal('namePersonModal');
-        showToast(`تمت إضافة "${name}" بنجاح`);
     }
 
     function renderContacts(filter = '') {
         const list = document.getElementById('contactsList');
         const myId = getMyId();
-
-        let items = appState.contacts.filter(c =>
-            !isPhoneBlocked(c.phone) &&
-            (c.name.toLowerCase().includes(filter.toLowerCase()) || c.phone.includes(filter))
-        );
-
-        if (appState.activeFilter === 'unread') items = items.filter(c => (c.unread || 0) > 0);
-        else if (appState.activeFilter === 'groups') items = items.filter(c => c.isGroup);
-        else if (appState.activeFilter === 'pinned') items = items.filter(c => c.pinned);
-        else if (appState.activeFilter === 'work') items = items.filter(c => c.category === 'work');
-
+        const items = appState.contacts.filter(c => !isPhoneBlocked(c.phone) && (c.name.toLowerCase().includes(filter.toLowerCase()) || c.phone.includes(filter)));
         document.getElementById('sectionCountBadge').textContent = items.length;
-
-        if (items.length === 0) {
-            list.innerHTML = `<div class="empty-state"><p>لا توجد محادثات بعد.<br>سجّل الدخول واربط Firebase، ثم اكتب رقم الطرف الآخر في البحث لإضافته.</p></div>`;
+        if (!items.length) {
+            list.innerHTML = `<div class="empty-state">لا توجد محادثات بعد. سجّل الدخول واربط Firebase ثم ابحث برقم شخص.</div>`;
             return;
         }
-
-        list.innerHTML = items.map(contact => {
-            const roomId = getRoomId(myId, contact.phone);
-            const msgs = appState.roomMessages[roomId] || [];
-            const lastMsg = msgs[msgs.length - 1];
-            const previewText = lastMsg
-                ? (lastMsg.type === 'audio' ? '🎤 مقطع صوتي' : lastMsg.content)
-                : (contact.preview || `رقم مسجل: ${contact.phone}`);
-            const timeText = lastMsg ? lastMsg.time : (contact.time || 'جديد');
-            const isUnknown = !!contact.isUnknown;
-
+        list.innerHTML = items.map(c => {
+            const msgs = appState.roomMessages[getRoomId(myId, c.phone)] || [];
+            const last = msgs[msgs.length - 1];
+            const preview = last ? (last.type === 'text' ? last.content : `رسالة (${last.type})`) : (c.preview || c.phone);
             return `
-                <div class="chat-item ${isUnknown ? 'unknown-sender' : ''}" tabindex="0" onclick="openChatScreen('${contact.id}')">
+                <div class="chat-item ${c.isUnknown ? 'unknown-sender' : ''}" onclick="openChatScreen('${c.id}')">
                     <div class="chat-item-main">
-                        <div class="chat-avatar ${isUnknown ? 'unknown-avatar' : ''}">${isUnknown ? '؟' : escapeHtml(contact.name.charAt(0))}</div>
+                        <div class="chat-avatar ${c.isUnknown ? 'unknown-avatar' : ''}">${c.isUnknown ? '؟' : escapeHtml(c.name.charAt(0))}</div>
                         <div class="chat-info">
-                            <div class="chat-name-row">
-                                <span class="chat-name" dir="${isUnknown ? 'ltr' : 'auto'}">${escapeHtml(contact.name)}</span>
-                                ${isUnknown ? '<span class="unknown-badge">رقم غير محفوظ</span>' : ''}
-                            </div>
-                            <div class="chat-preview">${escapeHtml(previewText)}</div>
+                            <div class="chat-name-row"><span class="chat-name">${escapeHtml(c.name)}</span>${c.isUnknown ? '<span class="unknown-badge">غير محفوظ</span>' : ''}</div>
+                            <div class="chat-preview">${escapeHtml(preview)}</div>
                         </div>
-                        <div class="chat-meta-col">
-                            <span class="chat-time" dir="ltr">${escapeHtml(timeText)}</span>
-                        </div>
+                        <div class="chat-meta-col"><span class="chat-time" dir="ltr">${escapeHtml(last ? last.time : (c.time || ''))}</span></div>
                     </div>
-                    ${isUnknown ? `
-                        <div class="unknown-actions-bar" onclick="event.stopPropagation()">
-                            <button type="button" class="wa-action-btn wa-btn-add" onclick="openSaveUnknownContact('${contact.id}', event)">+ إضافة</button>
-                            <button type="button" class="wa-action-btn wa-btn-block" onclick="openBlockUnknownContact('${contact.id}', event)">حظر</button>
-                        </div>
-                    ` : ''}
+                    ${c.isUnknown ? `<div class="unknown-actions-bar" onclick="event.stopPropagation()"><button class="wa-action-btn wa-btn-add" onclick="openAddPhoneContactModal()">+ إضافة</button><button class="wa-action-btn wa-btn-block" onclick="openBlockCurrentChat()">حظر</button></div>` : ''}
                 </div>
             `;
         }).join('');
@@ -1855,17 +1271,17 @@
         appState.activeContactId = contactId;
         document.getElementById('activeChatName').textContent = contact.name;
         document.getElementById('activeChatAvatar').textContent = contact.isUnknown ? '؟' : contact.name.charAt(0);
-        document.getElementById('chatUnknownBanner').classList.toggle('active', !!contact.isUnknown);
+        updateActiveChatPresenceUI(contact);
+        updateDisappearBadge(getRoomId(getMyId(), contact.phone));
         document.getElementById('chatScreen').classList.add('active');
         renderMessages();
-        fetchCloudRoom(getRoomId(getMyId(), contact.phone));
     }
 
     function closeChatScreen() {
         document.getElementById('chatScreen').classList.remove('active');
-        document.getElementById('chatUnknownBanner').classList.remove('active');
+        document.getElementById('chatThreeDotsMenu').classList.remove('active');
         appState.activeContactId = null;
-        renderContacts(document.getElementById('searchInput').value.trim());
+        renderContacts();
     }
 
     function getCurrentTime() {
@@ -1873,67 +1289,98 @@
     }
 
     function renderMessages() {
+        pruneExpiredMessages();
         const contact = appState.contacts.find(c => c.id === appState.activeContactId);
         const container = document.getElementById('messagesContainer');
         if (!contact) return;
-
         const myId = getMyId();
         const roomId = getRoomId(myId, contact.phone);
         const messages = appState.roomMessages[roomId] || [];
 
-        container.innerHTML = messages.map(msg => {
-            const directionClass = (msg.senderId === myId) ? 'sent' : 'received';
+        let html = '<div class="date-pill">اليوم</div>';
+        for (const msg of messages) {
+            const isMine = msg.senderId === myId;
+            const cls = isMine ? 'sent' : 'received';
+            let body = '';
             if (msg.type === 'audio') {
-                return `<div class="message-bubble ${directionClass}"><div>🎤 رسالة صوتية</div><audio controls src="${msg.content}"></audio><div class="msg-meta">${msg.time || ''}</div></div>`;
+                body = `<div>🎤 رسالة صوتية</div><audio controls src="${msg.content}"></audio>`;
+            } else if (msg.type === 'table') {
+                body = '<table class="msg-table">' + (msg.content.matrix || []).map(r => '<tr>' + r.map(cell => `<td>${escapeHtml(cell)}</td>`).join('') + '</tr>').join('') + '</table>';
+            } else if (msg.type === 'appointment') {
+                const a = msg.content;
+                const calLabel = a.calendar === 'hijri' ? 'هجري' : 'ميلادي';
+                const statusText = a.status === 'accepted' ? '✓ مقبول' : (a.status === 'rejected' ? '✕ مرفوض' : 'بانتظار الموافقة');
+                body = `
+                    <div class="appt-card">
+                        <div style="font-weight:800;">📅 ${escapeHtml(a.title)}</div>
+                        <div style="font-size:12px;opacity:0.9;" dir="ltr">${a.year}/${a.month}/${a.day} - ${String(a.minute).padStart(2, '0')} (${calLabel})</div>
+                        <div style="font-size:11.5px;margin-top:4px;font-weight:700;">${statusText}</div>
+                        ${(!isMine && a.status === 'pending') ? `
+                            <div class="appt-actions">
+                                <button class="appt-btn-accept" onclick="respondAppointment('${roomId}','${msg.id}','accepted')">قبول</button>
+                                <button class="appt-btn-reject" onclick="respondAppointment('${roomId}','${msg.id}','rejected')">رفض</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            } else if (msg.type === 'poll') {
+                const p = msg.content;
+                body = `
+                    <div class="poll-card">
+                        <div style="font-weight:800;margin-bottom:4px;">${p.isQuestion ? '❓ سؤال' : '📊 تصويت'}: ${escapeHtml(p.question)}</div>
+                        ${(p.options || []).map(o => {
+                            const votes = Array.isArray(o.votes) ? o.votes : [];
+                            const voted = votes.includes(myId);
+                            return `<button class="poll-opt-btn ${voted ? 'voted' : ''}" onclick="votePollOption('${roomId}','${msg.id}','${o.id}')"><span>${escapeHtml(o.text)}</span><span>${votes.length}</span></button>`;
+                        }).join('')}
+                    </div>
+                `;
+            } else {
+                body = `<div>${escapeHtml(msg.content)}</div>`;
             }
-            return `<div class="message-bubble ${directionClass}"><div>${escapeHtml(msg.content)}</div><div class="msg-meta">${msg.time || ''}</div></div>`;
-        }).join('');
+            html += `<div class="message-bubble ${cls}">${body}<div class="msg-meta">${msg.time || ''} ${isMine ? '✓✓' : ''}</div></div>`;
+        }
+        container.innerHTML = html;
         container.scrollTop = container.scrollHeight;
     }
 
     function escapeHtml(text) {
         const div = document.createElement('div');
-        div.textContent = text;
+        div.textContent = text || '';
         return div.innerHTML;
     }
 
     function appendMessageToActiveRoom(type, content) {
         const contact = appState.contacts.find(c => c.id === appState.activeContactId);
-        if (!contact) return;
-        if (isPhoneBlocked(contact.phone)) return showToast('هذا الرقم محظور');
-
+        if (!contact || isPhoneBlocked(contact.phone)) return;
         const myId = getMyId();
         const roomId = getRoomId(myId, contact.phone);
-        const msg = {
-            id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-            senderId: myId,
-            senderName: appState.currentUser ? appState.currentUser.phone : 'مستخدم',
-            type,
-            content,
-            time: getCurrentTime(),
-            ts: Date.now()
-        };
-        if (!Array.isArray(appState.roomMessages[roomId])) appState.roomMessages[roomId] = [];
+        const msg = { id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), senderId: myId, type, content, time: getCurrentTime(), ts: Date.now() };
+        appState.roomMessages[roomId] = appState.roomMessages[roomId] || [];
         appState.roomMessages[roomId].push(msg);
         saveState(true);
         renderMessages();
         pushCloudMessage(roomId, msg);
     }
 
-    function sendTextMessage() {
-        const input = document.getElementById('messageInput');
-        const text = input.value.trim();
-        if (!text || !appState.activeContactId) return;
-        appendMessageToActiveRoom('text', text);
-        input.value = '';
+    function pushCloudMessage(roomId, msg) {
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        fetch(`${baseUrl}/sabt_rooms/${encodeURIComponent(roomId)}/${encodeURIComponent(msg.id)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(msg)
+        }).catch(() => {});
     }
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
+    function sendTextMessage() {
+        const inp = document.getElementById('messageInput');
+        const txt = inp.value.trim();
+        if (!txt || !appState.activeContactId) return;
+        appendMessageToActiveRoom('text', txt);
+        inp.value = '';
+    }
 
+    let mediaRecorder = null, audioChunks = [], isRecording = false;
     async function toggleAudioRecording() {
-        const micBtn = document.getElementById('micBtn');
         if (!isRecording) {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1948,17 +1395,92 @@
                 };
                 mediaRecorder.start();
                 isRecording = true;
-                micBtn.classList.add('recording');
-                showToast('جاري التسجيل الصوتي... اضغط مرة أخرى للإرسال');
-            } catch (_) {
-                showToast('يرجى السماح بصلاحية الميكروفون');
-            }
+                showToast('جاري التسجيل... اضغط مرة أخرى للإرسال');
+            } catch (_) { showToast('يرجى السماح بصلاحية الميكروفون'); }
         } else {
             mediaRecorder.stop();
             isRecording = false;
-            micBtn.classList.remove('recording');
-            showToast('تم إرسال المقطع الصوتي ✓');
         }
+    }
+
+    function saveState(broadcast = true) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentUser: appState.currentUser,
+            contacts: appState.contacts,
+            blockedPhones: appState.blockedPhones,
+            roomMessages: appState.roomMessages,
+            roomTimers: appState.roomTimers
+        }));
+        if (broadcast && channel) channel.postMessage({ type: 'STATE_UPDATED', roomMessages: appState.roomMessages, roomTimers: appState.roomTimers });
+    }
+
+    function loadState() {
+        try {
+            const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            appState.currentUser = p.currentUser || null;
+            appState.contacts = Array.isArray(p.contacts) ? p.contacts : [];
+            appState.blockedPhones = Array.isArray(p.blockedPhones) ? p.blockedPhones : [];
+            appState.roomMessages = p.roomMessages || {};
+            appState.roomTimers = p.roomTimers || {};
+        } catch (_) {}
+        updateHeaderAccountUI();
+        fetchRegisteredUsers().then(() => { if (appState.currentUser) registerCurrentUserInDirectory(); });
+        renderContacts();
+        startRealtimeSync();
+        if (!appState.currentUser || !getCloudUrl()) setTimeout(() => openLoginModal(), 250);
+    }
+
+    function startRealtimeSync() {
+        if (pollTimer) clearInterval(pollTimer);
+        const baseUrl = getCloudUrl();
+        if (!baseUrl) return;
+        const sync = async () => {
+            if (appState.currentUser) registerCurrentUserInDirectory();
+            await fetchRegisteredUsers();
+            try {
+                const res = await fetch(`${baseUrl}/sabt_rooms.json?t=${Date.now()}`);
+                if (res.ok) {
+                    const allRooms = await res.json();
+                    const myId = getMyId();
+                    if (allRooms && myId !== 'guest') {
+                        for (const [roomId, data] of Object.entries(allRooms)) {
+                            const parts = roomId.split('__');
+                            if (parts.length !== 2 || !parts.includes(myId)) continue;
+                            const other = parts[0] === myId ? parts[1] : parts[0];
+                            if (isPhoneBlocked(other)) continue;
+                            const list = Object.values(data || {}).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                            if (!list.length) continue;
+                            appState.roomMessages[roomId] = list;
+                            if (!appState.contacts.some(c => normalizePhoneOrId(c.phone) === other)) {
+                                const rec = registeredUsersMap[other];
+                                const disp = (rec && rec.identifier) || formatDisplayPhone(other);
+                                appState.contacts.unshift({ id: 'unknown-' + other, name: disp, phone: disp, isUnknown: true, time: list[list.length - 1].time });
+                            }
+                        }
+                        saveState(false);
+                        renderContacts(document.getElementById('searchInput').value.trim());
+                        if (appState.activeContactId) {
+                            const c = appState.contacts.find(x => x.id === appState.activeContactId);
+                            if (c) updateActiveChatPresenceUI(c);
+                            renderMessages();
+                        }
+                    }
+                }
+            } catch (_) {}
+        };
+        sync();
+        pollTimer = setInterval(sync, 2500);
+    }
+
+    if (channel) {
+        channel.onmessage = e => {
+            if (e.data && e.data.type === 'STATE_UPDATED') {
+                appState.roomMessages = { ...appState.roomMessages, ...(e.data.roomMessages || {}) };
+                appState.roomTimers = { ...appState.roomTimers, ...(e.data.roomTimers || {}) };
+                renderContacts();
+                if (appState.activeContactId) renderMessages();
+            }
+        };
     }
 
     loadState();
